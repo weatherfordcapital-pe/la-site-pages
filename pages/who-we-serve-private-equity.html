@@ -1555,7 +1555,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 </script>
 <script>
-/* L&A motion slots. The poster is a real <img> in the markup (no script needed for the first paint). The clip loads only on screens 768px and wider without reduced motion: hero clips after the page load event, lower clips (data-la-lazy) when they near the viewport. The poster stays visible under the clip. */
+/* L&A motion slots. The poster is a real <img> in the markup (no script needed for the first paint). Hero clips load on every screen width, including phones held upright, when reduced motion is off: after the page load event. Lower clips (data-la-lazy) load only on screens 768px and wider without reduced motion, when they near the viewport. The poster stays visible under the clip. */
 (function () {
   "use strict";
   function init() {
@@ -1567,7 +1567,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       wrap.setAttribute("data-la-video-ready", "1");
       var lazy = wrap.hasAttribute("data-la-lazy");
       function start() {
-        if (!wide.matches || still.matches || v.getAttribute("data-loaded")) return;
+        if ((lazy && !wide.matches) || still.matches || v.getAttribute("data-loaded")) return;
         v.setAttribute("data-loaded", "1");
         v.querySelectorAll("source[data-src]").forEach(function (s) { s.src = s.getAttribute("data-src"); });
         v.addEventListener("playing", function () { wrap.classList.add("is-playing"); });
@@ -1575,7 +1575,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         var p = v.play(); if (p && p.catch) p.catch(function () {});
       }
       function arm() {
-        if (!wide.matches || still.matches || v.getAttribute("data-loaded")) return;
+        if ((lazy && !wide.matches) || still.matches || v.getAttribute("data-loaded")) return;
         if (lazy && "IntersectionObserver" in window) {
           var io = new IntersectionObserver(function (es) {
             if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
