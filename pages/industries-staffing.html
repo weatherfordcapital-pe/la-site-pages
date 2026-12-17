@@ -829,7 +829,7 @@ a.la-card{color: inherit; text-decoration: none;}
       </ul>
       <div class="la-mobile__cta">
         <a class="la-btn la-btn--primary" href="/#opportunity-calculator" data-la-track="mobile_menu_estimate">Estimate My Savings</a>
-        <a class="la-arrow-link" href="#business-case" data-la-track="mobile_menu_business_case">Request My Business Case<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="la-arrow-link" href="#business-case" data-la-track="mobile_menu_business_case">Send Me My Business Case<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="la-arrow-link" href="/booking" data-la-booking-link data-la-track="mobile_menu_schedule">Schedule a Financial Assessment<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <p class="la-mobile__contact">It starts with a 30-minute conversation. <a href="mailto:preston@leahyassociates.com">preston@leahyassociates.com</a></p>
       </div>
@@ -1020,7 +1020,7 @@ a.la-card{color: inherit; text-decoration: none;}
 <header class="oc-head">
 <p class="oc-kicker">Opportunity Calculator</p>
 <h2 class="oc-title" id="oc-title">How much cash flow could your business be overlooking?</h2>
-<p class="oc-sub">Get a preliminary estimate based on your workforce and industry.</p>
+<p class="oc-sub">Enter your U.S. employee count to estimate your potential annual savings. Select your industry so we can provide relevant context for your assessment.</p>
 <p class="oc-note" id="oc-payroll">Three standard payroll reports are required to produce an accurate savings estimate.</p>
 </header>
 <div class="oc-grid">
@@ -1047,7 +1047,7 @@ a.la-card{color: inherit; text-decoration: none;}
 <input type="text" id="oc-total" name="total" inputmode="numeric" maxlength="9" placeholder="For example 1,000" aria-describedby="oc-total-err">
 <p class="oc-err" id="oc-total-err" role="alert">Enter your US employee count.</p>
 </div>
-<button type="submit" class="oc-btn">Calculate My Opportunity</button>
+<button type="submit" class="oc-btn">Calculate My Savings</button>
 <noscript><p class="oc-hint">The calculator needs JavaScript. Please enable it or contact us at 214-908-3973.</p></noscript>
 </form>
 <div class="oc-panel" id="oc-panel">
@@ -1081,7 +1081,7 @@ a.la-card{color: inherit; text-decoration: none;}
 <p class="oc-validate"><strong>What would it take to validate this?</strong> Three standard payroll reports allow our team to evaluate eligibility, participation and company-specific economics.</p>
 <div class="oc-next" id="oc-next" hidden>
 <div class="oc-ctas">
-<a class="oc-btn" id="oc-bc" href="#business-case">Request My Business Case</a>
+<a class="oc-btn" id="oc-bc" href="#business-case">Send Me My Business Case</a>
 <button type="button" class="oc-btn2" id="oc-review">Review the Calculation Assumptions</button>
 </div>
 </div>
@@ -1270,8 +1270,9 @@ try{var q=(new URLSearchParams(location.search).get("naics")||"").trim();
         <div class="la-intake__copy">
           <p class="la-eyebrow">Business case request</p>
           <h2 id="la-intake-title">Receive Your Preliminary Business Case</h2>
-          <p class="la-lead">Tell us about your company and its U.S. workforce, and we will request the appropriate documents to prepare a preliminary business case for your review.</p>
-          <p class="la-small">Your information will be used to respond to your request. Three standard payroll reports are required to produce an accurate savings estimate.</p>
+          <p class="la-lead">We'll prepare an executive summary of your estimated financial opportunity, the assumptions behind it and what your team would need to validate the savings.</p>
+          <p class="la-lead" style="margin-top:12px">Review it with your CFO, ownership group or existing advisors before deciding whether to proceed.</p>
+          <p class="la-small">Your information will be used to respond to your request.</p>
         </div>
         <div class="la-intake__panel">
           <div class="la-calc-summary" id="la-calc-summary" hidden aria-live="polite">
@@ -1337,7 +1338,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <p class="la-cta__body">If there’s a fit, we screen the business, show you what we found and the assumptions behind it, and you decide whether validation is worth your team’s time.</p>
         <div class="la-tiers la-tiers--dark">
           <a class="la-btn la-btn--light" href="#opportunity-calculator" data-la-track="page_cta_cta_estimate">Estimate My Opportunity</a>
-          <a class="la-arrow-link" href="#business-case" data-la-track="page_cta_cta_business_case">Request My Business Case<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="la-arrow-link" href="#business-case" data-la-track="page_cta_cta_business_case">Send Me My Business Case<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="la-arrow-link" href="/booking" data-la-booking-link data-la-track="page_cta_cta_schedule">Schedule a Financial Assessment<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="la-cta__signoff">Find the gap. Quantify the economics. Assign ownership. Capture the value.</p>
@@ -1375,7 +1376,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
             <li><a href="/meet-the-team">Meet The Team</a></li>
             <li><a href="/#contact">Contact</a></li>
             <li><a href="/#opportunity-calculator" data-la-track="footer_estimate">Estimate My Opportunity</a></li>
-            <li><a href="#business-case" data-la-track="footer_business_case">Request My Business Case</a></li>
+            <li><a href="#business-case" data-la-track="footer_business_case">Send Me My Business Case</a></li>
             <li><a href="/booking" data-la-booking-link data-la-track="footer_schedule">Schedule a Financial Assessment</a></li>
           </ul>
         </nav>
