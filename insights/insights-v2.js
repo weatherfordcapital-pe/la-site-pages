@@ -309,6 +309,30 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
+  /* ---- Listing card dates: show day-first 19/12/2026 as December 19, 2026 ---- */
+  function formatCardDates() {
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    document.querySelectorAll(".blog-publish-date").forEach(function (el) {
+      var t = el.textContent || "";
+      var m = t.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+      if (!m) return;
+      var d = Number(m[1]), mo = Number(m[2]);
+      if (mo > 12 && d <= 12) { var x = d; d = mo; mo = x; }
+      if (mo < 1 || mo > 12 || d < 1 || d > 31) return;
+      el.textContent = t.replace(m[0], months[mo - 1] + " " + d + ", " + m[3]);
+    });
+  }
+  function watchCardDates() {
+    formatCardDates();
+    if (!window.MutationObserver) return;
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      setTimeout(function () { pending = false; formatCardDates(); }, 50);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   function init() {
     mountLogos();
     initHeader();
@@ -319,6 +343,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     initTracking();
     setYear();
     syncToggles();
+    watchCardDates();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
