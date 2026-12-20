@@ -1717,10 +1717,10 @@ window.__LA_PDF_MODE = "pe";
 <h2 class="la-epsx__title" id="enterprise-program-scale-title">Proven at Enterprise Scale. Built for 100 to 100,000+ W-2 Workforces.</h2>
 <p class="la-epsx__sub">The program L&amp;A deploys already operates at enterprise scale across organizations such as:</p>
 <ul class="la-epsx__kpis">
-<li class="la-epsx__kpi"><p class="la-epsx__num">33,000</p><p class="la-epsx__unit">Employees</p><p class="la-epsx__bench"><span class="la-epsx__benchnum">About $14.4 million a year</span><span class="la-epsx__benchlbl">Modeled Benchmark at This Scale</span></p><p class="la-epsx__org">Multi-brand restaurant franchise operator</p><p class="la-epsx__note">On the underlying program.</p></li>
-<li class="la-epsx__kpi"><p class="la-epsx__num">8,000</p><p class="la-epsx__unit">Employees per week</p><p class="la-epsx__bench"><span class="la-epsx__benchnum">About $3.5 million a year</span><span class="la-epsx__benchlbl">Modeled Benchmark at This Scale</span></p><p class="la-epsx__org">Staffing and workforce group</p><p class="la-epsx__note">On the underlying program.</p></li>
-<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">$2 million</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Travel company</p><p class="la-epsx__note">800 enrolled employees, over the life of the account on the underlying program.</p></li>
-<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">Over $1 million</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Healthcare and nursing care group</p><p class="la-epsx__note">On the underlying program since 2022, across nursing, social service, and housekeeping staff.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">~$14.4M / yr</p><p class="la-epsx__unit">Modeled Benchmark at This Scale</p><p class="la-epsx__bench la-epsx__bench--scale"><span class="la-epsx__benchlbl">33,000 Employees</span></p><p class="la-epsx__org">Multi-brand restaurant franchise operator</p><p class="la-epsx__note">On the underlying program.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">~$3.5M / yr</p><p class="la-epsx__unit">Modeled Benchmark at This Scale</p><p class="la-epsx__bench la-epsx__bench--scale"><span class="la-epsx__benchlbl">8,000 Employees per Week</span></p><p class="la-epsx__org">Staffing and workforce group</p><p class="la-epsx__note">On the underlying program.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">$2M</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Travel company</p><p class="la-epsx__note">800 enrolled employees, over the life of the account on the underlying program.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">$1M+</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Healthcare and nursing care group</p><p class="la-epsx__note">On the underlying program since 2022, across nursing, social service, and housekeeping staff.</p></li>
 </ul>
 <div class="la-epsx__foot"><p>All four organization profiles and both cumulative realized figures are from organizations on the underlying program that L&amp;A deploys. "Modeled Benchmark at This Scale" is a preliminary screening estimate using the L&amp;A Opportunity Calculator assumptions (US employees multiplied by 70% estimated qualification, 89% estimated participation, and $700 annual savings per participating employee; for the staffing example, assuming 8,000 active employees on payroll), net of estimated fees, and is not a realized result for that organization.</p><p>Figures are benchmarks derived from realized client savings data. Results vary by company. Past results do not guarantee future outcomes.</p></div>
 </div>
@@ -2342,4 +2342,31 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 #tier2-modeled-benchmarks .la-t2kpi__annual dd{font-size:1rem;}
 }
 #tier2-modeled-benchmarks .la-t2kpi dt{letter-spacing:0.02em;}
+</style>
+<style id="la-v3-visual-polish">
+/* v3 visual polish: crisp gold Business Type pill shadow */
+#tier2-modeled-benchmarks .la-t2card__type span{box-shadow:0 2px 10px rgba(227,157,22,0.35);}
+/* Enterprise Program Scale: single-line institutional figures, generous inline padding */
+#enterprise-program-scale .la-container{padding-inline:max(32px,4vw);}
+#enterprise-program-scale .la-epsx__kpi{padding-left:20px;padding-right:20px;}
+#enterprise-program-scale .la-epsx__kpi:first-child{padding-left:0;}
+#enterprise-program-scale .la-epsx__num,#enterprise-program-scale .la-epsx__num--gold{white-space:nowrap;font-size:clamp(2.25rem,1.1rem + 1.8vw,2.75rem);letter-spacing:-0.015em;font-variant-numeric:tabular-nums;}
+#enterprise-program-scale .la-epsx__bench--scale{margin:0;}
+@media (min-width:1024px) and (max-width:1199px){
+#enterprise-program-scale .la-epsx__kpi{padding-left:18px;padding-right:18px;}
+#enterprise-program-scale .la-epsx__kpi:first-child{padding-left:0;}
+#enterprise-program-scale .la-epsx__num,#enterprise-program-scale .la-epsx__num--gold{font-size:clamp(1.75rem,0.6rem + 1.9vw,2.25rem);}
+}
+@media (max-width:1023px){
+#enterprise-program-scale .la-epsx__kpi,#enterprise-program-scale .la-epsx__kpi:first-child,#enterprise-program-scale .la-epsx__kpi:nth-child(3){padding-left:0;padding-right:0;}
+}
+@media (max-width:599px){
+#enterprise-program-scale .la-container{padding-inline:20px;}
+#enterprise-program-scale .la-epsx__num,#enterprise-program-scale .la-epsx__num--gold{font-size:clamp(2.25rem,1.6rem + 3vw,3rem);}
+}
+/* FILTER BY INDUSTRY: single-row pill bar on desktop */
+@media (min-width:1024px){
+.la-t2 .la-t2-filters{gap:8px;}
+.la-t2 .la-t2-pill{font-size:13px;padding:7px 14px;white-space:nowrap;}
+}
 </style>
