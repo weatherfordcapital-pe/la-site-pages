@@ -1,5 +1,23 @@
+<style id="la-rw-css">
+.la-rw-ol{margin:14px 0 0;padding-left:1.4em;max-width:760px;display:grid;gap:8px}
+.la-rw-ol li{padding-left:4px}
+.la-rw-tablewrap{overflow-x:auto;margin-top:8px}
+.la-rw-tablewrap .la-ben-table{margin-top:16px}
+.la-rw .la-prose>p+p,.la-rw .la-prose>p+ul,.la-rw .la-prose>ul+p,.la-rw .la-prose>p+ol,.la-rw .la-prose>ol+p,.la-rw .la-prose>p+div,.la-rw .la-prose>div+p,.la-rw .la-prose>div+ul,.la-rw .la-prose>ul+div,.la-rw .la-prose>p+.la-pg-links,.la-rw .la-prose>ul+.la-pg-links,.la-rw .la-prose>ol+.la-pg-links,.la-rw .la-prose>div+.la-pg-links{margin-top:14px}
+.la-rw .la-prose h3{margin:26px 0 8px;font-size:1.25rem;line-height:1.3}
+.la-rw .la-prose ul.la-pg-list{margin-top:12px}
+.la-rw-aeo{max-width:760px}
+.la-rw-aeo .la-lead{font-size:1.125rem}
+.la-rw .la-prose .la-small{font-size:.9375rem;color:var(--la-muted,#4F5560)}
+.la-rw-faq details{border-bottom:1px solid var(--la-rule,rgba(3,33,61,.16));padding:18px 0}
+.la-rw-faq summary{cursor:pointer;font-weight:600;font-size:1.0625rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.la-rw-faq summary::-webkit-details-marker{display:none}
+.la-rw-faq summary::after{content:"+";color:var(--la-accent,#B8944A);font-size:1.4rem;line-height:1}
+.la-rw-faq details[open] summary::after{content:"\2212"}
+.la-rw-faq .la-cpa-ans{margin-top:10px;max-width:760px}
+.la-rw-related{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:8px}
+</style>
 <!-- Leahy &amp; Associates · results page (gate OPEN) · self-contained Custom HTML (paste into one Custom HTML/Javascript element). -->
-<!-- Page SEO (builder panel, not in this block): title "Results | Leahy &amp; Associates" · canonical https://leahyassociates.com/results · description "Realized client results from Leahy &amp; Associates, reported net of applicable fees." -->
 <!-- Google Tag Manager (GTM-NC3XXG2K). GA4 G-SLWSZ3G4JJ is configured inside GTM, so no gtag.js here. The LinkedIn Insight Tag is added later as a GTM tag once the Partner ID exists. Use ONE placement: if this snippet is also pasted in the HighLevel funnel Tracking Code, remove one of them. -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC3XXG2K');</script>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC3XXG2K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -833,20 +851,31 @@ a.la-card{color: inherit; text-decoration: none;}
   <section class="la-band la-band--navy la-pagehead" aria-labelledby="la-page-title">
     <div class="la-container">
       <div class="la-pagehead__inner">
-        <p class="la-eyebrow">L&amp;A · Enterprise Value Creation</p>
-        <h1 id="la-page-title">Results</h1>
-        <p class="la-lead">Realized. Not Projected.</p>
+        <p class="la-eyebrow">L&amp;A · Results</p>
+        <h1 id="la-page-title">Verified employer cash flow case studies.</h1>
+        <p class="la-lead">Realized. Not projected. Every result below is anonymous, measured in cash the business kept and reported net of fees.</p>
+<div class="la-hhero__actions">
+<a class="la-btn la-btn--light" href="/#opportunity-calculator" data-la-track="results_hero_primary">Estimate My Savings</a>
+</div>
       </div>
     </div>
   </section>
 
-  <section class="la-band la-anchor" id="case-library" aria-labelledby="la-lib-title">
+  
+<section aria-label="Summary" class="la-band la-rw la-rw-aeo-band" id="summary">
+<div class="la-container">
+<div class="la-prose la-rw-aeo">
+<p class="la-lead">L&amp;A publishes verified employer cash flow case studies with two approved, anonymous results. A 1,960-employee client kept $437K net of fees over six months. A restaurant group client kept $54K net in its first full month. Both are realized results, measured in cash the business kept and labeled by stage. Results vary by company. Figures are benchmarks derived from realized client savings data.</p>
+</div>
+</div>
+</section>
+<section class="la-band la-anchor" id="case-library" aria-labelledby="la-lib-title">
     <div class="la-container">
       <div class="la-section-head">
-        <h2 id="la-lib-title">Case studies</h2>
+        <h2 id="la-lib-title">Case study library</h2>
         <p class="la-lead">Anonymous results from L&amp;A engagements, reported net of applicable fees. Results vary with company circumstances.</p>
       </div>
-      <!-- CASE LIBRARY. See "HOW TO ADD A CASE STUDY" below. -->
+      
       <ul class="la-casegrid">
         <li class="la-casecard-wrap" data-case-tags="restaurants"><article class="la-card la-casecard">
           <p class="la-casecard__industry">Confidential hospitality engagement &middot; 1,960 employees</p>
@@ -864,7 +893,8 @@ a.la-card{color: inherit; text-decoration: none;}
     </div>
   </section>
 
-  <section class="la-band la-band--alt" id="case-details" aria-label="Case study details">
+  
+<section class="la-band la-band--alt" id="case-details" aria-label="Case study details">
     <div class="la-container">
       <div class="la-cases">
       <article class="la-case la-anchor" id="case-437k" aria-labelledby="case-437k-title">
@@ -879,16 +909,16 @@ a.la-card{color: inherit; text-decoration: none;}
       </ul>
         <dl class="la-case__body">
           <div><dt>Operating environment</dt><dd>A business with 1,960 employees analyzed, where workforce economics sat between finance, operations and outside advisors.</dd></div>
-          <div><dt>What management overlooked</dt><dd>A recurring opportunity that no single function owned, so it had gone unexamined.</dd></div>
+          <div><dt>What management overlooked</dt><dd>Workforce costs were spread across finance, operations and outside advisors, and had gone unexamined as one opportunity.</dd></div>
           <div><dt>What changed</dt><dd>The estimate was validated against the company's own records and executed with qualified specialists, with management retaining control throughout.</dd></div>
           <div><dt>How the result was measured</dt><dd>Cash the business actually retained, measured monthly over six months and reported net of fees. Every number is labeled with the stage it has reached, from Identified to Realized.</dd></div>
-          <div><dt>What another company should evaluate</dt><dd><ul class="la-pg-list"><li>Which recurring cost lines sit between finance, operations and your advisors.</li><li>Who owns each of them today.</li><li>Whether each estimate has been rebuilt from your own records.</li><li>Whether each number is labeled with its stage and reported net of fees.</li></ul></dd></div>
+          <div><dt>What another company should evaluate</dt><dd><ul class="la-pg-list"><li>Which recurring cost lines sit between finance, operations and your advisors.</li><li>Has each estimate been rebuilt from your own records?</li><li>Whether each estimate has been rebuilt from your own records.</li><li>Whether each number is labeled with its stage and reported net of fees.</li></ul></dd></div>
         </dl>
         <div class="la-measured la-anchor" id="how-measured">
         <ol class="la-measured__stages" aria-label="Reporting stages">
           <li class="la-measured__stage"><span class="la-measured__name">Identified</span><span class="la-measured__desc">Screened from limited data, shown as a range</span></li>
           <li class="la-measured__stage"><span class="la-measured__name">Validated</span><span class="la-measured__desc">Rebuilt from the company's own records</span></li>
-          <li class="la-measured__stage"><span class="la-measured__name">Contracted</span><span class="la-measured__desc">Approved, owners named, terms agreed</span></li>
+          <li class="la-measured__stage"><span class="la-measured__name">Contracted</span><span class="la-measured__desc">Approved, leads named, terms agreed</span></li>
           <li class="la-measured__stage"><span class="la-measured__name">Implemented</span><span class="la-measured__desc">The change is live</span></li>
           <li class="la-measured__stage is-result"><span class="la-measured__name">Realized</span><span class="la-measured__desc">Cash the business actually retained, measured monthly, net of fees</span><span class="la-measured__tag">Stage of the $437K</span></li>
         </ol>
@@ -908,59 +938,37 @@ a.la-card{color: inherit; text-decoration: none;}
         <p class="la-case__back"><a class="la-arrow-link" href="#case-library">Back to all results<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </article>
       </div>
-      <p class="la-roma__note">Realized results are net of applicable fees. Figures do not imply enterprise value.</p>
-      <!--
-  =====================================================================
-  HOW TO ADD A CASE STUDY
-  Preferred: add one dict to CASES in src/rev4.py and run build.py. The card appears on Results, on the homepage
-  Case Studies section, and on every industry page whose key is in "tags"
-  (restaurants | home-healthcare | staffing | manufacturing).
-  By hand (this page only): paste the step 1 card into <ul class="la-casegrid"> and the step 2 block into <div class="la-cases">,
-  using the same lower-case id. Then also paste the card on the matching industry page.
-  Rules: anonymous only. No client name, person, email, phone, address, vendor, administrator, payroll system, logo or testimonial.
-  Realized value only, never projections. Net of applicable fees. Any annualized figure must be labeled annualized run rate. Do not imply enterprise value.
-  Workforce bands: Under 500 | 500 to 999 | 1,000 to 4,999 | 5,000 or more employees.
-
-  STEP 1 card:
-        <li class="la-casecard-wrap" data-case-tags="INDUSTRY-KEY"><article class="la-card la-casecard">
-          <p class="la-casecard__industry">INDUSTRY</p>
-          <p class="la-casecard__headline"><span class="la-casecard__amount">$000,000</span><span class="la-casecard__label">additional cash retained</span></p>
-          <dl class="la-casecard__facts"><div><dt>Workforce</dt><dd>WORKFORCE BAND</dd></div><div><dt>Measured over</dt><dd>N months</dd></div></dl>
-          <a class="la-arrow-link" href="/results#case-UNIQUE-ID">Read the case study</a>
-        </article></li>
-
-  STEP 2 detail:
-      <article class="la-case la-anchor" id="case-UNIQUE-ID" aria-labelledby="case-UNIQUE-ID-title" data-case-tags="INDUSTRY-KEY">
-        <header class="la-case__head">
-          <p class="la-eyebrow">INDUSTRY · WORKFORCE BAND · N months</p>
-          <h3 class="la-case__title" id="case-UNIQUE-ID-title">$000,000 additional cash retained in N months.</h3>
-        </header>
-        <dl class="la-case__body">
-          <div><dt>Situation</dt><dd>One or two plain sentences, no identifying details.</dd></div>
-          <div><dt>Opportunity</dt><dd>What was found and why it had no owner.</dd></div>
-          <div><dt>Execution</dt><dd>How it was validated and carried out, with management in control.</dd></div>
-          <div class="la-case__result"><dt>Realized result</dt><dd><strong>$000,000</strong> additional cash retained over N months, net of applicable fees.</dd></div>
-        </dl>
-        <p class="la-case__back"><a class="la-arrow-link" href="#case-library">Back to all results</a></p>
-      </article>
-  =====================================================================
--->
+      <p class="la-roma__note">Realized results are net of applicable fees. Figures do not imply a company valuation.</p>
+      
     </div>
   </section>
 
-  <section class="la-band" aria-labelledby="la-report-title">
+  
+<section class="la-band" aria-labelledby="la-report-title">
     <div class="la-container">
-      <div class="la-section-head"><h2 id="la-report-title">Every number we report tells you what stage it has reached.</h2><p class="la-lead">We do not confuse an identified opportunity with a financial result.</p></div>
+      <div class="la-section-head"><h2 id="la-report-title">How to read a result.</h2><p class="la-lead">We do not confuse an identified opportunity with a financial result.</p></div>
       <p class="la-pg-links"><a class="la-arrow-link" href="/our-approach#stages" data-la-track="results_stages">See the five reporting stages<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
   </section>
 
-  <section class="la-band la-band--navy la-cta" aria-labelledby="la-cta-title">
+  
+<div class="la-cpa">
+<section aria-labelledby="la-faq-title" class="la-band la-cpa-faq la-band--alt" id="faq">
+<div class="la-container">
+<div class="la-section-head">
+<p class="la-eyebrow">Questions we hear</p>
+<h2 id="la-faq-title">Questions we hear, answered.</h2>
+</div>
+<div class="la-cpa-faqlist la-rw-faq"><details><summary>What realized cash flow results have L&amp;A clients kept?</summary><div class="la-cpa-ans"><p>Two approved anonymous results are published. A 1,960-employee client kept $437K net of fees over six months, and a restaurant group client kept $54K net in its first full month.</p></div></details><details><summary>Are these results reported before or after fees?</summary><div class="la-cpa-ans"><p>After fees. Every realized figure on this page is net of fees.</p></div></details><details><summary>Why are the clients anonymous?</summary><div class="la-cpa-ans"><p>Client confidentiality. Results are described by workforce size or business type only.</p></div></details><details><summary>Will our company see the same result?</summary><div class="la-cpa-ans"><p>Results vary by company, and past results do not guarantee future outcomes. Your estimate is rebuilt from your own records before you commit.</p></div></details></div>
+</div>
+</section>
+</div>
+<section class="la-band la-band--navy la-cta" aria-labelledby="la-cta-title">
     <div class="la-container">
       <div class="la-cta__inner">
         <img class="la-cta__mark" data-la-logo="monogram" alt="" width="56" height="56" hidden>
-        <h2 id="la-cta-title">Start with a 30-minute conversation.</h2>
-        <p class="la-cta__body">If there’s a fit, we screen the business, show you what we found and the assumptions behind it, and you decide whether validation is worth your team’s time.</p>
+        <h2 id="la-cta-title">Check your own numbers.</h2>
+        <p class="la-cta__body">Enter your industry and U.S. employee count in the Opportunity Calculator to see a first estimate.</p>
         <div class="la-tiers la-tiers--dark">
           <a class="la-btn la-btn--light" href="/#opportunity-calculator" data-la-track="page_cta_cta_estimate">Estimate My Opportunity</a>
           <a class="la-arrow-link" href="/#business-case" data-la-track="page_cta_cta_business_case">Send Me My Business Case<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -1010,7 +1018,7 @@ a.la-card{color: inherit; text-decoration: none;}
           <address class="la-footer__contact">
             <a href="mailto:preston@leahyassociates.com">preston@leahyassociates.com</a>
             <a href="tel:+12149083973" data-la-track="footer_phone">214-908-3973</a>
-            <a class="la-footer__social" href="https://www.linkedin.com/in/prestonleahype" rel="noopener" target="_blank" data-la-track="footer_linkedin"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 5.6H1.2V15h2.4V5.6ZM2.4 1.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM15 9.7c0-2.5-1.3-4.3-3.6-4.3-1.1 0-1.9.6-2.3 1.2v-1H6.8V15h2.4v-4.9c0-1.3.6-2.2 1.7-2.2s1.6.8 1.6 2.2V15H15V9.7Z"/></svg>Preston Leahy on LinkedIn</a>
+            <a class="la-footer__social" href="https://www.linkedin.com/company/leahyassociates" rel="noopener" target="_blank" data-la-track="footer_linkedin"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 5.6H1.2V15h2.4V5.6ZM2.4 1.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM15 9.7c0-2.5-1.3-4.3-3.6-4.3-1.1 0-1.9.6-2.3 1.2v-1H6.8V15h2.4v-4.9c0-1.3.6-2.2 1.7-2.2s1.6.8 1.6 2.2V15H15V9.7Z"/></svg>L&amp;A on LinkedIn</a>
             <style>
             .la-social-row{display:flex;flex-wrap:nowrap;width:max-content;gap:0 4px;margin:4px 0 0 -6px}
             .la-social-row a.la-social-row__a{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -1328,4 +1336,3 @@ a.la-card{color: inherit; text-decoration: none;}
 })();
 
 </script>
-
