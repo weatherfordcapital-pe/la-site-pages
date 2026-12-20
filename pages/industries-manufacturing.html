@@ -1920,3 +1920,32 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* v3 visual polish: crisp gold Business Type pill shadow */
 #tier2-modeled-benchmarks .la-t2card__type span{box-shadow:0 2px 10px rgba(227,157,22,0.35);}
 </style>
+<style id="la-t2-dark-contrast-fix">
+/* P0: dark theme turns Tier 2 card surfaces dark navy while KPI text stayed navy. Scope the light-on-dark palette to dark theme only so light cards stay navy-on-white. */
+@media (prefers-color-scheme: dark){
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi dd{color:#FFFFFF !important;}
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi__annual dd{color:#F5B731 !important;border-bottom-color:#E39D16 !important;}
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi dt{color:#CBD5E1 !important;}
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__line{color:#E2E8F0 !important;}
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__co,:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__tag{color:#94A3B8 !important;}
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card{border-color:rgba(255,255,255,0.14) !important;}
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi{border-top-color:rgba(255,255,255,0.14) !important;}
+:root:not([data-la-theme="light"]):not([data-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__foot{border-top-color:rgba(255,255,255,0.14) !important;}
+}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2kpi dd{color:#FFFFFF !important;}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2kpi__annual dd{color:#F5B731 !important;border-bottom-color:#E39D16 !important;}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2kpi dt{color:#CBD5E1 !important;}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2card__line{color:#E2E8F0 !important;}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2card__co,:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2card__tag{color:#94A3B8 !important;}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card{border-color:rgba(255,255,255,0.14) !important;}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2kpi{border-top-color:rgba(255,255,255,0.14) !important;}
+:root[data-la-theme="dark"] #tier2-modeled-benchmarks .la-t2card .la-t2card__foot{border-top-color:rgba(255,255,255,0.14) !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi dd{color:#FFFFFF !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi__annual dd{color:#F5B731 !important;border-bottom-color:#E39D16 !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi dt{color:#CBD5E1 !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__line{color:#E2E8F0 !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__co,:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__tag{color:#94A3B8 !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card{border-color:rgba(255,255,255,0.14) !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi{border-top-color:rgba(255,255,255,0.14) !important;}
+:root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__foot{border-top-color:rgba(255,255,255,0.14) !important;}
+</style>
