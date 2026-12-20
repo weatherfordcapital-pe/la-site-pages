@@ -1,3 +1,33 @@
+<style id="la-t2-cards-2026-12-20">
+.la-t2cards-intro{max-width:860px;margin:16px 0 0;}
+.la-t2cards-intro p{margin:0 0 12px;line-height:1.6;}
+.la-t2-filters{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px;}
+.la-t2-pill{appearance:none;cursor:pointer;padding:9px 16px;border:1px solid #03213D;border-radius:999px;background:#fff;color:#03213D;font:inherit;font-size:0.9375rem;font-weight:600;line-height:1.3;}
+.la-t2-pill:hover{background:#f3f1ec;}
+.la-t2-pill[aria-pressed="true"]{background:#03213D;color:#fff;}
+.la-t2-pill:focus-visible,.la-t2-more:focus-visible{outline:3px solid #E39D16;outline-offset:2px;}
+.la-t2-count{margin:0 0 18px;font-size:var(--la-small);color:var(--la-muted);}
+.la-t2grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+.la-t2card-wrap{min-width:0;}
+.la-t2card-wrap[hidden]{display:none!important;}
+.la-t2 .la-t2card{background:#fff;border-color:rgba(3,33,61,0.14);border-top:4px solid #E39D16;display:grid;gap:12px;}
+.la-t2card__badge{margin:0;}
+.la-t2card__badge span{display:inline-block;padding:4px 10px;border-radius:999px;background:#03213D;color:#fff;font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;line-height:1.4;}
+.la-t2card__co{margin:0;color:#03213D;}
+.la-t2 .la-t2card .la-casecard__amount{color:#03213D;}
+.la-t2-morewrap{margin:26px 0 0;text-align:center;}
+.la-t2-more{appearance:none;cursor:pointer;padding:12px 24px;border:2px solid #03213D;border-radius:2px;background:#fff;color:#03213D;font:inherit;font-weight:600;}
+.la-t2-more:hover{background:#03213D;color:#fff;}
+.la-t2 .la-t2-note{margin-top:26px;line-height:1.6;}
+.la-eps-intro{margin:0 0 22px;}
+.la-eps-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+.la-eps-card{border-top:4px solid #E39D16!important;background:#fff!important;display:grid;gap:10px;align-content:start;}
+.la-eps-card .la-casecard__amount{color:#03213D;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.1rem);}
+.la-eps-card .la-casecard__industry{color:#03213D;}
+.la-eps-disc{margin-top:20px;}
+@media (max-width:1023px){.la-t2grid{grid-template-columns:repeat(2,minmax(0,1fr));}.la-eps-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:599px){.la-t2grid,.la-eps-grid{grid-template-columns:minmax(0,1fr);gap:16px;}.la-t2 .la-t2card,.la-eps-card{padding:22px;}.la-t2-filters{gap:8px;}.la-t2-pill{padding:8px 13px;font-size:0.875rem;}}
+</style>
 <style id="la-rw-css">
 .la-rw-ol{margin:14px 0 0;padding-left:1.4em;max-width:760px;display:grid;gap:8px}
 .la-rw-ol li{padding-left:4px}
@@ -1048,22 +1078,26 @@ a.la-card{color: inherit; text-decoration: none;}
 <div class="la-section-head">
 <h2 id="enterprise-program-scale-title">Enterprise program scale.</h2>
 </div>
-<div class="la-prose" style="margin-top:16px">
-<p>The program L&amp;A deploys already operates at enterprise scale across organizations such as a multi-brand restaurant franchise operator (33,000 employees), a staffing and workforce group (8,000 employees per week), a travel company (800 enrolled employees, with $2 million in cumulative realized savings over the life of the account on the underlying program), and a healthcare and nursing care group (on the underlying program since 2022, with over $1 million in cumulative realized savings across nursing, social service, and housekeeping staff). Figures are benchmarks derived from realized client savings data. Results vary by company. Past results do not guarantee future outcomes.</p>
-</div>
+<p class="la-lead la-eps-intro">The program L&amp;A deploys already operates at enterprise scale across organizations such as:</p>
+<ul class="la-eps-grid"><li class="la-casecard-wrap"><article class="la-card la-casecard la-eps-card"><p class="la-casecard__industry">Multi-brand restaurant franchise operator</p><p class="la-casecard__headline"><span class="la-casecard__amount">33,000 employees</span></p><p class="la-proofcard__summary">On the underlying program.</p></article></li><li class="la-casecard-wrap"><article class="la-card la-casecard la-eps-card"><p class="la-casecard__industry">Staffing and workforce group</p><p class="la-casecard__headline"><span class="la-casecard__amount">8,000 employees per week</span></p><p class="la-proofcard__summary">On the underlying program.</p></article></li><li class="la-casecard-wrap"><article class="la-card la-casecard la-eps-card"><p class="la-casecard__industry">Travel company</p><p class="la-casecard__headline"><span class="la-casecard__amount">$2 million cumulative realized</span></p><p class="la-proofcard__summary">800 enrolled employees, over the life of the account on the underlying program.</p></article></li><li class="la-casecard-wrap"><article class="la-card la-casecard la-eps-card"><p class="la-casecard__industry">Healthcare and nursing care group</p><p class="la-casecard__headline"><span class="la-casecard__amount">Over $1 million cumulative realized</span></p><p class="la-proofcard__summary">On the underlying program since 2022, across nursing, social service, and housekeeping staff.</p></article></li></ul>
+<p class="la-roma__note la-eps-disc">Figures are benchmarks derived from realized client savings data. Results vary by company. Past results do not guarantee future outcomes.</p>
 </div>
 </section>
 
 <section class="la-band la-rw la-band--alt la-anchor la-t2" id="tier2-modeled-benchmarks" aria-labelledby="tier2-modeled-benchmarks-title">
 <div class="la-container">
 <div class="la-section-head">
-<h2 id="tier2-modeled-benchmarks-title">Modeled cash flow benchmarks across 3 healthcare services companies.</h2>
+<h2 id="tier2-modeled-benchmarks-title">Modeled assessment benchmarks for 3 individual healthcare services companies.</h2>
 <p class="la-t2-badge"><span>Stage: Modeled / Identified (Payroll-Data Assessments)</span></p>
 </div>
-<div class="la-prose la-t2-body" style="margin-top:16px">
-<p>Across <strong>3 PE-backed healthcare services companies</strong>, L&amp;A analyzed <strong>1,348 W-2 employees</strong>. <strong>899 employees qualified</strong> (<strong>67%</strong> qualification rate), producing <strong>$895K in modeled recurring annual cash savings</strong> (<strong>$75K per month</strong>), net of program administrative fees. That equals <strong>$995 in modeled annual savings per qualified employee</strong>.</p>
-<p>L&amp;A works with healthcare and home-care employers from 100+ employees up through enterprise multi-site care networks with 10,000+ employees and multi-unit private equity portfolios. This 3-company benchmark cohort covers broader healthcare services organizations and gives leadership a payroll-based reference point before running an agency-specific screen.</p>
-<p><strong>Modeled vs. realized note:</strong> These healthcare cohort figures are <strong>Modeled / Identified</strong> assessments from Financial Impact Statements, net of program administrative fees, and are separate from verified realized monthly savings on the <a href="/results">results page</a>. Realized savings depend on care staff mix, eligibility, and enrollment after implementation.</p>
+<div class="la-t2cards-intro">
+<p>Each card below is one anonymous company from the <strong>3 PE-backed healthcare services companies</strong> in L&amp;A's 31-company modeled assessment library. This cohort covers broader healthcare services organizations, including clinic outpatient services and home health care. Before any employer commits, L&amp;A models the recurring cash opportunity from that company's payroll data in a Financial Impact Statement.</p>
+<p>L&amp;A works with healthcare and home-care employers from 100+ employees up through enterprise multi-site care networks with 10,000+ employees and multi-unit private equity portfolios. These individual company cards give leadership a payroll-based reference point before running an agency-specific screen.</p>
+</div>
+<p class="la-t2-count">Showing all 3 modeled assessments in this sector, smallest to largest by W-2 employees.</p>
+<ul class="la-t2grid la-t2grid--sector" id="la-t2-grid"><li class="la-casecard-wrap la-t2card-wrap" data-t2-card data-sector="healthcare"><article class="la-card la-casecard la-t2card" aria-labelledby="la-t2-co-30"><p class="la-t2card__badge"><span>Modeled Assessment</span></p><p class="la-eyebrow la-proofcard__client la-t2card__co" id="la-t2-co-30">Anonymized Company 30</p><p class="la-casecard__industry">Home Health Care &middot; Healthcare Services</p><p class="la-casecard__headline"><span class="la-casecard__amount">$304,107</span><span class="la-casecard__label">modeled annual net employer savings</span></p><dl class="la-casecard__facts"><div><dt>W-2 employees</dt><dd>371</dd></div><div><dt>Stage</dt><dd>Modeled / Identified, before implementation</dd></div><div><dt>Basis</dt><dd>Company payroll data, net of program administrative fees</dd></div></dl><p class="la-proofcard__summary">A home health care company with <strong>371 W-2 employees</strong> was modeled to save <strong>$304,107 per year</strong>, net of program administrative fees.</p></article></li><li class="la-casecard-wrap la-t2card-wrap" data-t2-card data-sector="healthcare"><article class="la-card la-casecard la-t2card" aria-labelledby="la-t2-co-29"><p class="la-t2card__badge"><span>Modeled Assessment</span></p><p class="la-eyebrow la-proofcard__client la-t2card__co" id="la-t2-co-29">Anonymized Company 29</p><p class="la-casecard__industry">Clinic Outpatient Services &middot; Healthcare Services</p><p class="la-casecard__headline"><span class="la-casecard__amount">$459,213</span><span class="la-casecard__label">modeled annual net employer savings</span></p><dl class="la-casecard__facts"><div><dt>W-2 employees</dt><dd>486</dd></div><div><dt>Stage</dt><dd>Modeled / Identified, before implementation</dd></div><div><dt>Basis</dt><dd>Company payroll data, net of program administrative fees</dd></div></dl><p class="la-proofcard__summary">An outpatient clinic services company with <strong>486 W-2 employees</strong> was modeled to save <strong>$459,213 per year</strong>, net of program administrative fees.</p></article></li><li class="la-casecard-wrap la-t2card-wrap" data-t2-card data-sector="healthcare"><article class="la-card la-casecard la-t2card" aria-labelledby="la-t2-co-31"><p class="la-t2card__badge"><span>Modeled Assessment</span></p><p class="la-eyebrow la-proofcard__client la-t2card__co" id="la-t2-co-31">Anonymized Company 31</p><p class="la-casecard__industry">Clinic Outpatient Services &middot; Healthcare Services</p><p class="la-casecard__headline"><span class="la-casecard__amount">$131,515</span><span class="la-casecard__label">modeled annual net employer savings</span></p><dl class="la-casecard__facts"><div><dt>W-2 employees</dt><dd>491</dd></div><div><dt>Stage</dt><dd>Modeled / Identified, before implementation</dd></div><div><dt>Basis</dt><dd>Company payroll data, net of program administrative fees</dd></div></dl><p class="la-proofcard__summary">An outpatient clinic services company with <strong>491 W-2 employees</strong> was modeled to save <strong>$131,515 per year</strong>, net of program administrative fees.</p></article></li></ul>
+<div class="la-prose la-t2-body">
+<p class="la-t2-note"><strong>Modeled vs. realized note:</strong> Every card above is a pre-implementation <strong>Modeled Assessment</strong>. These healthcare cohort figures are <strong>Modeled / Identified</strong> assessments from Financial Impact Statements, net of program administrative fees, and are separate from verified realized monthly savings on the <a href="/results">results page</a>. Realized savings depend on care staff mix, eligibility, and enrollment after implementation.</p>
 <p class="la-roma__note la-t2-disc">Figures are benchmarks derived from realized client savings data. Results vary by company. Past results do not guarantee future outcomes.</p>
 <div class="la-tiers la-t2-ctas"><a class="la-btn la-btn--primary" href="https://leahyassociates.com/?utm_source=site&amp;utm_medium=tier2_benchmarks&amp;utm_campaign=industries_home_healthcare#opportunity-calculator" data-la-track="tier2_modeled_benchmarks_primary">Estimate My Opportunity</a>
 <a class="la-arrow-link" href="https://leahyassociates.com/who-we-serve-private-equity?utm_source=site&amp;utm_medium=tier2_benchmarks&amp;utm_campaign=industries_home_healthcare#model" data-la-track="tier2_modeled_benchmarks_pe_model">Model Portfolio Cash Flow<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
