@@ -1230,8 +1230,11 @@ window.__LA_PDF_MODE = "home";
     file: "LA-Preliminary-Cash-Flow-Estimate",
     booking: "https://leahyassociates.com/booking?utm_source=pdf&utm_medium=calculator_export&utm_campaign=opportunity_calculator"
   };
-  var HL_FORM = "BRcYtxTQ9Yg0ahmw8mEM", HL_LOC = "U7ttsLZoGzbxz7iGAU8H";
-  var HL_URL = "https://backend.leadconnectorhq.com/forms/submit?formId=" + HL_FORM + "&locationId=" + HL_LOC;
+  /* v1.2 iframe: lead capture runs inside the native HighLevel form "[L&A] Calculator PDF Export" (HcXaJgaydJQ0rc2mTqI0). */
+  var HL_ORIGIN = "https://links.monolithic.marketing";
+  var HL_FORM_ID = "HcXaJgaydJQ0rc2mTqI0";
+  var HL_EMBED_JS = HL_ORIGIN + "/js/form_embed.js";
+  var HL_LOC = "U7ttsLZoGzbxz7iGAU8H";
   var DISC = "Figures are benchmarks derived from realized client savings data.";
   var FOOT = "L&A | leahyassociates.com | Figures are benchmarks derived from realized client savings data. Estimates are preliminary, net of estimated fees, and not tax, legal, or accounting advice.";
   var DILIGENCE = "During formal diligence, we work directly with your CFO, CPA, and tax counsel to provide the plan documentation needed for their independent review.";
@@ -1563,54 +1566,28 @@ window.__LA_PDF_MODE = "home";
     setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 4000);
   }
 
-  /* ---------- HighLevel lead capture (non-blocking) ---------- */
-  function utmFromUrl() {
-    var o = {};
-    try { var q = new URLSearchParams(location.search); ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"].forEach(function (k) { if (q.get(k)) o[k] = q.get(k); }); } catch (e) {}
-    return o;
+  /* ---------- HighLevel native form iframe (lead capture) ---------- */
+  function slug(s) { return String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60); }
+  function contentTag(d) {
+    if (MODE === "pe") return d.count + "_companies";
+    var root = document.getElementById("opportunity-calculator");
+    var sel = root && root.querySelector("#oc-industry");
+    if (sel && sel.value) return slug(sel.value);
+    return slug(d.industry) || "not_specified";
   }
-  function captureLead(email, org, d) {
-    var pageUrl = location.origin + location.pathname + "?utm_source=website&utm_medium=calculator_export&utm_campaign=" + CFG.campaign + "#" + CFG.anchor;
-    var fd = {
-      email: email,
-      full_name: org || email.split("@")[0],
-      formId: HL_FORM,
-      location_id: HL_LOC,
-      source: CFG.source,
-      eventData: {
-        url: pageUrl,
-        source: CFG.source,
-        referrer: document.referrer || "",
-        page: { url: pageUrl, title: document.title },
-        utm_source: "website",
-        utm_medium: "calculator_export",
-        utm_campaign: CFG.campaign
-      },
-      Timezone: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ""; } })()
-    };
-    if (org) fd.organization = org;
-    if (MODE === "home") {
-      fd.SLIsgXYkAntCkhQTFkRU = String(d.employees);
-      var root = document.getElementById("opportunity-calculator");
-      var sel = root && root.querySelector("#oc-industry");
-      var opt = sel && sel.value ? sel.options[sel.selectedIndex] : null;
-      var naics = opt ? (root.getAttribute("data-oc-deep-naics") || opt.getAttribute("data-naics") || "") : "";
-      if (naics) fd.x5n8XDidRV7yWAyqbR1b = naics;
-    } else {
-      fd.SLIsgXYkAntCkhQTFkRU = String(d.employees);
-    }
-    var attribution = utmFromUrl();
-    if (Object.keys(attribution).length) fd.eventData.landing_utm = attribution;
-    var body = new FormData();
-    body.append("formData", JSON.stringify(fd));
-    body.append("locationId", HL_LOC);
-    body.append("formId", HL_FORM);
-    try {
-      fetch(HL_URL, { method: "POST", body: body, mode: "cors", credentials: "omit", keepalive: true })
-        .then(function (r) { dl().push({ event: "calc_pdf_lead", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", lead_status: r.ok ? "sent" : "error_" + r.status }); })
-        .catch(function () { dl().push({ event: "calc_pdf_lead", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", lead_status: "network_error" }); });
-    } catch (e) {}
-    return fd;
+  function frameSrc(d) {
+    var q = new URLSearchParams();
+    q.set("us_employees", String(d.employees));
+    q.set("utm_source", "website");
+    q.set("utm_medium", "calculator_export");
+    q.set("utm_campaign", CFG.campaign);
+    q.set("utm_content", contentTag(d));
+    return HL_ORIGIN + "/widget/form/" + HL_FORM_ID + "?" + q.toString();
+  }
+  function loadEmbedScript() {
+    if (document.querySelector('script[src="' + HL_EMBED_JS + '"]')) return;
+    var s = document.createElement("script"); s.src = HL_EMBED_JS; s.async = true;
+    document.head.appendChild(s);
   }
 
   /* ---------- UI ---------- */
@@ -1648,7 +1625,7 @@ window.__LA_PDF_MODE = "home";
   function ensureCss() {
     if (document.getElementById("la-pdfx-css")) return;
     var st = document.createElement("style"); st.id = "la-pdfx-css";
-    st.textContent = CSS + ".la-pdfx-btn.la-pdfx-btn{display:inline-flex;background:#E39D16;color:#03213D;border:2px solid #E39D16;padding:12px 22px;font:600 13px/1.2 \"IBM Plex Sans\",\"Helvetica Neue\",Arial,sans-serif}" +
+    st.textContent = CSS + ".la-pdfx-frame{margin:6px 0 0;width:100%}.la-pdfx-frame[hidden]{display:none}.la-pdfx-iframe{width:100%;border:0;display:block;min-height:300px}.la-pdfx-dlg.la-pdfx-dlg{max-width:560px}.la-pdfx-ok a{font-weight:600;color:#03213D}@media (max-width:520px){.la-pdfx-dlg.la-pdfx-dlg{padding:26px 14px 18px}.la-pdfx-ov{padding:10px}}" + ".la-pdfx-btn.la-pdfx-btn{display:inline-flex;background:#E39D16;color:#03213D;border:2px solid #E39D16;padding:12px 22px;font:600 13px/1.2 \"IBM Plex Sans\",\"Helvetica Neue\",Arial,sans-serif}" +
       ".la-pdfx-btn.la-pdfx-btn:hover{background:#fff;border-color:#fff;color:#03213D}.la-pdfx-wrap--pe .la-pdfx-btn.la-pdfx-btn:hover{background:#03213D;border-color:#03213D;color:#fff}" +
       ".la-pdfx-go.la-pdfx-go{background:#03213D;color:#fff;border:2px solid #03213D;padding:12px 20px}.la-pdfx-go.la-pdfx-go:hover{background:#E39D16;border-color:#E39D16;color:#03213D}" +
       ".la-pdfx-cancel.la-pdfx-cancel{background:#fff;color:#03213D;border:2px solid #03213D;padding:12px 18px}.la-pdfx-x.la-pdfx-x{background:transparent;border:0;color:#03213D}";
@@ -1664,21 +1641,15 @@ window.__LA_PDF_MODE = "home";
       '<p class="la-pdfx-mark">L&amp;A</p>' +
       '<h3 id="la-pdfx-title">Download PDF Summary</h3>' +
       '<p>Enter your work email to download a clean PDF summary you can share with your CFO, CEO, or investment committee. Your estimate on this page stays free to view.</p>' +
-      '<form novalidate>' +
-      '<label for="la-pdfx-email">Work email</label>' +
-      '<input type="email" id="la-pdfx-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="la-pdfx-err">' +
-      '<p class="la-pdfx-err" id="la-pdfx-err" role="alert"></p>' +
-      '<label for="la-pdfx-org">' + CFG.orgLabel + '</label>' +
-      '<input type="text" id="la-pdfx-org" name="organization" autocomplete="organization" maxlength="80">' +
-      '<div class="la-pdfx-actions"><button type="submit" class="la-pdfx-go">Download PDF</button><button type="button" class="la-pdfx-cancel">Not now</button></div>' +
-      '<p class="la-pdfx-fine">We use your email to deliver this summary and to follow up about your estimate. ' + DISC + '</p>' +
-      '</form>' +
-      '<p class="la-pdfx-ok" hidden role="status">Your PDF summary is downloading. If it did not start, <a href="#" class="la-pdfx-again">download it again</a>.</p>' +
+      '<div class="la-pdfx-frame" id="la-pdfx-framewrap">' +
+      '<iframe id="la-pdfx-hl" class="la-pdfx-iframe" title="Download PDF Summary form" data-layout="{\'id\':\'INLINE\'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="[L&amp;A] Calculator PDF Export" data-height="330" data-layout-iframe-id="la-pdfx-hl" data-form-id="' + HL_FORM_ID + '" scrolling="no" style="width:100%;height:330px;border:none;display:block;"></iframe>' +
+      '</div>' +
+      '<p class="la-pdfx-fine">' + DISC + '</p>' +
+      '<p class="la-pdfx-ok" hidden role="status">Your PDF summary is downloading. <a href="#" class="la-pdfx-again">Click here if your PDF did not download automatically</a>.</p>' +
       '</div>';
     document.body.appendChild(overlay);
     overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
     overlay.querySelector(".la-pdfx-x").addEventListener("click", close);
-    overlay.querySelector(".la-pdfx-cancel").addEventListener("click", close);
     overlay.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { close(); return; }
       if (e.key === "Tab") {
@@ -1689,22 +1660,32 @@ window.__LA_PDF_MODE = "home";
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    overlay.querySelector("form").addEventListener("submit", onSubmit);
+    window.addEventListener("message", onHlMessage);
     overlay.querySelector(".la-pdfx-again").addEventListener("click", function (e) { e.preventDefault(); if (lastBlob) download(lastBlob.blob, lastBlob.name); });
   }
   var lastBlob = null;
+  var delivered = false;
   function open(btn) {
     var d = readData();
     if (!d) return;
     pending = d;
     ensureDialog();
     lastFocus = btn || document.activeElement;
-    overlay.querySelector("form").hidden = false;
+    delivered = false;
+    var wrap = overlay.querySelector(".la-pdfx-frame"); wrap.hidden = false;
+    overlay.querySelector(".la-pdfx-fine").hidden = false;
     overlay.querySelector(".la-pdfx-ok").hidden = true;
-    overlay.querySelector(".la-pdfx-err").classList.remove("on");
+    var src = frameSrc(d);
+    var old = overlay.querySelector("#la-pdfx-hl");
+    var ifr = document.createElement("iframe");
+    ["class", "title", "data-layout", "data-trigger-type", "data-trigger-value", "data-activation-type", "data-activation-value", "data-deactivation-type", "data-deactivation-value", "data-form-name", "data-height", "data-layout-iframe-id", "data-form-id", "scrolling", "style"].forEach(function (k) { if (old.hasAttribute(k)) ifr.setAttribute(k, old.getAttribute(k)); });
+    ifr.id = "la-pdfx-hl";
+    ifr.setAttribute("src", src);
+    old.parentNode.replaceChild(ifr, old);
+    loadEmbedScript();
     overlay.hidden = false;
     document.documentElement.style.overflow = "hidden";
-    setTimeout(function () { overlay.querySelector("#la-pdfx-email").focus(); }, 30);
+    setTimeout(function () { try { overlay.querySelector(".la-pdfx-x").focus(); } catch (e) {} }, 30);
     dl().push({ event: "calc_pdf_open", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity" });
   }
   function close() {
@@ -1713,30 +1694,41 @@ window.__LA_PDF_MODE = "home";
     document.documentElement.style.overflow = "";
     if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
   }
-  function showErr(msg) { var e = overlay.querySelector(".la-pdfx-err"); e.textContent = msg; e.classList.add("on"); overlay.querySelector("#la-pdfx-email").focus(); }
-  function onSubmit(e) {
-    e.preventDefault();
-    var email = overlay.querySelector("#la-pdfx-email").value.trim();
-    var org = clean(overlay.querySelector("#la-pdfx-org").value);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr("Enter a valid work email address."); return; }
-    var domain = email.split("@")[1].toLowerCase();
-    if (FREE.indexOf(domain) >= 0) { showErr("Please use your work email so we can prepare this summary for your team."); return; }
-    overlay.querySelector(".la-pdfx-err").classList.remove("on");
+  /* HighLevel posts ["set-sticky-contacts","_ud",<contact JSON>,<locationId>,<fingerprint>] to the parent
+     only after a successful form submission (verified against form_embed.js and a live submit). */
+  function onHlMessage(e) {
+    if (!overlay || overlay.hidden || delivered) return;
+    if (e.origin !== HL_ORIGIN) return;
+    var ifr = overlay.querySelector("#la-pdfx-hl");
+    if (!ifr || e.source !== ifr.contentWindow) return;
+    var m = e.data;
+    if (typeof m === "string") { try { m = JSON.parse(m); } catch (x) { return; } }
+    if (!Array.isArray(m) || m[0] !== "set-sticky-contacts" || m[1] !== "_ud" || m[3] !== HL_LOC) return;
+    var contact = {};
+    try { contact = JSON.parse(m[2]) || {}; } catch (x) { contact = {}; }
+    delivered = true;
+    onLeadConfirmed(contact);
+  }
+  function onLeadConfirmed(contact) {
+    var org = clean(contact.company_name || contact.organization || "");
+    var email = String(contact.email || "").trim();
+    var domain = email.indexOf("@") > 0 ? email.split("@")[1].toLowerCase() : "";
     var d = readData() || pending;
-    if (!d) { showErr("Run the calculator first to see your estimate."); return; }
-    var preparedFor = org || domain;
-    // Lead capture is non-blocking: the PDF is generated and downloaded immediately.
-    captureLead(email, org, d);
+    dl().push({ event: "calc_pdf_lead", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", lead_status: "submitted_hl_iframe" });
+    if (!d) return;
+    var preparedFor = org || domain || "Your Team";
     try {
-      var blob = makePdf(d, clean(preparedFor) || domain);
+      var blob = makePdf(d, clean(preparedFor) || "Your Team");
       var nd = new Date(), name = CFG.file + "-" + nd.getFullYear() + "-" + ("0" + (nd.getMonth() + 1)).slice(-2) + "-" + ("0" + nd.getDate()).slice(-2) + ".pdf";
       lastBlob = { blob: blob, name: name };
       download(blob, name);
-      overlay.querySelector("form").hidden = true;
+      overlay.querySelector(".la-pdfx-frame").hidden = true;
+      overlay.querySelector(".la-pdfx-fine").hidden = true;
       overlay.querySelector(".la-pdfx-ok").hidden = false;
       dl().push({ event: "calc_pdf_download", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", employee_count: d.employees, estimate_annual: Math.round(d.annual) });
     } catch (err) {
-      showErr("We could not build the PDF in this browser. Please try again or use the business case form below.");
+      overlay.querySelector(".la-pdfx-ok").hidden = false;
+      overlay.querySelector(".la-pdfx-ok").textContent = "We could not build the PDF in this browser. Please try again or use the business case form below.";
     }
   }
 
