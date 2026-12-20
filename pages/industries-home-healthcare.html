@@ -1132,10 +1132,10 @@ a.la-card{color: inherit; text-decoration: none;}
 <h2 class="la-epsx__title" id="enterprise-program-scale-title">Proven at Enterprise Scale. Built for 100 to 100,000+ W-2 Workforces.</h2>
 <p class="la-epsx__sub">The program L&amp;A deploys already operates at enterprise scale across organizations such as:</p>
 <ul class="la-epsx__kpis">
-<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">~$14.4M / yr</p><p class="la-epsx__unit">Modeled Benchmark at This Scale</p><p class="la-epsx__bench la-epsx__bench--scale"><span class="la-epsx__benchlbl">33,000 Employees</span></p><p class="la-epsx__org">Multi-brand restaurant franchise operator</p><p class="la-epsx__note">On the underlying program.</p></li>
-<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">~$3.5M / yr</p><p class="la-epsx__unit">Modeled Benchmark at This Scale</p><p class="la-epsx__bench la-epsx__bench--scale"><span class="la-epsx__benchlbl">8,000 Employees per Week</span></p><p class="la-epsx__org">Staffing and workforce group</p><p class="la-epsx__note">On the underlying program.</p></li>
-<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">$2M</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Travel company</p><p class="la-epsx__note">800 enrolled employees, over the life of the account on the underlying program.</p></li>
-<li class="la-epsx__kpi"><p class="la-epsx__num la-epsx__num--gold">$1M+</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Healthcare and nursing care group</p><p class="la-epsx__note">On the underlying program since 2022, across nursing, social service, and housekeeping staff.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__scale">33,000 Employees</p><p class="la-epsx__num la-epsx__num--gold">~$14.4M / yr</p><p class="la-epsx__unit">Modeled Benchmark at This Scale</p><p class="la-epsx__org">Multi-brand restaurant franchise operator</p><p class="la-epsx__note">On the underlying program.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__scale">8,000 Employees / wk</p><p class="la-epsx__num la-epsx__num--gold">~$3.5M / yr</p><p class="la-epsx__unit">Modeled Benchmark at This Scale</p><p class="la-epsx__org">Staffing and workforce group</p><p class="la-epsx__note">On the underlying program.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__scale">800 Enrolled</p><p class="la-epsx__num la-epsx__num--gold">$2M</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Travel company</p><p class="la-epsx__note">800 enrolled employees, over the life of the account on the underlying program.</p></li>
+<li class="la-epsx__kpi"><p class="la-epsx__scale">Since 2022</p><p class="la-epsx__num la-epsx__num--gold">$1M+</p><p class="la-epsx__unit">Cumulative realized</p><p class="la-epsx__org">Healthcare and nursing care group</p><p class="la-epsx__note">On the underlying program since 2022, across nursing, social service, and housekeeping staff.</p></li>
 </ul>
 <div class="la-epsx__foot"><p>All four organization profiles and both cumulative realized figures are from organizations on the underlying program that L&amp;A deploys. "Modeled Benchmark at This Scale" is a preliminary screening estimate using the L&amp;A Opportunity Calculator assumptions (US employees multiplied by 70% estimated qualification, 89% estimated participation, and $700 annual savings per participating employee; for the staffing example, assuming 8,000 active employees on payroll), net of estimated fees, and is not a realized result for that organization.</p><p>Figures are benchmarks derived from realized client savings data. Results vary by company. Past results do not guarantee future outcomes.</p></div>
 </div>
@@ -1980,5 +1980,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 @media (max-width:599px){
 #enterprise-program-scale .la-container{padding-inline:20px;}
 #enterprise-program-scale .la-epsx__num,#enterprise-program-scale .la-epsx__num--gold{font-size:clamp(2.25rem,1.6rem + 3vw,3rem);}
+}
+</style>
+<style id="la-v4-eps-scale-headlines">
+/* v4: prominent bright-white scale headlines above the monumental gold figures */
+#enterprise-program-scale .la-epsx__scale{margin:0 0 2px;color:#FFFFFF;font-family:var(--la-font-display);font-weight:700;font-size:clamp(1.25rem,1.5vw,1.55rem);line-height:1.2;letter-spacing:-0.005em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+@media (min-width:1024px) and (max-width:1199px){
+#enterprise-program-scale .la-epsx__scale{font-size:1.25rem;}
 }
 </style>
