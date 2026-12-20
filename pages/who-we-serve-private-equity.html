@@ -2324,3 +2324,22 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 #enterprise-program-scale .la-epsx__num{white-space:nowrap;}
 #enterprise-program-scale .la-epsx__num--gold{font-size:clamp(2.25rem,1.6rem + 1.4vw,3.1rem);}
 </style>
+<style id="la-pe-kpi-fit-hotfix">
+/* PE Tier 2 KPI fit hotfix: live PE content column is narrower (1150px max) */
+#tier2-modeled-benchmarks .la-t2kpi{grid-template-columns:minmax(0,0.9fr) minmax(0,1.02fr) minmax(0,1.22fr);column-gap:12px;}
+#tier2-modeled-benchmarks .la-t2kpi dd{font-size:1.0625rem;}
+#tier2-modeled-benchmarks .la-t2kpi__annual dd{font-size:1.125rem;}
+@media (min-width:1024px) and (max-width:1199px){
+#tier2-modeled-benchmarks .la-t2card{padding-left:16px;padding-right:16px;}
+#tier2-modeled-benchmarks .la-t2kpi{column-gap:8px;}
+#tier2-modeled-benchmarks .la-t2kpi dd{font-size:0.875rem;}
+#tier2-modeled-benchmarks .la-t2kpi__annual dd{font-size:0.9375rem;}
+}
+@media (min-width:600px) and (max-width:1023px){
+#tier2-modeled-benchmarks .la-t2card{padding-left:16px;padding-right:16px;}
+#tier2-modeled-benchmarks .la-t2kpi{column-gap:8px;}
+#tier2-modeled-benchmarks .la-t2kpi dd{font-size:0.9375rem;}
+#tier2-modeled-benchmarks .la-t2kpi__annual dd{font-size:1rem;}
+}
+#tier2-modeled-benchmarks .la-t2kpi dt{letter-spacing:0.02em;}
+</style>
