@@ -1001,6 +1001,78 @@ a.la-card{color: inherit; text-decoration: none;}
     </div>
   </section>
 
+  <!-- BRAND MARQUEE (upgraded in place 2026-12-20): 19 monochrome marks, label + trademark footnote per Preston approval ask-ud67vy. -->
+  <style id="la-brand-marquee-css">
+#brand-marquee{padding-block:clamp(32px,4vw,52px);background:var(--la-bg);border-top:1px solid var(--la-rule);border-bottom:1px solid var(--la-rule)}
+#brand-marquee .la-bm__label{margin:0 auto 24px;max-width:760px;padding-inline:var(--la-gutter,20px);text-align:center;font-family:var(--la-font-body);font-size:var(--la-label,13px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--la-muted)}
+#brand-marquee .la-bm__viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+#brand-marquee .la-bm__track{display:flex;width:max-content;animation:la-bm-scroll 50s linear infinite;will-change:transform}
+#brand-marquee .la-bm__list{display:flex;align-items:center;gap:clamp(40px,4.5vw,68px);margin:0;padding:0 clamp(20px,2.25vw,34px) 0 0;list-style:none}
+#brand-marquee .la-bm__item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:76px;min-width:72px}
+#brand-marquee .la-bm__item img{display:block;height:calc(var(--h,52) * 1px);width:auto;max-width:240px;object-fit:contain;opacity:.78}
+#brand-marquee:hover .la-bm__track,#brand-marquee:focus-within .la-bm__track{animation-play-state:paused}
+#brand-marquee .la-bm__viewport:focus-visible{outline:2px solid var(--la-gold,#B8944A);outline-offset:-2px}
+#brand-marquee .la-bm__note{margin:20px auto 0;max-width:720px;padding-inline:var(--la-gutter,20px);text-align:center;font-family:var(--la-font-body);font-size:12.5px;line-height:1.55;color:var(--la-muted)}
+@keyframes la-bm-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:640px){#brand-marquee .la-bm__item{height:62px}#brand-marquee .la-bm__item img{height:calc(var(--h,52) * .82px);max-width:180px}#brand-marquee .la-bm__list{gap:34px;padding-right:17px}#brand-marquee .la-bm__track{animation-duration:45s}#brand-marquee .la-bm__note{font-size:12px}}
+@media (prefers-color-scheme:dark){:root:not([data-la-theme="light"]):not([data-theme="light"]) #brand-marquee .la-bm__item img{filter:brightness(0) invert(1);opacity:.82}}
+:root[data-la-theme="dark"] #brand-marquee .la-bm__item img,:root[data-theme="dark"]:not([data-la-theme="light"]) #brand-marquee .la-bm__item img{filter:brightness(0) invert(1);opacity:.82}
+@media (prefers-reduced-motion:reduce){#brand-marquee .la-bm__item img{max-width:100%;width:auto;height:auto;max-height:calc(var(--h,52) * 1px)}#brand-marquee .la-bm__item{width:100%}#brand-marquee .la-bm__track{animation:none;width:auto;display:block}#brand-marquee .la-bm__list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;justify-items:center;gap:26px 18px;max-width:1180px;margin-inline:auto;padding:0 var(--la-gutter,20px)}#brand-marquee .la-bm__item{min-width:0}#brand-marquee .la-bm__list[aria-hidden="true"]{display:none}#brand-marquee .la-bm__viewport{-webkit-mask-image:none;mask-image:none;overflow:visible}}
+@media (prefers-reduced-motion:reduce) and (max-width:900px){#brand-marquee .la-bm__list{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px}}
+@media (prefers-reduced-motion:reduce) and (max-width:480px){#brand-marquee .la-bm__list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+  <section class="la-band" id="brand-marquee" aria-labelledby="brand-marquee-label">
+    <p class="la-bm__label" id="brand-marquee-label">Restaurant brands represented on the underlying program</p>
+    <div class="la-bm__viewport" tabindex="0" role="group" aria-label="Restaurant brand logos, scrolling. Focus or hover to pause.">
+      <div class="la-bm__track">
+        <ul class="la-bm__list">
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/subway.svg" alt="Subway" width="182" height="36" style="--h:36" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/taco-bueno.svg" alt="Taco Bueno" width="54" height="50" style="--h:50" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/uncle-julios.svg" alt="Uncle Julio's" width="85" height="64" style="--h:64" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/freebirds-world-burrito.svg" alt="Freebirds World Burrito" width="134" height="36" style="--h:36" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/bar-louie.svg" alt="Bar Louie" width="54" height="41" style="--h:41" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/burger-king.svg" alt="Burger King" width="49" height="54" style="--h:54" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/popeyes.svg" alt="Popeyes" width="58" height="64" style="--h:64" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/arbys.svg" alt="Arby's" width="75" height="64" style="--h:64" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/papa-johns.svg" alt="Papa John's" width="112" height="43" style="--h:43" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/ihop.svg" alt="IHOP" width="96" height="51" style="--h:51" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/applebees.svg" alt="Applebee's" width="135" height="63" style="--h:63" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/golden-corral.svg" alt="Golden Corral" width="71" height="44" style="--h:44" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/great-american-cookies.svg" alt="Great American Cookies" width="117" height="36" style="--h:36" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/jimmy-johns.svg" alt="Jimmy John's" width="44" height="44" style="--h:44" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/kfc.svg" alt="KFC" width="41" height="66" style="--h:66" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/pretzelmaker.svg" alt="Pretzelmaker" width="116" height="50" style="--h:50" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/marble-slab-creamery.svg" alt="Marble Slab Creamery" width="59" height="59" style="--h:59" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/tommys-tavern-tap.svg" alt="Tommy's Tavern + Tap" width="61" height="45" style="--h:45" decoding="async"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/tio-taco-tequila.svg" alt="Tio Taco + Tequila Bar" width="40" height="39" style="--h:39" decoding="async"></li>
+        </ul>
+        <ul class="la-bm__list" aria-hidden="true">
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/subway.svg" alt="" width="182" height="36" style="--h:36" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/taco-bueno.svg" alt="" width="54" height="50" style="--h:50" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/uncle-julios.svg" alt="" width="85" height="64" style="--h:64" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/freebirds-world-burrito.svg" alt="" width="134" height="36" style="--h:36" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/bar-louie.svg" alt="" width="54" height="41" style="--h:41" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/burger-king.svg" alt="" width="49" height="54" style="--h:54" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/popeyes.svg" alt="" width="58" height="64" style="--h:64" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/arbys.svg" alt="" width="75" height="64" style="--h:64" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/papa-johns.svg" alt="" width="112" height="43" style="--h:43" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/ihop.svg" alt="" width="96" height="51" style="--h:51" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/applebees.svg" alt="" width="135" height="63" style="--h:63" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/golden-corral.svg" alt="" width="71" height="44" style="--h:44" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/great-american-cookies.svg" alt="" width="117" height="36" style="--h:36" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/jimmy-johns.svg" alt="" width="44" height="44" style="--h:44" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/kfc.svg" alt="" width="41" height="66" style="--h:66" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/pretzelmaker.svg" alt="" width="116" height="50" style="--h:50" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/marble-slab-creamery.svg" alt="" width="59" height="59" style="--h:59" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/tommys-tavern-tap.svg" alt="" width="61" height="45" style="--h:45" decoding="async" aria-hidden="true"></li>
+          <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@a75c19834d9253efe5af768c5856b059b606c486/assets/logos/restaurants/tio-taco-tequila.svg" alt="" width="40" height="39" style="--h:39" decoding="async" aria-hidden="true"></li>
+        </ul>
+      </div>
+    </div>
+    <p class="la-bm__note">Brand marks are trademarks of their respective owners. Logos represent franchisee and operator brands using the underlying program and do not imply corporate franchisor endorsement.</p>
+  </section>
+
+
   
 <section aria-label="Summary" class="la-band la-rw la-rw-aeo-band" id="summary">
 <div class="la-container">
@@ -1321,69 +1393,7 @@ try{var q=(new URLSearchParams(location.search).get("naics")||"").trim();
 
 
   
-<style id="la-brand-marquee-css">
-#brand-marquee{padding-block:clamp(36px,4vw,56px);background:var(--la-bg);border-top:1px solid var(--la-rule);border-bottom:1px solid var(--la-rule)}
-#brand-marquee .la-bm__label{margin:0 0 22px;text-align:center;font-family:var(--la-font-body);font-size:var(--la-label);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--la-muted)}
-#brand-marquee .la-bm__viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-#brand-marquee .la-bm__track{display:flex;width:max-content;animation:la-bm-scroll 70s linear infinite}
-#brand-marquee .la-bm__list{display:flex;align-items:center;gap:clamp(36px,5vw,72px);margin:0;padding:0 clamp(18px,2.5vw,36px) 0 0;list-style:none}
-#brand-marquee .la-bm__item{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:64px}
-#brand-marquee .la-bm__item img{display:block;height:56px;width:auto;max-width:220px;object-fit:contain;opacity:.82}
-#brand-marquee:hover .la-bm__track,#brand-marquee:focus-within .la-bm__track{animation-play-state:paused}
-@keyframes la-bm-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:640px){#brand-marquee .la-bm__item{height:50px}#brand-marquee .la-bm__item img{height:42px;max-width:170px}#brand-marquee .la-bm__track{animation-duration:50s}}
-@media (prefers-reduced-motion:reduce){#brand-marquee .la-bm__track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:18px}#brand-marquee .la-bm__list[aria-hidden="true"]{display:none}#brand-marquee .la-bm__viewport{-webkit-mask-image:none;mask-image:none}}
-</style>
-  
-<section class="la-band" id="brand-marquee" aria-label="Restaurant brands">
-    <p class="la-bm__label">Restaurant brands</p>
-    <div class="la-bm__viewport">
-      <div class="la-bm__track">
-        <ul class="la-bm__list">
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-subway.svg" alt="Subway" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-taco-bueno.svg" alt="Taco Bueno" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-uncle-julios.svg" alt="Uncle Julio's" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-freebirds-world-burrito.svg" alt="Freebirds World Burrito" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-bar-louie.svg" alt="Bar Louie" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-burger-king.svg" alt="Burger King" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-popeyes.svg" alt="Popeyes" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-arbys.svg" alt="Arby's" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-papa-johns.svg" alt="Papa Johns" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-ihop.svg" alt="IHOP" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-applebees.svg" alt="Applebee's" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-golden-corral.svg" alt="Golden Corral" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-great-american-cookies.svg" alt="Great American Cookies" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-jimmy-johns.svg" alt="Jimmy John's" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-kfc.svg" alt="KFC" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-pretzelmaker.svg" alt="Pretzelmaker" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-marble-slab-creamery.svg" alt="Marble Slab Creamery" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-tommys-tavern-tap.svg" alt="Tommy's Tavern + Tap" decoding="async" height="60"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-tio-taco-tequila.svg" alt="Tio Taco + Tequila" decoding="async" height="60"></li>
-        </ul>
-        <ul class="la-bm__list" aria-hidden="true">
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-subway.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-taco-bueno.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-uncle-julios.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-freebirds-world-burrito.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-bar-louie.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-burger-king.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-popeyes.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-arbys.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-papa-johns.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-ihop.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-applebees.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-golden-corral.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-great-american-cookies.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-jimmy-johns.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-kfc.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-pretzelmaker.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-marble-slab-creamery.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-tommys-tavern-tap.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        <li class="la-bm__item"><img src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@9fc51761b0cc0a023d99bc589cbde7674304502b/assets/brands/brand-tio-taco-tequila.svg" alt="" decoding="async" height="60" aria-hidden="true"></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+
     
 <div class="la-cpa">
 <section aria-labelledby="la-faq-title" class="la-band la-cpa-faq" id="faq">
