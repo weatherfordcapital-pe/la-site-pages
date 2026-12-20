@@ -1,5 +1,23 @@
+<style id="la-rw-css">
+.la-rw-ol{margin:14px 0 0;padding-left:1.4em;max-width:760px;display:grid;gap:8px}
+.la-rw-ol li{padding-left:4px}
+.la-rw-tablewrap{overflow-x:auto;margin-top:8px}
+.la-rw-tablewrap .la-ben-table{margin-top:16px}
+.la-rw .la-prose>p+p,.la-rw .la-prose>p+ul,.la-rw .la-prose>ul+p,.la-rw .la-prose>p+ol,.la-rw .la-prose>ol+p,.la-rw .la-prose>p+div,.la-rw .la-prose>div+p,.la-rw .la-prose>div+ul,.la-rw .la-prose>ul+div,.la-rw .la-prose>p+.la-pg-links,.la-rw .la-prose>ul+.la-pg-links,.la-rw .la-prose>ol+.la-pg-links,.la-rw .la-prose>div+.la-pg-links{margin-top:14px}
+.la-rw .la-prose h3{margin:26px 0 8px;font-size:1.25rem;line-height:1.3}
+.la-rw .la-prose ul.la-pg-list{margin-top:12px}
+.la-rw-aeo{max-width:760px}
+.la-rw-aeo .la-lead{font-size:1.125rem}
+.la-rw .la-prose .la-small{font-size:.9375rem;color:var(--la-muted,#4F5560)}
+.la-rw-faq details{border-bottom:1px solid var(--la-rule,rgba(3,33,61,.16));padding:18px 0}
+.la-rw-faq summary{cursor:pointer;font-weight:600;font-size:1.0625rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.la-rw-faq summary::-webkit-details-marker{display:none}
+.la-rw-faq summary::after{content:"+";color:var(--la-accent,#B8944A);font-size:1.4rem;line-height:1}
+.la-rw-faq details[open] summary::after{content:"\2212"}
+.la-rw-faq .la-cpa-ans{margin-top:10px;max-width:760px}
+.la-rw-related{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:8px}
+</style>
 <!-- Leahy &amp; Associates · meet the team page · self-contained Custom HTML (paste into the one Custom HTML/Javascript element on /meet-the-team). Shell copied from the about page build. -->
-<!-- Page SEO (builder panel, not in this block): title "Meet The Team | Leahy &amp; Associates" · canonical https://leahyassociates.com/meet-the-team · description "The Leahy &amp; Associates team. Managing Partner, CEO Preston Leahy works with private equity sponsors, operating executives and portfolio company finance leaders." -->
 <!-- Google Tag Manager (GTM-NC3XXG2K). GA4 G-SLWSZ3G4JJ is configured inside GTM, so no gtag.js here. The LinkedIn Insight Tag is added later as a GTM tag once the Partner ID exists. Use ONE placement: if this snippet is also pasted in the HighLevel funnel Tracking Code, remove one of them. -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC3XXG2K');</script>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC3XXG2K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -837,8 +855,12 @@ a.la-card{color: inherit; text-decoration: none;}
     </div>
     <div class="la-container">
       <div class="la-pagehead__inner">
-        <p class="la-eyebrow">L&amp;A · Meet The Team</p>
-        <h1 id="la-page-title">Meet The Team</h1>
+        <p class="la-eyebrow">L&amp;A · Meet the Team</p>
+        <h1 id="la-page-title">The L&amp;A leadership and advisory team.</h1>
+<p class="la-lead">A founder-led team in Dallas that works side by side with finance leaders, CPAs and legal counsel.</p>
+<div class="la-hhero__actions">
+<a class="la-btn la-btn--light" href="/#opportunity-calculator" data-la-track="meet-the-team_hero_primary">Estimate My Opportunity</a>
+</div>
         <div class="la-pagehead__logo"><img class="la-pagehead__mark" data-la-logo="monogram" alt="" width="96" height="64" hidden></div>
       </div>
     </div>
@@ -846,16 +868,25 @@ a.la-card{color: inherit; text-decoration: none;}
 
   <!-- TEAM BANDS. Each team member is one band: a band (la-band la-anchor, an id for the member, aria-labelledby pointing at the name heading) with the .la-founder block inside (photo, copy, optional .la-founder__full figure). Alternate plain and la-band--alt bands as members are added. Keep the call to action band last. -->
 
-  <section class="la-band la-anchor" id="founder" aria-labelledby="la-founder-title">
+  
+<section aria-label="Summary" class="la-band la-rw la-rw-aeo-band" id="summary">
+<div class="la-container">
+<div class="la-prose la-rw-aeo">
+<p class="la-lead">The L&amp;A leadership and advisory team is led by its managing partner and CEO, Preston Leahy, who works from Dallas. The team works with private equity sponsors, operating leaders and finance chiefs at portfolio companies. Qualified specialists join once a company's numbers have been checked.</p>
+</div>
+</div>
+</section>
+<section class="la-band la-anchor" id="founder" aria-labelledby="la-founder-title">
     <div class="la-container">
       <div class="la-founder">
         <img class="la-founder__photo" src="https://files.leadconnectorhq.com/file/6b19781261801cc5f4b0f877/preston-leahy-founder-640.webp" alt="Preston Leahy, Managing Partner, CEO, Leahy &amp; Associates" width="640" height="800" loading="lazy" decoding="async">
         <div class="la-founder__copy">
-          <h2 id="la-founder-title">Preston Leahy</h2>
+          <h2 id="la-founder-title">Preston Leahy, Managing Partner and CEO</h2>
           <p class="la-founder__title">Managing Partner, CEO</p>
-          <p>Preston founded L&amp;A around a central observation: some of the most attractive sources of enterprise value exist outside the original investment thesis. His professional experience working with private equity sponsors, operating executives and portfolio company finance leaders has shaped an ownership-first approach to value creation. His focus is on identifying overlooked economics, aligning decision-makers and helping businesses translate financial opportunities into measurable outcomes. Based in Dallas, Preston leads the strategic direction of L&amp;A and its specialist partner ecosystem.</p>
-          <p>Preston has worked with private equity firms and their portfolio management teams across the country.</p>
-          <p><a class="la-arrow-link" href="https://www.linkedin.com/in/prestonleahype" rel="noopener" target="_blank" data-la-track="about_linkedin">Preston Leahy on LinkedIn<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+          <p>Preston founded L&amp;A around one idea. Some of the best sources of cash flow sit outside a company's original plan. His work with sponsors, operating leaders and portfolio finance chiefs shaped how L&amp;A runs each job.</p>
+<p>He finds overlooked economics. He brings the right decision-makers together. And he turns those openings into results that can be measured. Based in Dallas, Preston leads L&amp;A's strategy and its network of specialist partners.</p>
+<p>Preston has worked with private equity firms and their portfolio management teams across the country.</p>
+
         </div>
         <!-- Secondary photo: HighLevel media URL (media-urls.json). Hidden automatically if the file fails to load. -->
         <figure class="la-founder__full"><img src="https://files.leadconnectorhq.com/file/6b17c5191e286fd746300e78/preston-leahy-full-1200.webp" alt="Preston Leahy, Managing Partner, CEO, Leahy &amp; Associates" width="900" height="1200" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true"></figure>
@@ -863,12 +894,74 @@ a.la-card{color: inherit; text-decoration: none;}
     </div>
   </section>
 
-  <section class="la-band la-band--navy la-cta" aria-labelledby="la-cta-title">
+  
+<section aria-labelledby="rw-1-title" class="la-band la-rw la-band--alt" id="rw-1">
+<div class="la-container">
+<div class="la-section-head">
+<h2 id="rw-1-title">How the team works with clients.</h2>
+</div>
+<div class="la-prose" style="margin-top:16px">
+<ul class="la-pg-list"><li><strong>Finance first.</strong> The CFO and controller see the assumptions behind every figure.</li><li><strong>Advisors included.</strong> Your CPA and legal counsel are invited to review findings before approval.</li><li><strong>Management decides.</strong> Nothing moves forward on an estimate alone.</li><li><strong>Specialists on rollout.</strong> Qualified specialists support execution once the numbers are established.</li></ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="rw-2-title" class="la-band la-rw" id="rw-2">
+<div class="la-container">
+<div class="la-section-head">
+<h2 id="rw-2-title">The people around each engagement.</h2>
+</div>
+<div class="la-prose" style="margin-top:16px">
+<p>L&amp;A coordinates qualified specialists to support rollout once the economics are established. The client's own finance staff, CPA and legal counsel stay part of the review, and the sponsor's operating partner joins where there is one. Roles and who does the work are shared before implementation.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="rw-3-title" class="la-band la-rw la-band--alt" id="rw-3">
+<div class="la-container">
+<div class="la-section-head">
+<h2 id="rw-3-title">What guides the team's work.</h2>
+</div>
+<div class="la-prose" style="margin-top:16px">
+<p>Every number is labeled by stage, from Identified to Realized. Results are reported net of fees. Fees and who does the work are disclosed before implementation.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="rw-4-title" class="la-band la-rw" id="rw-4">
+<div class="la-container">
+<div class="la-section-head">
+<h2 id="rw-4-title">A note on names.</h2>
+</div>
+<div class="la-prose" style="margin-top:16px">
+<p>Searches for L&amp;A can surface unrelated firms with similar names. This page describes the Dallas workforce cash flow advisory team led by Preston Leahy.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="rw-5-title" class="la-band la-rw la-band--alt" id="rw-5">
+<div class="la-container">
+<div class="la-section-head">
+<h2 id="rw-5-title">Get in touch.</h2>
+</div>
+<div class="la-prose" style="margin-top:16px">
+<p>Email L&amp;A at preston@leahyassociates.com. Connect with L&amp;A on <a href="https://www.linkedin.com/company/leahyassociates">LinkedIn</a>. Learn more <a href="/about">about L&amp;A</a>, or read our <a href="/insights">research hub</a>.</p>
+</div>
+</div>
+</section>
+<div class="la-cpa">
+<section aria-labelledby="la-faq-title" class="la-band la-cpa-faq" id="faq">
+<div class="la-container">
+<div class="la-section-head">
+<p class="la-eyebrow">Questions we hear</p>
+<h2 id="la-faq-title">Questions we hear, answered.</h2>
+</div>
+<div class="la-cpa-faqlist la-rw-faq"><details><summary>Who leads L&amp;A?</summary><div class="la-cpa-ans"><p>Preston Leahy is managing partner and CEO of L&amp;A. He is based in Dallas.</p></div></details><details><summary>What is Preston Leahy's operating background?</summary><div class="la-cpa-ans"><p>He has worked with private equity sponsors, operating executives and portfolio company finance leaders across the country.</p></div></details><details><summary>Does the team replace a client's CPA or legal counsel?</summary><div class="la-cpa-ans"><p>No. The team invites the client's CPA and legal counsel to review findings before approval.</p></div></details><details><summary>How does a first conversation with the team begin?</summary><div class="la-cpa-ans"><p>It starts with a short screen. You share a U.S. employee count, and the team returns a preliminary range with its assumptions.</p></div></details></div>
+</div>
+</section>
+</div>
+<section class="la-band la-band--navy la-cta" aria-labelledby="la-cta-title">
     <div class="la-container">
       <div class="la-cta__inner">
         <img class="la-cta__mark" data-la-logo="monogram" alt="" width="56" height="56" hidden>
-        <h2 id="la-cta-title">Start with a 30-minute conversation.</h2>
-        <p class="la-cta__body">If there’s a fit, we screen the business, show you what we found and the assumptions behind it, and you decide whether validation is worth your team’s time.</p>
+        <h2 id="la-cta-title">Start with an estimate.</h2>
+        <p class="la-cta__body">Enter your U.S. employee count in the Opportunity Calculator. Figures are benchmarks derived from realized client savings data.</p>
         <div class="la-tiers la-tiers--dark">
           <a class="la-btn la-btn--light" href="/#opportunity-calculator" data-la-track="page_cta_cta_estimate">Estimate My Opportunity</a>
           <a class="la-arrow-link" href="/#business-case" data-la-track="page_cta_cta_business_case">Send Me My Business Case<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -918,7 +1011,7 @@ a.la-card{color: inherit; text-decoration: none;}
           <address class="la-footer__contact">
             <a href="mailto:preston@leahyassociates.com">preston@leahyassociates.com</a>
             <a href="tel:+12149083973" data-la-track="footer_phone">214-908-3973</a>
-            <a class="la-footer__social" href="https://www.linkedin.com/in/prestonleahype" rel="noopener" target="_blank" data-la-track="footer_linkedin"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 5.6H1.2V15h2.4V5.6ZM2.4 1.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM15 9.7c0-2.5-1.3-4.3-3.6-4.3-1.1 0-1.9.6-2.3 1.2v-1H6.8V15h2.4v-4.9c0-1.3.6-2.2 1.7-2.2s1.6.8 1.6 2.2V15H15V9.7Z"/></svg>Preston Leahy on LinkedIn</a>
+            <a class="la-footer__social" href="https://www.linkedin.com/company/leahyassociates" rel="noopener" target="_blank" data-la-track="footer_linkedin"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 5.6H1.2V15h2.4V5.6ZM2.4 1.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM15 9.7c0-2.5-1.3-4.3-3.6-4.3-1.1 0-1.9.6-2.3 1.2v-1H6.8V15h2.4v-4.9c0-1.3.6-2.2 1.7-2.2s1.6.8 1.6 2.2V15H15V9.7Z"/></svg>L&amp;A on LinkedIn</a>
             <style>
             .la-social-row{display:flex;flex-wrap:nowrap;width:max-content;gap:0 4px;margin:4px 0 0 -6px}
             .la-social-row a.la-social-row__a{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
