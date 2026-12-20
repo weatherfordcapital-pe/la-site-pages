@@ -164,7 +164,9 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
    The first column and headers wrap; figure columns stay on one line, right aligned, so numbers read cleanly. */
 @media (max-width: 768px){
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html div[style*="overflow-x"]{
-    overflow-x: visible !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html table{
     table-layout: auto !important;
