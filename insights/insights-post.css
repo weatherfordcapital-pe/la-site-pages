@@ -56,3 +56,129 @@
 
 /* 8. Bottom blocks sit full width under the article. */
 .la-ins-bottom, .la-footer{width: 100%;}
+
+/* =====================================================================
+   9. Mobile margins and editorial polish (2026-12-19).
+   HighLevel's element style .hl_page-preview--content .cblog-content-<id>{padding:10px 0 0}
+   overrode the side padding above, so article text ran edge to edge on phones.
+   These rules win on specificity (and use !important only where HighLevel sets it).
+   The floating pill header (.la-header) is intentionally not touched.
+   ===================================================================== */
+
+/* 9a. 24px side gutters on every screen; centered 760px editorial measure on desktop. */
+html body #preview-container.hl_page-preview--content .c-blog-content .blog-html-container-single{
+  max-width: 760px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(24px, env(safe-area-inset-right, 0px)) !important;
+  box-sizing: border-box !important;
+  overflow-wrap: break-word;
+}
+html body #preview-container.hl_page-preview--content .c-blog-content{overflow-x: clip;}
+
+/* 9b. Title: HighLevel forces Montserrat 700 capitalize via #id rules; restore the editorial serif. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single h1.header-title.blog-content-title{
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important; font-variation-settings: "wght" 500;
+  color: #03213D !important;
+  text-transform: none !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem) !important;
+  margin: 28px 0 16px !important;
+  padding: 0 !important;
+  text-wrap: balance;
+}
+
+/* 9c. Category, date and read time row. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .meta-section-1{margin: 0 0 6px !important; line-height: 1.5;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .meta-section-1 + .meta-section-1{margin-bottom: 22px !important;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .meta-section-1 .blog-category{color: #03213D !important; font-weight: 600; letter-spacing: 0.02em;}
+
+/* 9d. Featured image stays inside the gutters with soft corners. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-cover-image-container img{border-radius: 8px; display: block;}
+
+/* 9e. Body copy rhythm. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html{font-size: 1.0625rem; line-height: 1.7; color: #2E2E2E !important;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html p,
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html li{font-size: 1.0625rem; line-height: 1.7;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html p{margin: 0 0 1.15em !important;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html h2{
+  color: #03213D !important;
+  line-height: 1.25 !important;
+  margin: 2.3em 0 0.65em !important;
+  text-wrap: balance;
+}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html h3{
+  color: #03213D !important;
+  line-height: 1.35 !important;
+  margin: 1.8em 0 0.55em !important;
+}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html ul,
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html ol{margin: 0 0 1.25em !important; padding-left: 1.35em !important;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html li{margin: 0 0 0.45em !important;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html li::marker{color: #E39D16;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html hr{margin: 2.2em 0 !important;}
+
+/* 9f. Links: navy text with gold underline instead of HighLevel default blue. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a:not(.la-post-cta){
+  color: #03213D !important;
+  text-decoration: underline;
+  text-decoration-color: #E39D16;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* 9g. Tables scroll sideways inside the padded column, never past the margins. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html div[style*="overflow-x"]{
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.4em 0 0.8em !important;
+}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html table{max-width: none;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html th,
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html td{line-height: 1.45;}
+
+/* 9h. Tags, author box, back link. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-tags{margin-top: 2em;}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-author-container{margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important; box-sizing: border-box;}
+
+/* 9i. Subscribe and CTA bands under the article: 24px side gutters on phones (footer and header unchanged). */
+@media (max-width: 768px){
+  html body #preview-container .la-ins-bottom .la-container{
+    padding-left: max(24px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(24px, env(safe-area-inset-right, 0px)) !important;
+  }
+}
+
+/* 9j. Phone type sizing. */
+@media (max-width: 480px){
+  html body #preview-container.hl_page-preview--content .blog-html-container-single h1.header-title.blog-content-title{font-size: 1.875rem !important; margin: 22px 0 14px !important;}
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html h2{font-size: 1.5rem !important;}
+}
+
+/* 9k. Tables on phones and tablets: size columns to content and scroll sideways inside the padded column,
+   instead of squeezing words and figures (e.g. "$1,087.50") onto broken lines. */
+@media (max-width: 768px){
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html table{
+    table-layout: auto !important;
+    width: auto !important;
+    min-width: 100% !important;
+  }
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html td{white-space: nowrap;}
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html th{min-width: 6.5em;}
+}
+@media (max-width: 480px){
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html table{font-size: 0.8125rem !important;}
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html th,
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html td{padding: 8px 6px !important;}
+}
+
+/* 9l. Category, author name and Back to Top: navy instead of HighLevel default blue. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .meta-section-1 .blog-category a,
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-author-name,
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-author-name a,
+html body #preview-container.hl_page-preview--content .blog-html-container-single .back-to-top{color: #03213D !important;}
