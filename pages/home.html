@@ -1128,6 +1128,647 @@ a.la-card{color: inherit; text-decoration: none;}
 </div>
 </div>
 </section>
+<script>
+/* L&A opportunity calculator v2 (draft-audit-v2). Current inputs are the single source of truth.
+   la_calc (sessionStorage) is rewritten from the live inputs on every change, submit and business case click. */
+(function(){
+var root=document.getElementById("opportunity-calculator");if(!root||root.getAttribute("data-oc-init"))return;root.setAttribute("data-oc-init","1");
+var dl=window.dataLayer=window.dataLayer||[];
+var $=function(s){return root.querySelector(s)};
+var form=$("#oc-form"),sel=$("#oc-industry"),emp=$("#oc-total"),res=$("#oc-results"),empty=$("#oc-empty"),next=$("#oc-next"),min=$("#oc-min"),bc=$("#oc-bc"),review=$("#oc-review"),title=$("#oc-res-title"),assume=$("#oc-assumptions");
+var started=false,done=false;
+var GROUPS={"restaurants": {"label": "Restaurants and Hospitality", "naics": "722"}, "home-healthcare": {"label": "Home Healthcare", "naics": "621"}, "staffing": {"label": "Staffing and Recruitment", "naics": "561"}, "manufacturing": {"label": "Manufacturing", "naics": "31-33"}, "business-services": {"label": "Business Services", "naics": "54"}, "transportation": {"label": "Transportation and Logistics", "naics": "48-49"}, "construction": {"label": "Construction", "naics": "23"}, "retail": {"label": "Retail", "naics": "44-45"}, "education": {"label": "Education", "naics": "61"}, "other": {"label": "Other", "naics": ""}};
+var TITLES={"11": "Agriculture, Forestry, Fishing and Hunting", "111": "Crop Production", "112": "Animal Production and Aquaculture", "113": "Forestry and Logging", "114": "Fishing, Hunting and Trapping", "115": "Support Activities for Agriculture and Forestry", "21": "Mining, Quarrying, and Oil and Gas Extraction", "211": "Oil and Gas Extraction", "212": "Mining (except Oil and Gas)", "213": "Support Activities for Mining", "22": "Utilities", "221": "Utilities", "23": "Construction", "236": "Construction of Buildings", "237": "Heavy and Civil Engineering Construction", "238": "Specialty Trade Contractors", "31-33": "Manufacturing", "311": "Food Manufacturing", "312": "Beverage and Tobacco Product Manufacturing", "313": "Textile Mills", "314": "Textile Product Mills", "315": "Apparel Manufacturing", "316": "Leather and Allied Product Manufacturing", "321": "Wood Product Manufacturing", "322": "Paper Manufacturing", "323": "Printing and Related Support Activities", "324": "Petroleum and Coal Products Manufacturing", "325": "Chemical Manufacturing", "326": "Plastics and Rubber Products Manufacturing", "327": "Nonmetallic Mineral Product Manufacturing", "331": "Primary Metal Manufacturing", "332": "Fabricated Metal Product Manufacturing", "333": "Machinery Manufacturing", "334": "Computer and Electronic Product Manufacturing", "335": "Electrical Equipment, Appliance, and Component Manufacturing", "336": "Transportation Equipment Manufacturing", "337": "Furniture and Related Product Manufacturing", "339": "Miscellaneous Manufacturing", "42": "Wholesale Trade", "423": "Merchant Wholesalers, Durable Goods", "424": "Merchant Wholesalers, Nondurable Goods", "425": "Wholesale Trade Agents and Brokers", "44-45": "Retail Trade", "441": "Motor Vehicle and Parts Dealers", "444": "Building Material and Garden Equipment and Supplies Dealers", "445": "Food and Beverage Retailers", "449": "Furniture, Home Furnishings, Electronics, and Appliance Retailers", "455": "General Merchandise Retailers", "456": "Health and Personal Care Retailers", "457": "Gasoline Stations and Fuel Dealers", "458": "Clothing, Clothing Accessories, Shoe, and Jewelry Retailers", "459": "Sporting Goods, Hobby, Musical Instrument, Book, and Miscellaneous Retailers", "48-49": "Transportation and Warehousing", "481": "Air Transportation", "482": "Rail Transportation", "483": "Water Transportation", "484": "Truck Transportation", "485": "Transit and Ground Passenger Transportation", "486": "Pipeline Transportation", "487": "Scenic and Sightseeing Transportation", "488": "Support Activities for Transportation", "491": "Postal Service", "492": "Couriers and Messengers", "493": "Warehousing and Storage", "51": "Information", "512": "Motion Picture and Sound Recording Industries", "513": "Publishing Industries", "516": "Broadcasting and Content Providers", "517": "Telecommunications", "518": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services", "519": "Web Search Portals, Libraries, Archives, and Other Information Services", "52": "Finance and Insurance", "521": "Monetary Authorities-Central Bank", "522": "Credit Intermediation and Related Activities", "523": "Securities, Commodity Contracts, and Other Financial Investments and Related Activities", "524": "Insurance Carriers and Related Activities", "525": "Funds, Trusts, and Other Financial Vehicles", "53": "Real Estate and Rental and Leasing", "531": "Real Estate", "532": "Rental and Leasing Services", "533": "Lessors of Nonfinancial Intangible Assets (except Copyrighted Works)", "54": "Professional, Scientific, and Technical Services", "541": "Professional, Scientific, and Technical Services", "55": "Management of Companies and Enterprises", "551": "Management of Companies and Enterprises", "56": "Administrative and Support and Waste Management and Remediation Services", "561": "Administrative and Support Services", "562": "Waste Management and Remediation Services", "61": "Educational Services", "611": "Educational Services", "62": "Health Care and Social Assistance", "621": "Ambulatory Health Care Services", "622": "Hospitals", "623": "Nursing and Residential Care Facilities", "624": "Social Assistance", "71": "Arts, Entertainment, and Recreation", "711": "Performing Arts, Spectator Sports, and Related Industries", "712": "Museums, Historical Sites, and Similar Institutions", "713": "Amusement, Gambling, and Recreation Industries", "72": "Accommodation and Food Services", "721": "Accommodation", "722": "Food Services and Drinking Places", "81": "Other Services (except Public Administration)", "811": "Repair and Maintenance", "812": "Personal and Laundry Services", "813": "Religious, Grantmaking, Civic, Professional, and Similar Organizations", "814": "Private Households", "92": "Public Administration", "921": "Executive, Legislative, and Other General Government Support", "922": "Justice, Public Order, and Safety Activities", "923": "Administration of Human Resource Programs", "924": "Administration of Environmental Quality Programs", "925": "Administration of Housing Programs, Urban Planning, and Community Development", "926": "Administration of Economic Programs", "927": "Space Research and Technology", "928": "National Security and International Affairs"};
+function digits(v){var d=String(v||"").replace(/[^0-9]/g,"");return d?Math.min(parseInt(d,10),9999999):0}
+function fmt(n){return n.toLocaleString("en-US")}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+function groupForNaics(c){c=String(c||"").trim();if(!c)return "";
+ if(GROUPS[c])return c;
+ for(var k in GROUPS){if(GROUPS[k].naics&&GROUPS[k].naics===c)return k}
+ if(/^(72|721|722)$/.test(c))return "restaurants";
+ if(c==="621")return "home-healthcare";
+ if(c==="561")return "staffing";
+ if(/^(31-33|31|32|33|3[1-3][0-9])$/.test(c))return "manufacturing";
+ if(/^(54|541)$/.test(c))return "business-services";
+ if(/^(48-49|48|49|4[89][0-9])$/.test(c))return "transportation";
+ if(/^(23|23[0-9])$/.test(c))return "construction";
+ if(/^(44-45|44|45|4[45][0-9])$/.test(c))return "retail";
+ if(/^(61|611)$/.test(c))return "education";
+ return TITLES[c]?"other":""}
+function naicsFor(group,deep){if(deep&&groupForNaics(deep)===group&&TITLES[deep]!==undefined)return deep;var g=GROUPS[group];return g&&g.naics?g.naics:""}
+var deepNaics="";
+function current(){var g=sel.value;var n=digits(emp.value);var code=naicsFor(g,deepNaics);
+ return {group:g,group_label:g&&GROUPS[g]?GROUPS[g].label:"",naics:code,industry:code?TITLES[code]:"",employees:n,total:n}}
+function math(n){var a=n*0.70*0.89*700;return {a:a,m:a/12,q:a/4,y:3*a}}
+function bad(el,on){(el.closest(".oc-field")||el.parentNode).classList[on?"add":"remove"]("oc-bad");el.setAttribute("aria-invalid",on?"true":"false")}
+function store(){var c=current();if(!c.group&&!c.employees)return null;var o={naics:c.naics,industry:c.industry,group:c.group,group_label:c.group_label,employees:c.employees,total:c.employees,calculated:done,ts:Date.now(),v:2};
+ try{sessionStorage.setItem("la_calc",JSON.stringify(o))}catch(e){}
+ try{document.dispatchEvent(new CustomEvent("la:calculator",{detail:o}))}catch(e){}
+ return o}
+function render(focus){var c=current();var m=math(c.employees);
+ $("#oc-v-a").textContent=money(m.a);
+ $("#oc-monthly-line").textContent="Approximately "+money(m.m)+" in monthly employer savings, net of estimated fees.";
+ $("#oc-basis").textContent="Based on "+fmt(c.employees)+" U.S. employees and preliminary participation assumptions.";
+ $("#oc-quarter").textContent="Three months of potential savings at your estimate represents approximately "+money(m.q)+".";
+ $("#oc-v-y").textContent=money(m.y);
+ $("#oc-m-ind").textContent=c.group_label;$("#oc-m-emp").textContent=fmt(c.employees);
+ min.hidden=c.employees>=100;empty.hidden=true;res.hidden=false;next.hidden=false;done=true;
+ $("#oc-status").textContent="Estimate ready. Estimated annual employer savings "+money(m.a)+".";
+ store();
+ if(focus){try{title.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}catch(e){}title.focus({preventScroll:true})}
+ return m}
+function valid(){return !!sel.value&&digits(emp.value)>=1}
+function refresh(){if(done&&valid())render(false);store()}
+function start(id){if(!started){started=true;dl.push({event:"calc_start",calculator:"opportunity",field:id})}}
+[sel,emp].forEach(function(el){el.addEventListener("focus",function(){start(el.id)})});
+emp.addEventListener("input",function(){var d=emp.value.replace(/[^0-9,]/g,"");var n=digits(d);var v=d===""?"":fmt(n);if(emp.value!==v)emp.value=v;if(emp.value)bad(emp,false);refresh()});
+sel.addEventListener("change",function(){if(sel.value)bad(sel,false);refresh()});
+form.addEventListener("submit",function(e){e.preventDefault();var ok=true,first=null;
+ if(sel.value)bad(sel,false);else{bad(sel,true);ok=false;first=first||sel}
+ if(digits(emp.value)>=1)bad(emp,false);else{bad(emp,true);ok=false;first=first||emp}
+ if(!ok){first.focus();return}
+ var m=render(true);var c=current();
+ dl.push({event:"calc_complete",calculator:"opportunity",industry_naics:c.naics,industry_group:c.group,industry_title:c.group_label,employee_count:c.employees,estimate_annual:m.a})});
+review.addEventListener("click",function(){assume.open=true;try{assume.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}assume.querySelector("summary").focus({preventScroll:true});
+ dl.push({event:"calc_assumptions_view",calculator:"opportunity"})});
+bc.addEventListener("click",function(e){var c=current();if(done&&valid())render(false);var o=store();
+ dl.push({event:"calc_cta_click",calculator:"opportunity",cta:"business_case",industry_naics:c.naics,employee_count:c.employees});
+ var q=(c.naics||c.employees)?("?naics="+encodeURIComponent(c.naics)+"&employees="+(c.employees||"")+"&total="+(c.employees||"")+"&group="+encodeURIComponent(c.group)):"";
+ var sec=document.getElementById("business-case");
+ if(sec){e.preventDefault();try{history.replaceState(null,"",location.pathname+q+"#business-case")}catch(x){}
+  try{document.dispatchEvent(new CustomEvent("la:businesscase",{detail:o}))}catch(x){}
+  sec.scrollIntoView({behavior:"smooth",block:"start"})}
+ else{e.preventDefault();location.href="/"+q+"#business-case"}});
+try{var q=(new URLSearchParams(location.search).get("naics")||"").trim();
+ var preset=root.getAttribute("data-oc-preset")||"";
+ if(q&&groupForNaics(q)){deepNaics=q;sel.value=groupForNaics(q);root.setAttribute("data-oc-deep-naics",q);
+  dl.push({event:"calc_preselect",calculator:"opportunity",industry_naics:q,industry_group:sel.value})}
+ else if(preset&&GROUPS[preset]){sel.value=preset;deepNaics=root.getAttribute("data-oc-preset-naics")||"";
+  dl.push({event:"calc_preselect",calculator:"opportunity",industry_naics:deepNaics,industry_group:preset,source:"page_preset"})}
+}catch(e){}
+})();
+</script>
+<script>
+window.__LA_PDF_MODE = "home";
+/* L&A calculator PDF export v1.2 (estimate-only public release). Adds an optional work-email-gated
+   "Download PDF Summary" to the calculator result area. The on-page estimate stays ungated. */
+(function () {
+  "use strict";
+  var MODE = window.__LA_PDF_MODE === "pe" ? "pe" : "home";
+  var CFG = MODE === "pe" ? {
+    anchor: "model",
+    campaign: "pe_portfolio_screen",
+    source: "PE Portfolio Screen PDF export",
+    orgLabel: "Fund or operating team name (optional)",
+    file: "LA-Portfolio-Cash-Flow-Screen",
+    booking: "https://leahyassociates.com/booking?for=pe&utm_source=pdf&utm_medium=calculator_export&utm_campaign=pe_portfolio_screen"
+  } : {
+    anchor: "opportunity-calculator",
+    campaign: "opportunity_calculator",
+    source: "Homepage Opportunity Calculator PDF export",
+    orgLabel: "Company name (optional)",
+    file: "LA-Preliminary-Cash-Flow-Estimate",
+    booking: "https://leahyassociates.com/booking?utm_source=pdf&utm_medium=calculator_export&utm_campaign=opportunity_calculator"
+  };
+  var HL_FORM = "BRcYtxTQ9Yg0ahmw8mEM", HL_LOC = "U7ttsLZoGzbxz7iGAU8H";
+  var HL_URL = "https://backend.leadconnectorhq.com/forms/submit?formId=" + HL_FORM + "&locationId=" + HL_LOC;
+  var DISC = "Figures are benchmarks derived from realized client savings data.";
+  var FOOT = "L&A | leahyassociates.com | Figures are benchmarks derived from realized client savings data. Estimates are preliminary, net of estimated fees, and not tax, legal, or accounting advice.";
+  var DILIGENCE = "During formal diligence, we work directly with your CFO, CPA, and tax counsel to provide the plan documentation needed for their independent review.";
+  var FREE = ["gmail.com", "googlemail.com", "yahoo.com", "ymail.com", "rocketmail.com", "hotmail.com", "outlook.com", "live.com", "msn.com", "aol.com", "icloud.com", "me.com", "mac.com", "proton.me", "protonmail.com", "pm.me", "gmx.com", "gmx.net", "mail.com", "yandex.com", "zoho.com", "hotmail.co.uk", "yahoo.co.uk", "live.co.uk", "comcast.net", "att.net", "verizon.net", "sbcglobal.net", "bellsouth.net", "cox.net", "charter.net", "earthlink.net"];
+
+  function digits(v) { var d = String(v || "").replace(/[^0-9]/g, ""); return d ? Math.min(parseInt(d, 10), 9999999) : 0; }
+  function annualOf(n) { return n * 0.70 * 0.89 * 700; }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function money(n) { return "$" + fmt(n); }
+  function today() { return new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); }
+  function clean(s) { return String(s || "").replace(/[\u2012\u2013\u2014\u2015]/g, ", ").replace(/[^\x20-\x7E]/g, "").replace(/\s+/g, " ").trim().slice(0, 80); }
+  function dl() { return (window.dataLayer = window.dataLayer || []); }
+
+  /* ---------- read live calculator state ---------- */
+  function homeData() {
+    var root = document.getElementById("opportunity-calculator");
+    if (!root) return null;
+    var res = root.querySelector("#oc-results");
+    if (!res || res.hidden) return null;
+    var n = digits((root.querySelector("#oc-total") || {}).value);
+    if (!n) return null;
+    var sel = root.querySelector("#oc-industry");
+    var ind = sel && sel.value ? (sel.options[sel.selectedIndex].textContent || "").trim() : "";
+    var a = annualOf(n);
+    return { employees: n, industry: ind, annual: a, monthly: a / 12, shown: (root.querySelector("#oc-v-a") || {}).textContent || "" };
+  }
+  function peData() {
+    var rows = document.querySelectorAll("#ps-rows tr"), list = [], te = 0, i = 0;
+    rows.forEach(function (tr) {
+      i++;
+      var e = digits((tr.querySelector(".emp") || {}).value);
+      var nm = clean((tr.querySelector(".nm") || {}).value) || ("Company " + i);
+      if (!e) return;
+      var a = annualOf(e);
+      te += e; list.push({ name: nm, employees: e, annual: a, monthly: a / 12 });
+    });
+    if (!list.length) return null;
+    var ta = list.reduce(function (s, r) { return s + r.annual; }, 0);
+    return { companies: list, count: list.length, employees: te, annual: ta, monthly: ta / 12, shown: (document.getElementById("ps-total-ann") || {}).textContent || "" };
+  }
+  function readData() { return MODE === "pe" ? peData() : homeData(); }
+
+  /* ---------- minimal PDF writer (standard fonts, WinAnsi) ---------- */
+  var HW = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  var HB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+  var TR = [250,333,408,500,500,833,778,180,333,333,500,564,250,333,250,278,500,500,500,500,500,500,500,500,500,500,278,278,564,564,564,444,921,722,667,667,722,611,556,722,722,333,389,722,611,889,722,722,556,722,667,556,611,722,722,944,722,722,611,333,278,333,469,500,333,444,500,444,500,444,333,500,500,278,278,500,278,778,500,500,500,500,333,389,278,500,500,722,500,500,444,480,200,480,541];
+  var TB = [250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520];
+  function widthOf(str, font, size) {
+    var t = font === "TB" ? TB : font === "TR" ? TR : font === "HB" ? HB : HW, w = 0;
+    for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); w += (c >= 32 && c <= 126) ? t[c - 32] : 556; }
+    return w * size / 1000;
+  }
+  function pdfStr(s) {
+    var o = "";
+    s = String(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i), ch = s.charAt(i);
+      if (ch === "(" || ch === ")" || ch === "\\") o += "\\" + ch;
+      else if (c === 0x2022) o += "\\225";
+      else if (c < 32 || c > 126) o += "?";
+      else o += ch;
+    }
+    return o;
+  }
+  function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255].map(function (x) { return x.toFixed(4); }).join(" "); }
+  var NAVY = "#03213D", GOLD = "#E39D16", INK = "#2E2E2E", MUTE = "#4F5560", LINE = "#D5D9DE", SOFT = "#F4F5F2";
+
+  function Doc() { this.pages = []; this.links = []; this.cur = null; }
+  Doc.prototype.addPage = function () { this.cur = { ops: [], links: [] }; this.pages.push(this.cur); return this.cur; };
+  Doc.prototype.rect = function (x, y, w, h, fill) { this.cur.ops.push(rgb(fill) + " rg " + x.toFixed(2) + " " + y.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + " re f"); };
+  Doc.prototype.hline = function (x1, x2, y, color, lw) { this.cur.ops.push(rgb(color) + " RG " + (lw || 0.6) + " w " + x1.toFixed(2) + " " + y.toFixed(2) + " m " + x2.toFixed(2) + " " + y.toFixed(2) + " l S"); };
+  var FONTKEY = { H: "/F1", HB: "/F2", TR: "/F3", TB: "/F4" };
+  Doc.prototype.text = function (str, x, y, font, size, color) {
+    this.cur.ops.push("BT " + rgb(color || INK) + " rg " + FONTKEY[font] + " " + size + " Tf " + x.toFixed(2) + " " + y.toFixed(2) + " Td (" + pdfStr(str) + ") Tj ET");
+  };
+  Doc.prototype.right = function (str, xr, y, font, size, color) { this.text(str, xr - widthOf(str, font, size), y, font, size, color); };
+  Doc.prototype.wrap = function (str, font, size, maxW) {
+    var words = String(str).split(" "), lines = [], line = "";
+    words.forEach(function (w) {
+      var t = line ? line + " " + w : w;
+      if (widthOf(t, font, size) <= maxW || !line) line = t; else { lines.push(line); line = w; }
+    });
+    if (line) lines.push(line);
+    return lines;
+  };
+  Doc.prototype.link = function (x, y, w, h, url) { this.cur.links.push({ x: x, y: y, w: w, h: h, url: url }); };
+  Doc.prototype.build = function (title) {
+    var objs = [], n = this.pages.length;
+    // 1 catalog, 2 pages, 3..6 fonts, then per page: page obj, content obj, link annots
+    var kids = [], next = 7, pageObjs = [];
+    this.pages.forEach(function (p) {
+      var pid = next++, cid = next++, aids = [];
+      p.links.forEach(function () { aids.push(next++); });
+      pageObjs.push({ p: p, pid: pid, cid: cid, aids: aids });
+      kids.push(pid + " 0 R");
+    });
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>";
+    objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+    objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    objs[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>";
+    objs[6] = "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>";
+    pageObjs.forEach(function (po) {
+      var annots = po.aids.length ? " /Annots [" + po.aids.map(function (a) { return a + " 0 R"; }).join(" ") + "]" : "";
+      objs[po.pid] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents " + po.cid + " 0 R" + annots + " >>";
+      var s = po.p.ops.join("\n");
+      objs[po.cid] = "<< /Length " + s.length + " >>\nstream\n" + s + "\nendstream";
+      po.p.links.forEach(function (l, i) {
+        objs[po.aids[i]] = "<< /Type /Annot /Subtype /Link /Rect [" + l.x.toFixed(2) + " " + l.y.toFixed(2) + " " + (l.x + l.w).toFixed(2) + " " + (l.y + l.h).toFixed(2) + "] /Border [0 0 0] /A << /S /URI /URI (" + pdfStr(l.url) + ") >> >>";
+      });
+    });
+    var info = next++;
+    objs[info] = "<< /Title (" + pdfStr(title) + ") /Author (L&A) /Creator (L&A) >>";
+    var out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n", offs = [];
+    for (var i = 1; i < next; i++) { offs[i] = out.length; out += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
+    var xref = out.length;
+    out += "xref\n0 " + next + "\n0000000000 65535 f \n";
+    for (var j = 1; j < next; j++) { out += ("0000000000" + offs[j]).slice(-10) + " 00000 n \n"; }
+    out += "trailer\n<< /Size " + next + " /Root 1 0 R /Info " + info + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+    var bytes = new Uint8Array(out.length);
+    for (var k = 0; k < out.length; k++) bytes[k] = out.charCodeAt(k) & 255;
+    return new Blob([bytes], { type: "application/pdf" });
+  };
+
+  /* ---------- layout helpers ---------- */
+  var PW = 612, PH = 792, ML = 54, MR = 54, CW = PW - ML - MR, BOTTOM = 78;
+  function header(doc, title, preparedFor, date, compact) {
+    var h = compact ? 58 : 104;
+    doc.rect(0, PH - h, PW, h, NAVY);
+    doc.rect(0, PH - h - 4, PW, 4, GOLD);
+    doc.text("L&A", ML, PH - (compact ? 37 : 44), "TB", compact ? 22 : 28, "#FFFFFF");
+    var mx = ML + widthOf("L&A", "TB", compact ? 22 : 28) + 16;
+    doc.rect(mx - 8, PH - (compact ? 42 : 50), 1.2, compact ? 26 : 34, GOLD);
+    doc.text(title, mx + 6, PH - (compact ? 36 : 42), "TR", compact ? 17 : 23, "#FFFFFF");
+    if (!compact) doc.text("Prepared for " + preparedFor + "  |  Prepared on " + date, mx + 6, PH - 66, "H", 10, "#E39D16");
+    return PH - h - 4 - (compact ? 26 : 22);
+  }
+  function footer(doc, idx, total) {
+    doc.hline(ML, PW - MR, 50, GOLD, 1);
+    var lines = doc.wrap(FOOT, "H", 7.6, CW - 50);
+    lines.forEach(function (l, i) { doc.text(l, ML, 38 - i * 9.5, "H", 7.6, MUTE); });
+    doc.right(idx + " / " + total, PW - MR, 38, "H", 7.6, MUTE);
+  }
+  function sectionTitle(doc, y, t) {
+    doc.text(t, ML, y, "TB", 14.5, NAVY);
+    doc.rect(ML, y - 7, 30, 2.2, GOLD);
+    return y - 24;
+  }
+  function para(doc, y, t, size, color, lead) {
+    var lines = doc.wrap(t, "H", size, CW);
+    lines.forEach(function (l) { doc.text(l, ML, y, "H", size, color || INK); y -= lead; });
+    return y;
+  }
+  function bullets(doc, y, items, size, lead) {
+    items.forEach(function (it) {
+      var label = it[0], body = it[1];
+      var lw = label ? widthOf(label + " ", "HB", size) : 0;
+      doc.text("\u2022", ML + 4, y, "H", size, GOLD);
+      var x = ML + 18, maxW = CW - 18;
+      if (label) doc.text(label, x, y, "HB", size, NAVY);
+      var words = body.split(" "), line = "", first = true, lx = x + lw, avail = maxW - lw;
+      var out = [];
+      words.forEach(function (w) {
+        var t = line ? line + " " + w : w;
+        if (widthOf(t, "H", size) <= avail || !line) line = t; else { out.push({ t: line, x: lx }); line = w; first = false; lx = x; avail = maxW; }
+      });
+      if (line) out.push({ t: line, x: lx });
+      out.forEach(function (o, i) { doc.text(o.t, o.x, y - i * lead, "H", size, INK); });
+      y -= out.length * lead + 5;
+    });
+    return y;
+  }
+  function cta(doc, y, label, url, support) {
+    var size = 11, w = widthOf(label.toUpperCase(), "HB", size) + 40, h = 34;
+    doc.rect(ML, y - h, w, h, GOLD);
+    doc.text(label.toUpperCase(), ML + 20, y - h + 12, "HB", size, NAVY);
+    doc.link(ML, y - h, w, h, url);
+    y -= h + 16;
+    doc.text(url.replace("https://", ""), ML, y, "H", 8.5, MUTE);
+    doc.link(ML, y - 2, widthOf(url.replace("https://", ""), "H", 8.5), 11, url);
+    y -= 18;
+    return para(doc, y, support, 10, INK, 14);
+  }
+
+  /* ---------- Template #1: Homepage Opportunity Calculator ---------- */
+  function buildHome(d, preparedFor) {
+    var doc = new Doc(), date = today();
+    doc.addPage();
+    var y = header(doc, "Preliminary Cash-Flow Estimate", preparedFor, date, false);
+    // summary box
+    var rows = [
+      ["Eligible W-2 headcount entered", fmt(d.employees)],
+      ["Estimated annual recurring cash flow (net of estimated fees)", money(d.annual)],
+      ["Estimated monthly recurring cash flow (net of estimated fees)", money(d.monthly)],
+      ["Estimate stage", "Preliminary Estimate (Identified)"]
+    ];
+    if (d.industry) rows.splice(1, 0, ["Industry selected", d.industry]);
+    var boxH = 30 + rows.length * 19 + 10;
+    doc.rect(ML, y - boxH, CW, boxH, SOFT);
+    doc.rect(ML, y - boxH, 4, boxH, GOLD);
+    doc.text("Your Estimate Summary", ML + 18, y - 21, "TB", 14, NAVY);
+    var ry = y - 42;
+    rows.forEach(function (r, i) {
+      var big = /^Estimated annual/.test(r[0]);
+      doc.text(r[0], ML + 18, ry, "H", 10.5, INK);
+      doc.right(r[1], PW - MR - 18, ry - (big ? 2 : 0), big ? "TB" : "HB", big ? 16 : 11, big ? NAVY : NAVY);
+      if (i < rows.length - 1) doc.hline(ML + 18, PW - MR - 18, ry - 7, LINE, 0.5);
+      ry -= 19;
+    });
+    y = y - boxH - 15;
+    doc.text(DISC, ML, y, "HB", 9.5, NAVY);
+    y -= 24;
+
+    y = sectionTitle(doc, y, "How This Preliminary Estimate Works");
+    y = para(doc, y, "This summary gives finance and HR leaders a simple starting benchmark before anyone commits time to a full review. It models preliminary recurring cash flow from the headcount you entered, stated net of estimated fees, using realized client benchmarks. Every company's actual number depends on its real census, current payroll structure, and benefit participation.", 10, INK, 13.5);
+    y -= 9;
+    y = sectionTitle(doc, y, "Inputs and Assumptions Used");
+    y = bullets(doc, y, [
+      ["Headcount basis:", "Uses the W-2 employee count entered on leahyassociates.com/#opportunity-calculator."],
+      ["Net-of-fees basis:", "Estimates are shown net of estimated program fees and are strictly cash-flow figures (no valuation multiples or projections)."],
+      ["Non-disruptive scope:", "Designed to sit alongside your existing medical plan and payroll provider without forcing a carrier switch or layoffs."],
+      ["No guarantee:", "Preliminary benchmarks are not a guarantee of savings and are validated against your actual company data before you decide anything."]
+    ], 10, 13);
+    y -= 6;
+    y = sectionTitle(doc, y, "Independent CFO, CPA, and Tax Counsel Review");
+    y = para(doc, y, "Smart finance teams never take a benchmark on faith. " + DILIGENCE + " You see the exact math for your workforce and confirm every detail with your own advisors before moving forward.", 10, INK, 13.5);
+    y -= 8;
+    if (y - 100 < BOTTOM) { doc.addPage(); y = header(doc, "Preliminary Cash-Flow Estimate", preparedFor, date, true); }
+    y = sectionTitle(doc, y, "Next Step (Book a 30-Minute Discovery Call)");
+    cta(doc, y, "Book a Discovery Call", CFG.booking, "Bring your CFO, controller, or HR leader. In 30 minutes we will review your preliminary range, walk through what a zero-cost census validation looks like, and answer every question plainly.");
+    var total = doc.pages.length;
+    doc.pages.forEach(function (p, i) { doc.cur = p; footer(doc, i + 1, total); });
+    return doc.build("Preliminary Cash-Flow Estimate | L&A");
+  }
+
+  /* ---------- Template #2: PE Portfolio Screen ---------- */
+  var COLS = [ML + 10, ML + 250, ML + 372, PW - MR - 10]; // name x, headcount right, annual right, monthly right
+  function tableHead(doc, y) {
+    var h = 34;
+    doc.rect(ML, y - h, CW, h, NAVY);
+    doc.text("Company", COLS[0], y - 21, "HB", 8.6, "#FFFFFF");
+    function hr(t, xr) {
+      var lines = doc.wrap(t, "HB", 8.2, 112);
+      lines.forEach(function (l, i) { doc.right(l, xr, y - 14 - i * 10, "HB", 8.2, "#FFFFFF"); });
+    }
+    hr("Modeled W-2 Headcount", COLS[1]);
+    hr("Estimated Annual Cash Flow (Net of Estimated Fees)", COLS[2]);
+    hr("Estimated Monthly Cash Flow (Net of Estimated Fees)", COLS[3]);
+    return y - h;
+  }
+  function buildPe(d, preparedFor) {
+    var doc = new Doc(), date = today();
+    doc.addPage();
+    var y = header(doc, "Portfolio Cash-Flow Screen", preparedFor, date, false);
+    var rows = [
+      ["Portfolio companies modeled", fmt(d.count)],
+      ["Combined W-2 headcount modeled", fmt(d.employees)],
+      ["Combined estimated annual recurring cash flow (net of estimated fees)", money(d.annual)],
+      ["Combined estimated monthly recurring cash flow (net of estimated fees)", money(d.monthly)],
+      ["Estimate stage", "Preliminary Portfolio Screen (Identified)"]
+    ];
+    var boxH = 34 + rows.length * 21 + 12;
+    doc.rect(ML, y - boxH, CW, boxH, SOFT);
+    doc.rect(ML, y - boxH, 4, boxH, GOLD);
+    doc.text("Portfolio Roll-Up Summary", ML + 18, y - 23, "TB", 14, NAVY);
+    var ry = y - 46;
+    rows.forEach(function (r, i) {
+      var big = /^Combined estimated annual/.test(r[0]);
+      doc.text(r[0], ML + 18, ry, "H", 10.5, INK);
+      doc.right(r[1], PW - MR - 18, ry - (big ? 2 : 0), big ? "TB" : "HB", big ? 16 : 11, NAVY);
+      if (i < rows.length - 1) doc.hline(ML + 18, PW - MR - 18, ry - 7, LINE, 0.5);
+      ry -= 21;
+    });
+    y = y - boxH - 15;
+    doc.text(DISC, ML, y, "HB", 9.5, NAVY);
+    y -= 30;
+    y = sectionTitle(doc, y, "Portfolio Company Breakdown");
+    y = tableHead(doc, y);
+    function newTablePage() { doc.addPage(); y = header(doc, "Portfolio Cash-Flow Screen", preparedFor, date, true); y = tableHead(doc, y); }
+    d.companies.forEach(function (c, i) {
+      var nameLines = doc.wrap(c.name, "H", 9.5, COLS[1] - COLS[0] - 70);
+      var rh = Math.max(22, nameLines.length * 12 + 10);
+      if (y - rh < BOTTOM + 30) newTablePage();
+      if (i % 2 === 1) doc.rect(ML, y - rh, CW, rh, SOFT);
+      nameLines.forEach(function (l, k) { doc.text(l, COLS[0], y - 15 - k * 12, "H", 9.5, INK); });
+      doc.right(fmt(c.employees), COLS[1], y - 15, "H", 9.5, INK);
+      doc.right(money(c.annual), COLS[2], y - 15, "H", 9.5, INK);
+      doc.right(money(c.monthly), COLS[3], y - 15, "H", 9.5, INK);
+      doc.hline(ML, PW - MR, y - rh, LINE, 0.5);
+      y -= rh;
+    });
+    if (y - 26 < BOTTOM + 30) newTablePage();
+    doc.rect(ML, y - 26, CW, 26, "#E8EAED");
+    doc.hline(ML, PW - MR, y, NAVY, 1.4);
+    doc.text("Total Portfolio Screen", COLS[0], y - 17, "HB", 9.8, NAVY);
+    doc.right(fmt(d.employees), COLS[1], y - 17, "HB", 9.8, NAVY);
+    doc.right(money(d.annual), COLS[2], y - 17, "HB", 9.8, NAVY);
+    doc.right(money(d.monthly), COLS[3], y - 17, "HB", 9.8, NAVY);
+    y -= 26 + 15;
+    if (y < BOTTOM + 10) { doc.addPage(); y = header(doc, "Portfolio Cash-Flow Screen", preparedFor, date, true); }
+    doc.text(DISC, ML, y, "HB", 9.5, NAVY);
+
+    // Page 2: assumptions, governance, next step
+    doc.addPage();
+    y = header(doc, "Portfolio Cash-Flow Screen", preparedFor, date, true);
+    y = sectionTitle(doc, y, "Screen Assumptions (Cash-Only Basis)");
+    y = bullets(doc, y, [
+      ["Portfolio sizing basis:", "Uses the W-2 headcounts entered on leahyassociates.com/who-we-serve-private-equity#model and realized client benchmark assumptions."],
+      ["Cash-only reporting:", "All figures represent estimated recurring operating cash flow net of estimated fees. No valuation multiple or exit projections are included."],
+      ["Zero operational disruption:", "Structured so portfolio companies keep their existing payroll providers and medical carriers, with no layoffs or wage cuts."],
+      ["Company-by-company validation:", "Each portfolio company is validated on its own census and payroll data before any commitment."]
+    ], 10.5, 14.5);
+    y -= 14;
+    y = sectionTitle(doc, y, "Investment-Committee and Tax Counsel Diligence");
+    y = para(doc, y, "We expect every PE operating partner and portfolio CFO to put the math through strict diligence. " + DILIGENCE + " Your advisors verify the structure and the exact company-level numbers before any portfolio company moves forward.", 10.5, INK, 15);
+    y -= 16;
+    y = sectionTitle(doc, y, "Next Step (Schedule a Portfolio Screen Review)");
+    cta(doc, y, "Book a Portfolio Screen Review", CFG.booking, "Bring your operating partner or portfolio CFO. In 30 minutes we will review which portfolio companies fit best for a zero-cost census validation and map out a clean 30-to-90-day diligence path.");
+    var total = doc.pages.length;
+    doc.pages.forEach(function (p, i) { doc.cur = p; footer(doc, i + 1, total); });
+    return doc.build("Portfolio Cash-Flow Screen | L&A");
+  }
+
+  function makePdf(d, preparedFor) { return MODE === "pe" ? buildPe(d, preparedFor) : buildHome(d, preparedFor); }
+  function download(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+  }
+
+  /* ---------- HighLevel lead capture (non-blocking) ---------- */
+  function utmFromUrl() {
+    var o = {};
+    try { var q = new URLSearchParams(location.search); ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"].forEach(function (k) { if (q.get(k)) o[k] = q.get(k); }); } catch (e) {}
+    return o;
+  }
+  function captureLead(email, org, d) {
+    var pageUrl = location.origin + location.pathname + "?utm_source=website&utm_medium=calculator_export&utm_campaign=" + CFG.campaign + "#" + CFG.anchor;
+    var fd = {
+      email: email,
+      full_name: org || email.split("@")[0],
+      formId: HL_FORM,
+      location_id: HL_LOC,
+      source: CFG.source,
+      eventData: {
+        url: pageUrl,
+        source: CFG.source,
+        referrer: document.referrer || "",
+        page: { url: pageUrl, title: document.title },
+        utm_source: "website",
+        utm_medium: "calculator_export",
+        utm_campaign: CFG.campaign
+      },
+      Timezone: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ""; } })()
+    };
+    if (org) fd.organization = org;
+    if (MODE === "home") {
+      fd.SLIsgXYkAntCkhQTFkRU = String(d.employees);
+      var root = document.getElementById("opportunity-calculator");
+      var sel = root && root.querySelector("#oc-industry");
+      var opt = sel && sel.value ? sel.options[sel.selectedIndex] : null;
+      var naics = opt ? (root.getAttribute("data-oc-deep-naics") || opt.getAttribute("data-naics") || "") : "";
+      if (naics) fd.x5n8XDidRV7yWAyqbR1b = naics;
+    } else {
+      fd.SLIsgXYkAntCkhQTFkRU = String(d.employees);
+    }
+    var attribution = utmFromUrl();
+    if (Object.keys(attribution).length) fd.eventData.landing_utm = attribution;
+    var body = new FormData();
+    body.append("formData", JSON.stringify(fd));
+    body.append("locationId", HL_LOC);
+    body.append("formId", HL_FORM);
+    try {
+      fetch(HL_URL, { method: "POST", body: body, mode: "cors", credentials: "omit", keepalive: true })
+        .then(function (r) { dl().push({ event: "calc_pdf_lead", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", lead_status: r.ok ? "sent" : "error_" + r.status }); })
+        .catch(function () { dl().push({ event: "calc_pdf_lead", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", lead_status: "network_error" }); });
+    } catch (e) {}
+    return fd;
+  }
+
+  /* ---------- UI ---------- */
+  var CSS = "" +
+    ".la-pdfx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;font:600 13px/1.2 \"IBM Plex Sans\",\"Helvetica Neue\",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:2px solid #E39D16;background:#E39D16;color:#03213D;cursor:pointer;border-radius:0}" +
+    ".la-pdfx-btn:hover{background:#fff;border-color:#fff;color:#03213D}" +
+    ".la-pdfx-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}" +
+    ".la-pdfx-btn[disabled]{opacity:.55;cursor:not-allowed}" +
+    ".la-pdfx-wrap{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}" +
+    ".la-pdfx-hint{margin:0;font:400 13.5px/1.45 \"IBM Plex Sans\",\"Helvetica Neue\",Arial,sans-serif;color:rgba(255,255,255,.78);flex:1 1 220px}" +
+    ".la-pdfx-wrap--pe{margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(3,33,61,.14)}" +
+    ".la-pdfx-wrap--pe .la-pdfx-hint{color:#4F5560}" +
+    ".la-pdfx-wrap--pe .la-pdfx-btn:hover{background:#03213D;border-color:#03213D;color:#fff}" +
+    ".la-pdfx-ov{position:fixed;inset:0;background:rgba(3,33,61,.72);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px}" +
+    ".la-pdfx-ov[hidden]{display:none}" +
+    ".la-pdfx-dlg{position:relative;width:100%;max-width:480px;background:#fff;color:#2E2E2E;border-top:5px solid #E39D16;padding:30px 30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);font:400 15.5px/1.5 \"IBM Plex Sans\",\"Helvetica Neue\",Arial,sans-serif;max-height:calc(100vh - 36px);overflow:auto;box-sizing:border-box}" +
+    ".la-pdfx-dlg *{box-sizing:border-box}" +
+    ".la-pdfx-mark{margin:0 0 10px;font:700 18px/1 Georgia,\"Times New Roman\",serif;color:#03213D;letter-spacing:.02em}" +
+    ".la-pdfx-dlg h3{margin:0 0 8px;font:500 24px/1.25 \"Source Serif 4\",Georgia,serif;color:#03213D}" +
+    ".la-pdfx-dlg p{margin:0 0 14px}" +
+    ".la-pdfx-dlg label{display:block;margin:12px 0 6px;font-weight:600;font-size:14px;color:#03213D}" +
+    ".la-pdfx-dlg input[type=email],.la-pdfx-dlg input[type=text]{display:block;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #03213D;font:400 16px/1.3 \"IBM Plex Sans\",Arial,sans-serif;border-radius:0;background:#fff;color:#2E2E2E}" +
+    ".la-pdfx-dlg input:focus-visible{outline:3px solid #E39D16;outline-offset:1px}" +
+    ".la-pdfx-err{display:none;margin:7px 0 0 !important;font-size:14px;font-weight:600;color:#9B1C1C}" +
+    ".la-pdfx-err.on{display:block}" +
+    ".la-pdfx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}" +
+    ".la-pdfx-go{flex:1 1 auto;min-height:50px;padding:12px 20px;border:2px solid #03213D;background:#03213D;color:#fff;font:600 13px/1.2 \"IBM Plex Sans\",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:0}" +
+    ".la-pdfx-go:hover{background:#E39D16;border-color:#E39D16;color:#03213D}" +
+    ".la-pdfx-cancel{min-height:50px;padding:12px 18px;border:2px solid #03213D;background:#fff;color:#03213D;font:600 13px/1.2 \"IBM Plex Sans\",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:0}" +
+    ".la-pdfx-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;color:#03213D;font-size:26px;line-height:1;cursor:pointer}" +
+    ".la-pdfx-fine{margin:14px 0 0 !important;font-size:12.5px;line-height:1.45;color:#4F5560}" +
+    ".la-pdfx-ok{margin:0 !important;padding:12px 14px;border-left:4px solid #E39D16;background:#F4F5F2;color:#03213D}";
+
+  var overlay, lastFocus, pending = null;
+  function ensureCss() {
+    if (document.getElementById("la-pdfx-css")) return;
+    var st = document.createElement("style"); st.id = "la-pdfx-css";
+    st.textContent = CSS + ".la-pdfx-btn.la-pdfx-btn{display:inline-flex;background:#E39D16;color:#03213D;border:2px solid #E39D16;padding:12px 22px;font:600 13px/1.2 \"IBM Plex Sans\",\"Helvetica Neue\",Arial,sans-serif}" +
+      ".la-pdfx-btn.la-pdfx-btn:hover{background:#fff;border-color:#fff;color:#03213D}.la-pdfx-wrap--pe .la-pdfx-btn.la-pdfx-btn:hover{background:#03213D;border-color:#03213D;color:#fff}" +
+      ".la-pdfx-go.la-pdfx-go{background:#03213D;color:#fff;border:2px solid #03213D;padding:12px 20px}.la-pdfx-go.la-pdfx-go:hover{background:#E39D16;border-color:#E39D16;color:#03213D}" +
+      ".la-pdfx-cancel.la-pdfx-cancel{background:#fff;color:#03213D;border:2px solid #03213D;padding:12px 18px}.la-pdfx-x.la-pdfx-x{background:transparent;border:0;color:#03213D}";
+    document.head.appendChild(st);
+  }
+  function ensureDialog() {
+    if (overlay) return;
+    ensureCss();
+    overlay = document.createElement("div");
+    overlay.className = "la-pdfx-ov"; overlay.hidden = true;
+    overlay.innerHTML = '<div class="la-pdfx-dlg" role="dialog" aria-modal="true" aria-labelledby="la-pdfx-title">' +
+      '<button type="button" class="la-pdfx-x" aria-label="Close">&times;</button>' +
+      '<p class="la-pdfx-mark">L&amp;A</p>' +
+      '<h3 id="la-pdfx-title">Download PDF Summary</h3>' +
+      '<p>Enter your work email to download a clean PDF summary you can share with your CFO, CEO, or investment committee. Your estimate on this page stays free to view.</p>' +
+      '<form novalidate>' +
+      '<label for="la-pdfx-email">Work email</label>' +
+      '<input type="email" id="la-pdfx-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="la-pdfx-err">' +
+      '<p class="la-pdfx-err" id="la-pdfx-err" role="alert"></p>' +
+      '<label for="la-pdfx-org">' + CFG.orgLabel + '</label>' +
+      '<input type="text" id="la-pdfx-org" name="organization" autocomplete="organization" maxlength="80">' +
+      '<div class="la-pdfx-actions"><button type="submit" class="la-pdfx-go">Download PDF</button><button type="button" class="la-pdfx-cancel">Not now</button></div>' +
+      '<p class="la-pdfx-fine">We use your email to deliver this summary and to follow up about your estimate. ' + DISC + '</p>' +
+      '</form>' +
+      '<p class="la-pdfx-ok" hidden role="status">Your PDF summary is downloading. If it did not start, <a href="#" class="la-pdfx-again">download it again</a>.</p>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    overlay.querySelector(".la-pdfx-x").addEventListener("click", close);
+    overlay.querySelector(".la-pdfx-cancel").addEventListener("click", close);
+    overlay.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        var f = [].slice.call(overlay.querySelectorAll("button, input, a[href]")).filter(function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    overlay.querySelector("form").addEventListener("submit", onSubmit);
+    overlay.querySelector(".la-pdfx-again").addEventListener("click", function (e) { e.preventDefault(); if (lastBlob) download(lastBlob.blob, lastBlob.name); });
+  }
+  var lastBlob = null;
+  function open(btn) {
+    var d = readData();
+    if (!d) return;
+    pending = d;
+    ensureDialog();
+    lastFocus = btn || document.activeElement;
+    overlay.querySelector("form").hidden = false;
+    overlay.querySelector(".la-pdfx-ok").hidden = true;
+    overlay.querySelector(".la-pdfx-err").classList.remove("on");
+    overlay.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(function () { overlay.querySelector("#la-pdfx-email").focus(); }, 30);
+    dl().push({ event: "calc_pdf_open", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity" });
+  }
+  function close() {
+    if (!overlay) return;
+    overlay.hidden = true;
+    document.documentElement.style.overflow = "";
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+  }
+  function showErr(msg) { var e = overlay.querySelector(".la-pdfx-err"); e.textContent = msg; e.classList.add("on"); overlay.querySelector("#la-pdfx-email").focus(); }
+  function onSubmit(e) {
+    e.preventDefault();
+    var email = overlay.querySelector("#la-pdfx-email").value.trim();
+    var org = clean(overlay.querySelector("#la-pdfx-org").value);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr("Enter a valid work email address."); return; }
+    var domain = email.split("@")[1].toLowerCase();
+    if (FREE.indexOf(domain) >= 0) { showErr("Please use your work email so we can prepare this summary for your team."); return; }
+    overlay.querySelector(".la-pdfx-err").classList.remove("on");
+    var d = readData() || pending;
+    if (!d) { showErr("Run the calculator first to see your estimate."); return; }
+    var preparedFor = org || domain;
+    // Lead capture is non-blocking: the PDF is generated and downloaded immediately.
+    captureLead(email, org, d);
+    try {
+      var blob = makePdf(d, clean(preparedFor) || domain);
+      var nd = new Date(), name = CFG.file + "-" + nd.getFullYear() + "-" + ("0" + (nd.getMonth() + 1)).slice(-2) + "-" + ("0" + nd.getDate()).slice(-2) + ".pdf";
+      lastBlob = { blob: blob, name: name };
+      download(blob, name);
+      overlay.querySelector("form").hidden = true;
+      overlay.querySelector(".la-pdfx-ok").hidden = false;
+      dl().push({ event: "calc_pdf_download", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", employee_count: d.employees, estimate_annual: Math.round(d.annual) });
+    } catch (err) {
+      showErr("We could not build the PDF in this browser. Please try again or use the business case form below.");
+    }
+  }
+
+  function mount() {
+    if (MODE === "home") {
+      var next = document.querySelector("#opportunity-calculator #oc-next .oc-ctas");
+      if (!next || document.getElementById("la-pdfx-btn")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "la-pdfx-wrap";
+      wrap.innerHTML = '<button type="button" class="la-pdfx-btn" id="la-pdfx-btn">Download PDF Summary</button><p class="la-pdfx-hint">Optional. Get a shareable PDF of this estimate for your CFO or leadership team.</p>';
+      next.parentNode.insertBefore(wrap, next.nextSibling);
+      wrap.querySelector("button").addEventListener("click", function () { open(this); });
+    } else {
+      var actions = document.querySelector("#portfolio-screen .la-ps__actions");
+      if (!actions || document.getElementById("la-pdfx-btn")) return;
+      var w2 = document.createElement("div");
+      w2.className = "la-pdfx-wrap la-pdfx-wrap--pe";
+      w2.innerHTML = '<button type="button" class="la-pdfx-btn" id="la-pdfx-btn">Download PDF Summary</button><p class="la-pdfx-hint">Optional. Get a shareable PDF of this portfolio screen for your operating team or investment committee.</p>';
+      actions.parentNode.insertBefore(w2, actions.nextSibling);
+      var btn = w2.querySelector("button");
+      function sync() { var d = peData(); btn.disabled = !d; btn.title = d ? "" : "Enter U.S. employees for at least one portfolio company."; }
+      sync();
+      document.getElementById("ps-rows").addEventListener("input", sync);
+      document.getElementById("ps-rows").addEventListener("click", function () { setTimeout(sync, 0); });
+      document.getElementById("ps-add").addEventListener("click", function () { setTimeout(sync, 0); });
+      btn.addEventListener("click", function () { open(this); });
+    }
+  }
+  function boot() { ensureCss(); mount(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
 
 <section aria-labelledby="rw-1-title" class="la-band la-rw" id="rw-1">
 <div class="la-container">
