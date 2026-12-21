@@ -909,6 +909,38 @@ body::before{content: ""; position: fixed; inset: 0 0 auto; height: env(safe-are
     });
   }
 
+  /* ---- HighLevel Discovery Call calendar -> GA4 lead events (LASO-27) ----
+     The /booking calendar (aB8n61kunls7nQjt4kBN, booking form BRcYtxTQ9Yg0ahmw8mEM) runs in the cross-origin
+     #la-booking-frame iframe. On a successful booking the widget posts ["msgsndr-booking-complete", {...}] and,
+     when the appointment is created, ["set-sticky-contacts", "_ud", <contact JSON>, <locationId>, <fingerprint>]
+     to the parent. Either signal counts as one lead; `sent` dedupes so both (or repeats) fire once per page. */
+  function initHlBookingTracking() {
+    if (window.__laHlBookingTracking) return;
+    var ifr = document.getElementById("la-booking-frame");
+    if (!ifr) return;
+    window.__laHlBookingTracking = true;
+    var sent = false;
+    window.addEventListener("message", function (e) {
+      if (sent) return;
+      var ok = false;
+      try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
+      if (!ok || e.source !== ifr.contentWindow) return;
+      var m = e.data;
+      if (typeof m === "string") {
+        if (m.charAt(0) !== "[") return;
+        try { m = JSON.parse(m); } catch (x) { return; }
+      }
+      if (!Array.isArray(m)) return;
+      var booked = m[0] === "msgsndr-booking-complete";
+      var sticky = m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H";
+      if (!booked && !sticky) return;
+      sent = true;
+      var p = { form_id: "aB8n61kunls7nQjt4kBN", la_cta: "discovery_call_booking", la_page: window.location.pathname };
+      laGa4Event("generate_lead", p);
+      laGa4Event("form_submit", p);
+    });
+  }
+
   /* ---- Footer year ---------------------------------------------------- */
   function setYear() {
     var y = String(new Date().getFullYear());
@@ -947,6 +979,7 @@ body::before{content: ""; position: fixed; inset: 0 0 auto; height: env(safe-are
     initBooking();
     initTracking();
     initHlLeadTracking();
+    initHlBookingTracking();
     setYear();
     syncToggles();
   }

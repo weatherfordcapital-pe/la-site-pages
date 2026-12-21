@@ -1633,6 +1633,14 @@ window.__LA_PDF_MODE = "pe";
     var domain = email.indexOf("@") > 0 ? email.split("@")[1].toLowerCase() : "";
     var d = readData() || pending;
     dl().push({ event: "calc_pdf_lead", calculator: MODE === "pe" ? "pe_portfolio_screen" : "opportunity", lead_status: "submitted_hl_iframe" });
+    /* LASO-27: GA4 generate_lead for the [L&A] Calculator PDF Export form (HcXaJgaydJQ0rc2mTqI0).
+       onLeadConfirmed runs once per submission (onHlMessage guards with `delivered`). Same gtag-command
+       delivery as laGa4Event in the site script (separate IIFE here). */
+    (function () {
+      var lp = { form_id: HL_FORM_ID, la_cta: "calculator_pdf_export", la_page: window.location.pathname };
+      if (typeof window.gtag === "function") { window.gtag("event", "generate_lead", lp); return; }
+      dl().push(function () { return arguments; }.apply(null, ["event", "generate_lead", lp]));
+    })();
     if (!d) return;
     var preparedFor = org || domain || "Your Team";
     try {

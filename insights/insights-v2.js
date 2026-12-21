@@ -324,6 +324,33 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
+  /* ---- HighLevel Insights Subscribe form -> GA4 lead event (LASO-27) ----
+     The [L&A] Insights Subscribe form (X8ls71MPffdFXoiQF8ra, iframe #inline-X8ls71MPffdFXoiQF8ra) is injected
+     by insights-v2-bottom-markup.js on /insights and /post/..., possibly after this script runs, so the iframe
+     is looked up when each message arrives. A successful submission posts
+     ["set-sticky-contacts", "_ud", <contact JSON>, <locationId>, <fingerprint>]. `sent` dedupes repeats. */
+  function initHlSubscribeTracking() {
+    if (window.__laHlSubscribeTracking) return;
+    window.__laHlSubscribeTracking = true;
+    var sent = false;
+    window.addEventListener("message", function (e) {
+      if (sent) return;
+      var ifr = document.getElementById("inline-X8ls71MPffdFXoiQF8ra");
+      if (!ifr) return;
+      var ok = false;
+      try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
+      if (!ok || e.source !== ifr.contentWindow) return;
+      var m = e.data;
+      if (typeof m === "string") {
+        if (m.charAt(0) !== "[") return;
+        try { m = JSON.parse(m); } catch (x) { return; }
+      }
+      if (!Array.isArray(m) || m[0] !== "set-sticky-contacts" || m[1] !== "_ud" || m[3] !== "U7ttsLZoGzbxz7iGAU8H") return;
+      sent = true;
+      laGa4Event("generate_lead", { form_id: "X8ls71MPffdFXoiQF8ra", la_cta: "insights_subscribe", la_page: window.location.pathname });
+    });
+  }
+
   /* ---- Footer year ---------------------------------------------------- */
   function setYear() {
     var y = String(new Date().getFullYear());
@@ -386,6 +413,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     initBooking();
     initTracking();
     initHlLeadTracking();
+    initHlSubscribeTracking();
     setYear();
     syncToggles();
     watchCardDates();
