@@ -1270,9 +1270,53 @@ a.la-card{color: inherit; text-decoration: none;}
       };
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(payload);
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "la_cta_click", { la_cta: payload.la_cta, la_page: payload.la_page });
+      laGa4Event("la_cta_click", { la_cta: payload.la_cta, la_page: payload.la_page });
+      /* LRN-2026-022: internal Proof Wall / Tier 2 CTAs no longer carry UTM parameters; track them as a GA4 event instead. */
+      var cta = payload.la_cta || "";
+      if (/^(proof_wall_cta_|tier2_modeled_benchmarks_)/.test(cta) || cta === "results_hero_primary") {
+        var dest = "";
+        try { dest = el.href ? new URL(el.href, window.location.href).pathname + (new URL(el.href, window.location.href).hash || "") : ""; } catch (x) { dest = el.getAttribute("href") || ""; }
+        laGa4Event("proof_wall_cta_click", { la_cta: cta, la_page: payload.la_page, link_destination: dest });
       }
+    });
+  }
+
+  /* ---- GA4 delivery -----------------------------------------------------
+     The site loads GA4 through the Google tag inside GTM-NC3XXG2K; window.gtag is not defined on the page,
+     and plain dataLayer objects ({event: ...}) are GTM custom events that this container does not forward.
+     gtag commands are Arguments objects pushed to dataLayer, which the Google tag processes directly. */
+  function laGa4Event(name, params) {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === "function") { window.gtag("event", name, params || {}); return; }
+    window.dataLayer.push(function () { return arguments; }.apply(null, ["event", name, params || {}]));
+  }
+
+  /* ---- HighLevel intake form -> GA4 lead events (LASO-22 P0) -------------
+     The [L&A] Lead Intake form (BRcYtxTQ9Yg0ahmw8mEM) runs in a cross-origin api.leadconnectorhq.com iframe,
+     so GA4 Enhanced Measurement on the parent page never sees its submit. After a successful submission the
+     form posts ["set-sticky-contacts", "_ud", <contact JSON>, <locationId>, <fingerprint>] to the parent
+     (same signature the calculator PDF export listener already relies on). Map that to generate_lead + form_submit. */
+  function initHlLeadTracking() {
+    if (window.__laHlLeadTracking) return;
+    var ifr = document.getElementById("inline-BRcYtxTQ9Yg0ahmw8mEM");
+    if (!ifr) return;
+    window.__laHlLeadTracking = true;
+    var sent = false;
+    window.addEventListener("message", function (e) {
+      if (sent) return;
+      var ok = false;
+      try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
+      if (!ok || e.source !== ifr.contentWindow) return;
+      var m = e.data;
+      if (typeof m === "string") {
+        if (m.charAt(0) !== "[") return;
+        try { m = JSON.parse(m); } catch (x) { return; }
+      }
+      if (!Array.isArray(m) || m[0] !== "set-sticky-contacts" || m[1] !== "_ud" || m[3] !== "U7ttsLZoGzbxz7iGAU8H") return;
+      sent = true;
+      var p = { form_id: "BRcYtxTQ9Yg0ahmw8mEM", form_name: "LA Lead Intake", lead_source: "hl_intake_iframe", la_page: window.location.pathname };
+      laGa4Event("generate_lead", p);
+      laGa4Event("form_submit", p);
     });
   }
 
@@ -1313,6 +1357,7 @@ a.la-card{color: inherit; text-decoration: none;}
     markCurrent();
     initBooking();
     initTracking();
+    initHlLeadTracking();
     setYear();
     syncToggles();
   }
