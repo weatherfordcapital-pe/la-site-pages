@@ -1,6 +1,12 @@
-/* L&A Blog Post template behavior (/post/...). Marks the FAQ block and the in-article assessment link so insights-post.css can style them. Loaded deferred from the post top Custom Code. */
+/* L&A Blog Post template behavior (/post/...). Marks the FAQ block, in-article assessment link, and responsive institutional tables so insights-post.css can style them. Loaded deferred from the post top Custom Code. */
 (function () {
   function norm(t) { return (t || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function cleanText(t) { return (t || "").replace(/\s+/g, " ").trim(); }
+  function isNumericCell(text) {
+    if (!text || text.length > 22) return false;
+    if (/^(no change|n\/a|-)$/i.test(text)) return true;
+    return /^[\+\-~≈\$€£]?\d[\d,\.\s%\/\-]*(\s*(x|bps|mo|mos|yr|yrs|years?|months?|pts?))?$/i.test(text);
+  }
   function markFaq(root) {
     var kids = Array.prototype.slice.call(root.children);
     for (var i = 0; i < kids.length; i++) {
@@ -26,10 +32,83 @@
       if (/estimate/i.test(href) || /complimentary assessment|estimate my (savings|opportunity)|request an assessment|book a .*assessment/.test(text)) a.classList.add("la-post-cta");
     }
   }
+  function enhanceTables(root) {
+    var tables = root.querySelectorAll("table");
+    for (var i = 0; i < tables.length; i++) {
+      var table = tables[i];
+      if (table.closest && table.closest(".la-root")) continue;
+      if (table.getAttribute("data-la-table-enhanced") === "1") continue;
+      table.setAttribute("data-la-table-enhanced", "1");
+
+      var parent = table.parentElement;
+      var wrap = null;
+      if (parent && parent.tagName === "DIV" && (parent.classList.contains("la-table-wrap") || /overflow-x/i.test(parent.getAttribute("style") || ""))) {
+        wrap = parent;
+        wrap.classList.add("la-table-wrap");
+      } else if (parent) {
+        wrap = document.createElement("div");
+        wrap.className = "la-table-wrap";
+        parent.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      }
+
+      var headerCells = table.querySelectorAll("thead th");
+      if (!headerCells.length) {
+        var firstTr = table.querySelector("tr");
+        if (firstTr) headerCells = firstTr.querySelectorAll("th");
+      }
+      var headers = [];
+      for (var h = 0; h < headerCells.length; h++) {
+        headers.push(cleanText(headerCells[h].textContent));
+      }
+
+      var bodyRows = table.querySelectorAll("tbody tr");
+      if (!bodyRows.length && headers.length) {
+        var allRows = table.querySelectorAll("tr");
+        bodyRows = Array.prototype.slice.call(allRows, 1);
+      }
+
+      if (headers.length && bodyRows.length) {
+        table.classList.add("la-table-stackable");
+        if (wrap) wrap.classList.add("la-table-wrap-stackable");
+      }
+
+      var colTotal = [];
+      var colNum = [];
+      var colCells = [];
+      for (var r = 0; r < bodyRows.length; r++) {
+        var tds = bodyRows[r].querySelectorAll("td");
+        for (var c = 0; c < tds.length; c++) {
+          var td = tds[c];
+          var cs = parseInt(td.getAttribute("colspan") || "1", 10);
+          if (cs === 1 && headers[c]) {
+            td.setAttribute("data-label", headers[c]);
+          }
+          if (c > 0 && cs === 1) {
+            colTotal[c] = (colTotal[c] || 0) + 1;
+            if (!colCells[c]) colCells[c] = [];
+            colCells[c].push(td);
+            var txt = cleanText(td.textContent);
+            if (isNumericCell(txt)) {
+              colNum[c] = (colNum[c] || 0) + 1;
+            }
+          }
+        }
+      }
+      for (var hc = 1; hc < colTotal.length; hc++) {
+        if (colTotal[hc] && (colNum[hc] || 0) / colTotal[hc] >= 0.8) {
+          if (headerCells[hc]) headerCells[hc].classList.add("la-num");
+          for (var ci = 0; ci < colCells[hc].length; ci++) {
+            colCells[hc][ci].classList.add("la-num");
+          }
+        }
+      }
+    }
+  }
   function run() {
     var root = document.getElementById("blogPostContent") || document.querySelector(".blog-html");
     if (!root) return;
-    try { markFaq(root); markCta(root); } catch (e) {}
+    try { markFaq(root); markCta(root); enhanceTables(root); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
