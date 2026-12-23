@@ -1,54 +1,4 @@
-<!-- Leahy &amp; Associates · booking page · self-contained Custom HTML (paste into a GHL funnel step's Custom HTML element). -->
-<!-- Page SEO (builder panel, not in this block): title "Book a Discovery Call | Leahy &amp; Associates" · canonical https://leahyassociates.com/booking -->
-<!-- Google Tag Manager (GTM-NC3XXG2K). GA4 G-SLWSZ3G4JJ is configured inside GTM, so no gtag.js here. The LinkedIn Insight Tag is added later as a GTM tag once the Partner ID exists. Use ONE placement: if this snippet is also pasted in the HighLevel funnel Tracking Code, remove one of them. -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC3XXG2K');</script>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC3XXG2K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap" onload="this.onload=null;this.rel='stylesheet'" data-la-font>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap"></noscript>
-<script>
-/* LA-SPEED: fallback for the non-blocking font stylesheet, then load the italic (used once, far down the page) after the page load. */
-(function () {
-  function sw() { var l = document.querySelectorAll("link[data-la-font]"); for (var i = 0; i < l.length; i++) { if (l[i].rel === "preload") l[i].rel = "stylesheet"; } }
-  function it() {
-    if (document.querySelector("link[data-la-font-italic]")) return;
-    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap"; l.setAttribute("data-la-font-italic", ""); document.head.appendChild(l);
-  }
-  function late() { sw(); (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(it); }
-  if (document.readyState === "complete") late(); else window.addEventListener("load", late);
-})();
-</script>
-<style id="la-release-gates">
-/* =====================================================================
-   RELEASE GATES. A rule that is ACTIVE hides its block. A rule inside a comment is OPEN (block visible).
-   To hide a gate again, remove the comment markers around its rule. Keep the same state on every page file.
-   [data-gate="proof"]     $437,000 proof strip on the homepage.            STATE: OPEN (owner cleared)
-   [data-gate="results"]   Results nav and footer links, Results page.      STATE: OPEN (owner cleared)
-   ===================================================================== */
-/* OPEN  [data-gate="proof"]{display: none !important;} */
-/* OPEN  [data-gate="results"]{display: none !important;} */
-</style>
-<style>
-/* LA-SPEED: metric matched fallback faces so the swap to Source Serif 4 and IBM Plex Sans does not move the layout. */
-@font-face{font-family: "Source Serif 4 Fallback"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos"), local("Times"); font-style: normal; font-weight: 400 500; size-adjust: 117.9%; ascent-override: 87.9%; descent-override: 28.4%; line-gap-override: 0%;}
-@font-face{font-family: "Source Serif 4 Fallback"; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Tinos Bold"); font-style: normal; font-weight: 600 700; size-adjust: 117.9%; ascent-override: 87.9%; descent-override: 28.4%; line-gap-override: 0%;}
-@font-face{font-family: "Source Serif 4 Fallback"; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic"); font-style: italic; font-weight: 400 500; size-adjust: 117.9%; ascent-override: 87.9%; descent-override: 28.4%; line-gap-override: 0%;}
-@font-face{font-family: "IBM Plex Sans Fallback"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Helvetica"); font-style: normal; font-weight: 400 500; size-adjust: 101.2%; ascent-override: 101.3%; descent-override: 27.2%; line-gap-override: 0%;}
-@font-face{font-family: "IBM Plex Sans Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Helvetica Bold"); font-style: normal; font-weight: 600 700; size-adjust: 101.2%; ascent-override: 101.3%; descent-override: 27.2%; line-gap-override: 0%;}
-:root{--la-navy: #0B2340; --la-gold: #B8944A; --la-gold-deep: #8A6C2F; --la-warm-gray: #E6E4DF; --la-charcoal: #2E2E2E; --la-white: #FFFFFF; --la-bg: #FFFFFF; --la-bg-alt: #E6E4DF; --la-bg-band: #0B2340; --la-bg-footer: #0B2340; --la-card: #FFFFFF; --la-surface: #FFFFFF; --la-header-bg: rgba(255, 255, 255, 0.96); --la-overlay-bg: #FFFFFF; --la-heading: #0B2340; --la-text: #2E2E2E; --la-muted: #55575B; --la-on-band: #FFFFFF; --la-on-band-muted: rgba(255, 255, 255, 0.78); --la-rule: rgba(11, 35, 64, 0.14); --la-rule-strong: rgba(11, 35, 64, 0.34); --la-on-band-rule: rgba(255, 255, 255, 0.18); --la-link: #8A6C2F; --la-accent: #B8944A; --la-accent-on-alt: #8A6C2F; --la-focus: #8A6C2F; --la-btn-bg: #0B2340; --la-btn-fg: #FFFFFF; --la-btn-bg-hover: #16355C; --la-chart-bar: #0B2340; --la-chart-gap: #B8944A; --la-chart-guide: rgba(11, 35, 64, 0.38); --la-logo-navy: inline-block; --la-logo-reverse: none; --la-logo-tile: #0B2340; --la-font-display: "Source Serif 4", "Source Serif 4 Fallback", "Source Serif Pro", Georgia, "Times New Roman", serif; --la-font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", "Helvetica Neue", Arial, system-ui, sans-serif; --la-h1: clamp(2.25rem, 1.35rem + 3vw, 3.5rem); --la-h2: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); --la-h3: clamp(1.25rem, 1.18rem + 0.25vw, 1.375rem); --la-lead: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem); --la-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem); --la-small: 0.9375rem; --la-label: 0.8125rem; --la-max: 1200px; --la-gutter: 32px; --la-section-y: clamp(56px, 3rem + 3.5vw, 96px); --la-header-h: 72px; --la-radius: 2px; --la-ease: cubic-bezier(0.2, 0.7, 0.2, 1); color-scheme: light;}
-@media (prefers-color-scheme: dark){:root:not([data-la-theme="light"]):not([data-theme="light"]){--la-bg: #071628; --la-bg-alt: #1F2328; --la-bg-band: #0C2747; --la-bg-footer: #040E1B; --la-card: #0B1E35; --la-surface: #2A2F36; --la-header-bg: rgba(7, 22, 40, 0.94); --la-overlay-bg: #0A1C33; --la-heading: #F3F1EC; --la-text: #D9D6CF; --la-muted: #A9A69E; --la-on-band: #F3F1EC; --la-on-band-muted: rgba(243, 241, 236, 0.76); --la-rule: rgba(243, 241, 236, 0.12); --la-rule-strong: rgba(243, 241, 236, 0.3); --la-on-band-rule: rgba(243, 241, 236, 0.16); --la-link: #CDAE6E; --la-accent: #B8944A; --la-accent-on-alt: #C9A866; --la-focus: #CDAE6E; --la-btn-bg: #F3F1EC; --la-btn-fg: #0B2340; --la-btn-bg-hover: #FFFFFF; --la-chart-bar: #C9CDD3; --la-chart-gap: #B8944A; --la-chart-guide: rgba(243, 241, 236, 0.4); --la-logo-navy: none; --la-logo-reverse: inline-block; --la-logo-tile: transparent; color-scheme: dark;}}
-:root[data-la-theme="dark"], :root[data-theme="dark"]:not([data-la-theme="light"]){--la-bg: #071628; --la-bg-alt: #1F2328; --la-bg-band: #0C2747; --la-bg-footer: #040E1B; --la-card: #0B1E35; --la-surface: #2A2F36; --la-header-bg: rgba(7, 22, 40, 0.94); --la-overlay-bg: #0A1C33; --la-heading: #F3F1EC; --la-text: #D9D6CF; --la-muted: #A9A69E; --la-on-band: #F3F1EC; --la-on-band-muted: rgba(243, 241, 236, 0.76); --la-rule: rgba(243, 241, 236, 0.12); --la-rule-strong: rgba(243, 241, 236, 0.3); --la-on-band-rule: rgba(243, 241, 236, 0.16); --la-link: #CDAE6E; --la-accent: #B8944A; --la-accent-on-alt: #C9A866; --la-focus: #CDAE6E; --la-btn-bg: #F3F1EC; --la-btn-fg: #0B2340; --la-btn-bg-hover: #FFFFFF; --la-chart-bar: #C9CDD3; --la-chart-gap: #B8944A; --la-chart-guide: rgba(243, 241, 236, 0.4); --la-logo-navy: none; --la-logo-reverse: inline-block; --la-logo-tile: transparent; color-scheme: dark;}
-@media (max-width: 767px){:root{--la-gutter: 16px; --la-header-h: 64px;}}
-html{scroll-behavior: smooth; scroll-padding-top: calc(var(--la-header-h) + 16px);}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior: auto;}}
-body{background: var(--la-bg);}
-body.la-lock{overflow: hidden;}
-.la-root, .la-root *, .la-root *::before, .la-root *::after{box-sizing: border-box;}
-.la-root{font-family: var(--la-font-body); font-size: var(--la-body); line-height: 1.6; color: var(--la-text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;}
-.la-root :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd){margin: 0; padding: 0;}
-.la-root :where(ul, ol){list-style: none;}
+[... earlier output omitted: 51 lines, 9168 characters dropped from the start ...]
 .la-root img, .la-root svg{display: block; max-width: 100%; height: auto;}
 .la-root [hidden], .la-root[hidden]{display: none !important;}
 .la-root :where(a){color: inherit; text-decoration: none;}
@@ -66,6 +16,8 @@ body.la-lock{overflow: hidden;}
 .la-eyebrow{display: block; font-family: var(--la-font-body); font-size: var(--la-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--la-muted);}
 .la-lead{font-family: var(--la-font-display); font-size: var(--la-lead); line-height: 1.45; color: var(--la-heading); font-weight: 400;}
 .la-btn{display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 48px; padding: 0 1.6em; font-family: var(--la-font-body); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1; white-space: nowrap; border-radius: var(--la-radius); border: 1px solid transparent; transition: background-color 180ms var(--la-ease), color 180ms var(--la-ease), border-color 180ms var(--la-ease), transform 180ms var(--la-ease);}
+/* LASO-30: mobile CTA labels wrap instead of clipping (desktop unchanged) */
+@media (max-width: 767px){.la-btn:not(.la-header__cta):not(.la-btn--sm){white-space: normal; max-width: 100%; min-width: 0; box-sizing: border-box; text-align: center; line-height: 1.3; padding-top: 12px; padding-bottom: 12px;}}
 .la-btn--primary{background: var(--la-btn-bg); color: var(--la-btn-fg);}
 .la-btn--primary:hover{background: var(--la-btn-bg-hover);}
 .la-btn--primary:active{transform: translateY(1px);}

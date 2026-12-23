@@ -1,18 +1,4 @@
-<!-- Leahy &amp; Associates · privacy page · self-contained Custom HTML (paste into a GHL funnel step's Custom HTML element). -->
-<!-- Page SEO (builder panel, not in this block): title "Privacy Policy | Leahy &amp; Associates" · canonical https://leahyassociates.com/privacy -->
-<!-- Google Tag Manager (GTM-NC3XXG2K). GA4 G-SLWSZ3G4JJ is configured inside GTM, so no gtag.js here. The LinkedIn Insight Tag is added later as a GTM tag once the Partner ID exists. Use ONE placement: if this snippet is also pasted in the HighLevel funnel Tracking Code, remove one of them. -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC3XXG2K');</script>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC3XXG2K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap" onload="this.onload=null;this.rel='stylesheet'" data-la-font>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap"></noscript>
-<script>
-/* LA-SPEED: fallback for the non-blocking font stylesheet, then load the italic (used once, far down the page) after the page load. */
-(function () {
-  function sw() { var l = document.querySelectorAll("link[data-la-font]"); for (var i = 0; i < l.length; i++) { if (l[i].rel === "preload") l[i].rel = "stylesheet"; } }
-  function it() {
+[... earlier output omitted: 15 lines, 2019 characters dropped from the start ...]
     if (document.querySelector("link[data-la-font-italic]")) return;
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap"; l.setAttribute("data-la-font-italic", ""); document.head.appendChild(l);
   }
@@ -66,6 +52,8 @@ body.la-lock{overflow: hidden;}
 .la-eyebrow{display: block; font-family: var(--la-font-body); font-size: var(--la-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--la-muted);}
 .la-lead{font-family: var(--la-font-display); font-size: var(--la-lead); line-height: 1.45; color: var(--la-heading); font-weight: 400;}
 .la-btn{display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 48px; padding: 0 1.6em; font-family: var(--la-font-body); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.01em; line-height: 1; white-space: nowrap; border-radius: var(--la-radius); border: 1px solid transparent; transition: background-color 180ms var(--la-ease), color 180ms var(--la-ease), border-color 180ms var(--la-ease), transform 180ms var(--la-ease);}
+/* LASO-30: mobile CTA labels wrap instead of clipping (desktop unchanged) */
+@media (max-width: 767px){.la-btn:not(.la-header__cta):not(.la-btn--sm){white-space: normal; max-width: 100%; min-width: 0; box-sizing: border-box; text-align: center; line-height: 1.3; padding-top: 12px; padding-bottom: 12px;}}
 .la-btn--primary{background: var(--la-btn-bg); color: var(--la-btn-fg);}
 .la-btn--primary:hover{background: var(--la-btn-bg-hover);}
 .la-btn--primary:active{transform: translateY(1px);}
