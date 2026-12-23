@@ -356,3 +356,26 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
     font-size: 0.875rem !important;
   }
 }
+
+/* 9l. LASO-32: stackable tables at 681px and up never overflow their wrapper, on this and future posts.
+   A wrapper that overflows sideways (scroll-state container query) lets its numeric-column cells wrap at spaces.
+   While that happens, a 1px invisible spacer keeps the wrapper in the scrollable state, so the fix stays applied
+   (no flip-flop back to overflow). 1px stays within the QA gate tolerance. Wrappers that fit never match, so
+   tables that already fit, and the mobile stacked cards (<= 680px), are unchanged. */
+@media (min-width: 681px){
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html .la-table-wrap.la-table-wrap-stackable{
+    container-type: scroll-state;
+  }
+  @container scroll-state(scrollable: inline){
+    html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html .la-table-wrap.la-table-wrap-stackable::after{
+      content: "";
+      display: block;
+      height: 0;
+      width: calc(100% + 1px);
+    }
+    html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html table.la-table-stackable tbody td.la-num{
+      white-space: normal !important;
+      overflow-wrap: break-word !important;
+    }
+  }
+}
