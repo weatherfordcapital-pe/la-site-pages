@@ -379,3 +379,38 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
     }
   }
 }
+
+/* 9m. LASO-35: in-article CTA anchors written with an inline navy button style render as the gold la-post-cta button,
+   whether or not insights-post.js adds la-post-cta. Matches the live posts (display:inline-block;padding:12px 22px;background:#03213D;...)
+   and the RT-011 variant (display:inline-block;background:#03213D;...;padding:11px 18px;border-radius:5px).
+   Inline declarations beat normal stylesheet rules, so the button properties use !important. Scoped to the article body
+   and excluded inside .la-root, so ordinary links and bottom-block links are unchanged. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a[style*="display:inline-block"][style*="background:#03213D" i]:not(.la-root a){
+  display: inline-block !important;
+  margin: 6px 0;
+  padding: 13px 24px !important;
+  background: #E39D16 !important;
+  color: #03213D !important;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+  border: 1px solid #E39D16 !important;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a[style*="display:inline-block"][style*="background:#03213D" i]:not(.la-root a):hover{
+  background: #F0AE2E !important;
+  border-color: #F0AE2E !important;
+  color: #03213D !important;
+}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a[style*="display:inline-block"][style*="background:#03213D" i]:not(.la-root a):focus-visible{
+  outline: 2px solid #03213D;
+  outline-offset: 3px;
+}
+@media (max-width: 480px){
+  html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a[style*="display:inline-block"][style*="background:#03213D" i]:not(.la-root a){
+    display: block !important;
+    text-align: center;
+  }
+}
