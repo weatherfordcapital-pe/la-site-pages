@@ -1104,7 +1104,7 @@ a.la-card{color: inherit; text-decoration: none;}
 <table>
 <thead><tr><th scope="col">Portfolio company</th><th scope="col" class="num">U.S. employees</th><th scope="col" class="num">Preliminary annual free cash flow estimate</th><th scope="col"><span class="la-sr-only">Remove</span></th></tr></thead>
 <tbody id="ps-rows"></tbody>
-<tfoot><tr><td>Portfolio total</td><td class="num" id="ps-total-emp">0</td><td class="num" id="ps-total-ann">$0</td><td></td></tr></tfoot>
+<tfoot><tr><td>Portfolio total</td><td class="num" data-label="U.S. employees" id="ps-total-emp">0</td><td class="num" data-label="Preliminary annual free cash flow estimate" id="ps-total-ann">$0</td><td></td></tr></tfoot>
 </table>
 <div class="la-ps__actions"><button type="button" class="la-btn la-btn--primary" id="ps-add" style="background:transparent;color:#03213D;border:2px solid #03213D">Add a company</button><a class="la-btn la-btn--primary" href="/booking#for=pe" data-la-booking-link data-la-track="pe_screen_request">Request a Portfolio Screen</a></div>
 
@@ -1118,7 +1118,7 @@ function digits(v){var d=String(v||'').replace(/[^0-9]/g,'');return d?Math.min(p
 function money(x){return '$'+Math.round(x).toLocaleString('en-US')}
 function annual(e){return e*0.70*0.89*700}
 function add(name){n++;var tr=document.createElement('tr');
- tr.innerHTML='<td><input type="text" class="nm" aria-label="Portfolio company name" placeholder="'+name+'"></td><td class="num"><input type="text" class="emp" inputmode="numeric" aria-label="U.S. employees" placeholder="0"></td><td class="num ann">$0</td><td><button type="button" class="la-ps__rm" aria-label="Remove company">Remove</button></td>';
+ tr.innerHTML='<td data-label="Portfolio company"><input type="text" class="nm" aria-label="Portfolio company name" placeholder="'+name+'"></td><td class="num" data-label="U.S. employees"><input type="text" class="emp" inputmode="numeric" aria-label="U.S. employees" placeholder="0"></td><td class="num ann" data-label="Preliminary annual free cash flow estimate">$0</td><td><button type="button" class="la-ps__rm" aria-label="Remove company">Remove</button></td>';
  rows.appendChild(tr)}
 function calc(){var te=0,ta=0;rows.querySelectorAll('tr').forEach(function(tr){var e=digits(tr.querySelector('.emp').value);var a=annual(e);tr.querySelector('.ann').textContent=money(a);te+=e;ta+=a});
  document.getElementById('ps-total-emp').textContent=te.toLocaleString('en-US');document.getElementById('ps-total-ann').textContent=money(ta);}
@@ -2466,4 +2466,129 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 :root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card{border-color:rgba(255,255,255,0.14) !important;}
 :root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2kpi{border-top-color:rgba(255,255,255,0.14) !important;}
 :root[data-theme="dark"]:not([data-la-theme="light"]) #tier2-modeled-benchmarks .la-t2card .la-t2card__foot{border-top-color:rgba(255,255,255,0.14) !important;}
+</style>
+
+<style id="la-laso33-mobile-table-cards">
+/* LASO-33: mobile-only stacked institutional cards for the interactive Portfolio Screen table (<= 680px), following the LASO-28
+   Insights pattern: navy card header with gold rule, data-label eyebrows taken from the existing column headers.
+   Inputs, Remove buttons and totals keep their behavior. Desktop (>= 681px) is untouched. */
+@media (max-width: 680px){
+  #portfolio-screen table,
+  #portfolio-screen table tbody,
+  #portfolio-screen table tfoot{
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #portfolio-screen table thead{
+    display: none !important;
+  }
+  #portfolio-screen table tbody tr,
+  #portfolio-screen table tfoot tr{
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EC !important;
+    border-radius: 10px !important;
+    margin: 0 0 14px 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(3, 33, 61, 0.07) !important;
+  }
+  #portfolio-screen table tfoot tr{
+    margin: 4px 0 0 0 !important;
+    border-color: #03213D !important;
+  }
+  #portfolio-screen table tbody td,
+  #portfolio-screen table tfoot td{
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    border: 0 !important;
+    border-bottom: 1px solid #EDF2F7 !important;
+    padding: 10px 14px !important;
+    font-size: 0.9375rem !important;
+    line-height: 1.5 !important;
+    color: #0F172A !important;
+    background-color: #FFFFFF !important;
+  }
+  #portfolio-screen table tbody td:last-child{
+    border-bottom: 0 !important;
+    padding: 4px 14px 6px !important;
+  }
+  #portfolio-screen table tfoot td:last-child:empty{
+    display: none !important;
+  }
+  #portfolio-screen table tfoot td:nth-last-child(2){
+    border-bottom: 0 !important;
+    padding-bottom: 12px !important;
+  }
+  #portfolio-screen table tbody tr td:first-child,
+  #portfolio-screen table tfoot tr td:first-child{
+    background-color: #03213D !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    line-height: 1.38 !important;
+    padding: 11px 14px 12px !important;
+    border-bottom: 2px solid #E39D16 !important;
+  }
+  #portfolio-screen table td:first-child[data-label]::before{
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  #portfolio-screen table td:not(:first-child)[data-label]::before{
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #52607A;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  #portfolio-screen table tbody td input[type=text]{
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    min-height: 44px !important;
+  }
+  #portfolio-screen table tbody td:first-child input[type=text]{
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #FFFFFF !important;
+  }
+  #portfolio-screen table tbody td:first-child input[type=text]::placeholder{
+    color: #5B6472 !important;
+    opacity: 1 !important;
+  }
+  #portfolio-screen table td.num,
+  #portfolio-screen table td.ann,
+  #portfolio-screen table tfoot td.num{
+    font-variant-numeric: tabular-nums !important;
+    font-weight: 600 !important;
+    color: #03213D !important;
+  }
+  #portfolio-screen table tbody td .la-ps__rm{
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    padding: 0 2px !important;
+    color: #03213D !important;
+  }
+}
 </style>

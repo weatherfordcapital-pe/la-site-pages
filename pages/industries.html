@@ -865,7 +865,7 @@ a.la-card{color: inherit; text-decoration: none;}
 <h2 id="rw-1-title">Sector directory.</h2>
 </div>
 <div class="la-prose" style="margin-top:16px">
-<div class="la-rw-tablewrap"><table class="la-ben-table"><thead><tr><th scope="col">Sector</th><th scope="col">Open the guide</th><th scope="col">Pressure that guide starts from</th></tr></thead><tbody><tr><th scope="row">Restaurants</th><td><a href="/industries-restaurants">Restaurant group guide</a></td><td>Prime cost and thin unit margins</td></tr><tr><th scope="row">Home healthcare</th><td><a href="/industries-home-healthcare">Home care guide</a></td><td>Payer rates that agencies cannot raise</td></tr><tr><th scope="row">Staffing</th><td><a href="/industries-staffing">Staffing firm guide</a></td><td>The gap between bill rate and pay rate</td></tr><tr><th scope="row">Manufacturing</th><td><a href="/industries-manufacturing">Plant guide</a></td><td>Shifts, overtime and fixed customer contracts</td></tr><tr><th scope="row">Business services</th><td><a href="/industries-business-services">Field services guide</a></td><td>Fixed multi-year service contracts</td></tr><tr><th scope="row">Transportation and logistics</th><td><a href="/industries-transportation-logistics">Fleet and warehouse guide</a></td><td>Soft freight rates and fleet utilization</td></tr><tr><th scope="row">Construction</th><td><a href="/industries-construction">Contractor guide</a></td><td>Tight bids and slow progress draws</td></tr><tr><th scope="row">Retail</th><td><a href="/industries-retail">Store chain guide</a></td><td>Flat comps and rising wage floors</td></tr><tr><th scope="row">Education</th><td><a href="/industries-education">School and childcare guide</a></td><td>Tuition limits and staffing ratios</td></tr></tbody></table></div>
+<div class="la-rw-tablewrap"><table class="la-ben-table"><thead><tr><th scope="col">Sector</th><th scope="col">Open the guide</th><th scope="col">Pressure that guide starts from</th></tr></thead><tbody><tr><th scope="row" data-label="Sector">Restaurants</th><td data-label="Open the guide"><a href="/industries-restaurants">Restaurant group guide</a></td><td data-label="Pressure that guide starts from">Prime cost and thin unit margins</td></tr><tr><th scope="row" data-label="Sector">Home healthcare</th><td data-label="Open the guide"><a href="/industries-home-healthcare">Home care guide</a></td><td data-label="Pressure that guide starts from">Payer rates that agencies cannot raise</td></tr><tr><th scope="row" data-label="Sector">Staffing</th><td data-label="Open the guide"><a href="/industries-staffing">Staffing firm guide</a></td><td data-label="Pressure that guide starts from">The gap between bill rate and pay rate</td></tr><tr><th scope="row" data-label="Sector">Manufacturing</th><td data-label="Open the guide"><a href="/industries-manufacturing">Plant guide</a></td><td data-label="Pressure that guide starts from">Shifts, overtime and fixed customer contracts</td></tr><tr><th scope="row" data-label="Sector">Business services</th><td data-label="Open the guide"><a href="/industries-business-services">Field services guide</a></td><td data-label="Pressure that guide starts from">Fixed multi-year service contracts</td></tr><tr><th scope="row" data-label="Sector">Transportation and logistics</th><td data-label="Open the guide"><a href="/industries-transportation-logistics">Fleet and warehouse guide</a></td><td data-label="Pressure that guide starts from">Soft freight rates and fleet utilization</td></tr><tr><th scope="row" data-label="Sector">Construction</th><td data-label="Open the guide"><a href="/industries-construction">Contractor guide</a></td><td data-label="Pressure that guide starts from">Tight bids and slow progress draws</td></tr><tr><th scope="row" data-label="Sector">Retail</th><td data-label="Open the guide"><a href="/industries-retail">Store chain guide</a></td><td data-label="Pressure that guide starts from">Flat comps and rising wage floors</td></tr><tr><th scope="row" data-label="Sector">Education</th><td data-label="Open the guide"><a href="/industries-education">School and childcare guide</a></td><td data-label="Pressure that guide starts from">Tuition limits and staffing ratios</td></tr></tbody></table></div>
 </div>
 </div>
 </section>
@@ -1429,4 +1429,112 @@ a.la-card{color: inherit; text-decoration: none;}
 .la-ps__note{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#4F5560}
 .la-ps__rm{background:none;border:0;color:#03213D;text-decoration:underline;cursor:pointer;min-height:44px}
 @media (max-width:640px){.la-ps{padding:16px}.la-ps th,.la-ps td{font-size:13.5px;padding:8px 4px}}
+</style>
+
+<style id="la-laso33-mobile-table-cards">
+/* LASO-33: mobile-only stacked institutional cards for this page's la-ben-table (<= 680px), following the LASO-28 Insights pattern:
+   navy card header with gold rule, data-label eyebrows taken from the existing column headers. Desktop (>= 681px) is untouched. */
+@media (max-width: 680px){
+  .la-rw-tablewrap:has(> table.la-ben-table){
+    overflow: visible !important;
+  }
+  table.la-ben-table,
+  table.la-ben-table tbody{
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    background: transparent !important;
+  }
+  table.la-ben-table thead{
+    display: none !important;
+  }
+  table.la-ben-table tbody tr{
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #FFFFFF !important;
+    border: 1px solid #DCE3EC !important;
+    border-radius: 10px !important;
+    margin: 0 0 14px 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(3, 33, 61, 0.07) !important;
+  }
+  table.la-ben-table tbody tr:last-child{
+    margin-bottom: 0 !important;
+  }
+  table.la-ben-table tbody th,
+  table.la-ben-table tbody td{
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    hyphens: manual !important;
+    border: 0 !important;
+    border-bottom: 1px solid #EDF2F7 !important;
+    padding: 10px 14px !important;
+    font-size: 0.9375rem !important;
+    line-height: 1.5 !important;
+    color: #0F172A !important;
+    background-color: #FFFFFF !important;
+  }
+  table.la-ben-table tbody td:last-child{
+    border-bottom: 0 !important;
+    padding-bottom: 12px !important;
+  }
+  table.la-ben-table tbody tr > th:first-child{
+    background-color: #03213D !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    line-height: 1.38 !important;
+    letter-spacing: 0.01em !important;
+    padding: 11px 14px !important;
+    border-bottom: 2px solid #E39D16 !important;
+  }
+  table.la-ben-table tbody th:first-child *{
+    color: #FFFFFF !important;
+  }
+  table.la-ben-table tbody th:first-child[data-label]::before{
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  table.la-ben-table tbody td[data-label]::before{
+    content: attr(data-label);
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #52607A;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  table.la-ben-table tbody td a{
+    overflow-wrap: break-word !important;
+  }
+}
+/* Dark theme turns --la-link light gold (#CDAE6E), which is 2.13:1 on the white table cells. On these mobile cards only,
+   use the light-theme link gold (#8A6C2F, 4.9:1). Desktop and light theme are unchanged. */
+@media (max-width: 680px) and (prefers-color-scheme: dark){
+  :root:not([data-la-theme="light"]):not([data-theme="light"]) table.la-ben-table tbody td a{
+    color: #8A6C2F !important;
+  }
+}
+@media (max-width: 680px){
+  :root[data-la-theme="dark"] table.la-ben-table tbody td a,
+  :root[data-theme="dark"]:not([data-la-theme="light"]) table.la-ben-table tbody td a{
+    color: #8A6C2F !important;
+  }
+}
 </style>
