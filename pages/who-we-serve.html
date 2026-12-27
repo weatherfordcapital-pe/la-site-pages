@@ -1522,3 +1522,20 @@ a.la-card{color: inherit; text-decoration: none;}
   }
 }
 </style>
+
+<style id="la-laso36-dark-table-links">
+/* LASO-36: desktop dark mode (>= 681px) turns --la-link light gold (#CDAE6E), which is 2.13:1 on the white la-ben-table cells.
+   Use the light-theme link gold (#8A6C2F, 4.92:1 on #FFFFFF) for those table links only, in system dark mode and the dark toggle.
+   Light mode and the mobile stacked cards (<= 680px) are unchanged. */
+@media (min-width: 681px) and (prefers-color-scheme: dark){
+  :root:not([data-la-theme="light"]):not([data-theme="light"]) table.la-ben-table a{
+    color: #8A6C2F !important;
+  }
+}
+@media (min-width: 681px){
+  :root[data-la-theme="dark"] table.la-ben-table a,
+  :root[data-theme="dark"]:not([data-la-theme="light"]) table.la-ben-table a{
+    color: #8A6C2F !important;
+  }
+}
+</style>
