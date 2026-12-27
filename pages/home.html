@@ -1278,7 +1278,7 @@ review.addEventListener("click",function(){assume.open=true;try{assume.scrollInt
  dl.push({event:"calc_assumptions_view",calculator:"opportunity"})});
 bc.addEventListener("click",function(e){var c=current();if(done&&valid())render(false);var o=store();
  dl.push({event:"calc_cta_click",calculator:"opportunity",cta:"business_case",industry_naics:c.naics,employee_count:c.employees});
- var q=(c.naics||c.employees)?("?naics="+encodeURIComponent(c.naics)+"&employees="+(c.employees||"")+"&total="+(c.employees||"")+"&group="+encodeURIComponent(c.group)):"";
+ var q=(c.naics||c.employees)?("naics="+encodeURIComponent(c.naics)+"&employees="+(c.employees||"")+"&total="+(c.employees||"")+"&group="+encodeURIComponent(c.group)):"";try{new URLSearchParams(location.search).forEach(function(v,k){if(k.indexOf("utm_")===0||k==="asset_id"){q+=(q?"&":"")+encodeURIComponent(k)+"="+encodeURIComponent(v)}})}catch(x){}if(q)q="?"+q;
  var sec=document.getElementById("business-case");
  if(sec){e.preventDefault();try{history.replaceState(null,"",location.pathname+q+"#business-case")}catch(x){}
   try{document.dispatchEvent(new CustomEvent("la:businesscase",{detail:o}))}catch(x){}
