@@ -578,7 +578,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       </ol>
     </nav>
     <div class="la-narrow">
-      <p class="la-eyebrow" data-la-book="eyebrow">Leahy &amp; Associates · Financial Assessment</p>
+      <p class="la-eyebrow" data-la-book="eyebrow">Financial assessment with L&amp;A</p>
       <h1 class="la-h1" id="la-book-h1" data-la-book="h1">Is this worth a closer look?</h1>
       <p class="la-lead" data-la-book="lead">Tell us what would make an improvement material to your business. We'll discuss the current arrangement, what the budget assumes and which information would change the decision.</p>
     </div>
@@ -592,6 +592,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       <div class="la-callout la-callout--disclosure">
         <p><strong>What happens next:</strong> You will meet with Preston Leahy, Managing Partner at Leahy &amp; Associates, to discuss the scope of your question and which assumptions Finance would check first. Written fee terms are confirmed before any commitment. <a class="la-link" href="/disclosures#fees">Read how L&amp;A is paid</a>.</p>
       </div>
+      <p class="la-muted" data-la-book="calendar-name">The calendar may show the appointment as Discovery Call, 30 min. It is the same financial assessment with Preston Leahy.</p>
       <p class="la-muted">Select a time in your time zone. Keep employee information, contracts and confidential business details out of the booking notes.</p>
     </div>
 
@@ -887,11 +888,20 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
   }
 
   /* Privacy-safe analytics hooks (never send headcount, dollar amounts, PII or free text) */
-  function pushEvent(name, data) {
-    var payload = Object.assign({ event: name, la_page: window.location.pathname }, data || {});
+  /* v2 P0: gtag command format. GTM-NC3XXG2K forwards Arguments-object commands only. */
+  function laGtagShim() {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(payload);
-    if (typeof window.gtag === "function") window.gtag("event", name, data || {});
+    window.dataLayer.push(arguments);
+  }
+  if (typeof window.gtag !== "function") window.gtag = laGtagShim;
+  function pushEvent(name, data) {
+    var params = Object.assign({ la_page: window.location.pathname }, data || {});
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === "function" && window.gtag !== laGtagShim) {
+      window.gtag("event", name, params);
+      return;
+    }
+    window.dataLayer.push(function () { return arguments; }.apply(null, ["event", name, params]));
   }
 
   document.addEventListener("click", function (e) {
@@ -905,6 +915,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     window.__laHlLeadTracking = true;
     var leadSent = false;
     var bookSent = false;
+    var insightsSent = false;
     window.addEventListener("message", function (e) {
       var ok = false;
       try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
@@ -916,18 +927,38 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       }
       if (!Array.isArray(m)) return;
 
-      var bookIfr = document.getElementById("la-booking-frame");
-      if (!bookSent && bookIfr && e.source === bookIfr.contentWindow && m[0] === "msgsndr-booking-complete") {
-        bookSent = true;
-        pushEvent("generate_lead", { form_id: "aB8n61kunls7nQjt4kBN", la_cta: "discovery_call_booking", la_page: window.location.pathname });
+      /* v2 P0: route by the iframe that sent the message (e.source), never by message name alone.
+         The default HighLevel calendar posts ["set-sticky-contacts","_ud",...] after a booking. */
+      function fromFrame(f) { return !!(f && e.source && e.source === f.contentWindow); }
+      function bookingFrames() {
+        return Array.prototype.slice.call(document.querySelectorAll('#la-booking-frame, iframe[src*="widget/booking"]'));
+      }
+      var isBookingSource = bookingFrames().some(fromFrame);
+      var isSticky = m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H";
+
+      if (isBookingSource) {
+        if (!bookSent && (m[0] === "msgsndr-booking-complete" || isSticky)) {
+          bookSent = true;
+          pushEvent("generate_lead", { form_id: "aB8n61kunls7nQjt4kBN", form_name: "LA Booking Calendar", lead_source: "hl_booking_iframe", la_cta: "financial_assessment_booking", la_page: window.location.pathname });
+        }
         return;
       }
 
-      if (!leadSent && m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H") {
+      if (!isSticky) return;
+
+      var intakeIfr = document.querySelector('iframe[data-la-intake-iframe], iframe[data-form-id="BRcYtxTQ9Yg0ahmw8mEM"], iframe[id="inline-BRcYtxTQ9Yg0ahmw8mEM"]');
+      if (!leadSent && fromFrame(intakeIfr)) {
         leadSent = true;
         var p = { form_id: "BRcYtxTQ9Yg0ahmw8mEM", form_name: "LA Lead Intake", lead_source: "hl_intake_iframe", la_page: window.location.pathname };
         pushEvent("generate_lead", p);
         pushEvent("form_submit", p);
+        return;
+      }
+
+      var insightsIfr = document.querySelector('iframe[data-form-id="X8ls71MPffdFXoiQF8ra"], iframe[id="inline-X8ls71MPffdFXoiQF8ra"]');
+      if (!insightsSent && fromFrame(insightsIfr)) {
+        insightsSent = true;
+        pushEvent("generate_lead", { form_id: "X8ls71MPffdFXoiQF8ra", form_name: "LA Insights Subscribe", lead_source: "hl_insights_iframe", la_cta: "insights_subscribe", la_page: window.location.pathname });
       }
     });
   }
