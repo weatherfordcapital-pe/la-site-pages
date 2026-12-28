@@ -1,13 +1,3 @@
-/* =====================================================================
-   RELEASE GATES. A rule that is ACTIVE hides its block. A rule inside a comment is OPEN (block visible).
-   To hide a gate again, remove the comment markers around its rule. Keep the same state on every page file.
-   [data-gate="proof"]     $437,000 proof strip on the homepage.            STATE: OPEN (owner cleared)
-   [data-gate="results"]   Results nav and footer links, Results page.      STATE: OPEN (owner cleared)
-   ===================================================================== */
-/* OPEN  [data-gate="proof"]{display: none !important;} */
-/* OPEN  [data-gate="results"]{display: none !important;} */
-
-/* LA-SPEED: metric matched fallback faces so the swap to Source Serif 4 and IBM Plex Sans does not move the layout. */
 @font-face{font-family: "Source Serif 4 Fallback"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos"), local("Times"); font-style: normal; font-weight: 400 500; size-adjust: 117.9%; ascent-override: 87.9%; descent-override: 28.4%; line-gap-override: 0%;}
 @font-face{font-family: "Source Serif 4 Fallback"; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Tinos Bold"); font-style: normal; font-weight: 600 700; size-adjust: 117.9%; ascent-override: 87.9%; descent-override: 28.4%; line-gap-override: 0%;}
 @font-face{font-family: "Source Serif 4 Fallback"; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("Tinos Italic"); font-style: italic; font-weight: 400 500; size-adjust: 117.9%; ascent-override: 87.9%; descent-override: 28.4%; line-gap-override: 0%;}
@@ -625,7 +615,6 @@ a.la-card{color: inherit; text-decoration: none;}
 @media (max-width: 767px){.la-founder__photo{max-width: 240px;}}
 .la-pagehead.la-vsec{padding-block: clamp(140px, 14vw, 200px) clamp(56px, 7vw, 88px);}
 
-/* LAWP-13 · three CTA tiers (Estimate My Opportunity, Request My Business Case, Schedule a Financial Assessment) */
 .la-tiers{display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 12px;}
 .la-cta .la-tiers{justify-content: center;}
 .la-tiers--dark .la-arrow-link{color: #FFFFFF; text-decoration-color: rgba(255,255,255,0.7);}
@@ -633,7 +622,7 @@ a.la-card{color: inherit; text-decoration: none;}
 .la-cpa .la-pagehead .la-tiers{margin-top: 16px;}
 @media (max-width: 599px){.la-tiers{flex-direction: column; align-items: stretch; gap: 14px;} .la-tiers .la-btn{width: 100%;} .la-cta .la-tiers{align-items: center;} .la-cta .la-tiers .la-btn{width: 100%;}}
 .la-mobile__cta .la-arrow-link{justify-content: center;}
-/* LAWP-13 item 15 · mobile header: no light/dark toggle, visible booking button below 1120px. Desktop (1120px and wider) unchanged. */
+
 @media (max-width: 1119px){
   .la-header .la-header__actions > .la-theme-toggle{display: none;}
   .la-header .la-header__cta{display: inline-flex; margin-left: 0; min-height: 40px; padding: 0 14px; font-size: 0.8125rem; line-height: 1.15; text-align: center; white-space: nowrap;}
@@ -648,23 +637,15 @@ a.la-card{color: inherit; text-decoration: none;}
   .la-header .la-header__cta{padding: 0 8px; font-size: 0.6875rem;}
 }
 
-/* About hero image (staging draft). Mirrors the home hero poster and overlay rules; scoped to .la-pagehead.la-vsec. */
 .la-vbg .la-vbg__poster{position: absolute; inset: 0; display: block; width: 100%; height: 100%;}
 .la-vbg .la-vbg__poster img{position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 50%;}
 .la-pagehead.la-vsec > .la-vbg > .la-vbg__overlay{background: linear-gradient(90deg, rgba(3, 33, 61, 0.88) 0%, rgba(3, 33, 61, 0.72) 42%, rgba(3, 33, 61, 0.30) 100%), linear-gradient(0deg, rgba(3, 33, 61, 0.55) 0%, rgba(3, 33, 61, 0) 45%);}
 .la-pagehead.la-vsec .la-pagehead__inner{text-shadow: 0 1px 2px rgba(4, 12, 24, 0.55), 0 0 14px rgba(4, 12, 24, 0.45);}
 @media (max-width: 767px){.la-pagehead.la-vsec > .la-vbg > .la-vbg__overlay{background: linear-gradient(180deg, rgba(3, 33, 61, 0.74) 0%, rgba(3, 33, 61, 0.52) 55%, rgba(3, 33, 61, 0.76) 100%);}}
-/* Hero mark kept, scaled down so it does not compete with the photo. */
+
 .la-pagehead.la-vsec .la-pagehead__logo img{width: 168px;}
 @media (max-width: 767px){.la-pagehead.la-vsec .la-pagehead__logo img{width: 112px;}}
 
-/* =====================================================================
-   L&A Insights blog alignment overrides (HighLevel Blog Site igv6PtaamEWaAYCHNaJu, /insights)
-   Scoped to the HighLevel blog home DOM. Does not change the native blog post element markup,
-   so HighLevel keeps rendering published posts. Colors, type and spacing reuse the site --la-* tokens.
-   ===================================================================== */
-
-/* 1. Full bleed: remove the HighLevel section gutters and the 1170px cap that boxed the old hero. */
 html, body{margin: 0; padding: 0;}
 body{background: var(--la-bg, #FFFFFF);}
 .hl_page-preview--content .c-section,
@@ -676,11 +657,9 @@ body{background: var(--la-bg, #FFFFFF);}
 .hl_page-preview--content .c-custom-code,
 .hl_page-preview--content .custom-code-container{margin: 0 !important; padding: 0 !important; width: 100% !important;}
 
-/* 2. HighLevel sets Montserrat/Lato on the blog site. Restore the site fonts inside L&A blocks and the feed. */
 .la-root, .la-root p, .la-root li, .la-root a, .la-root span, .la-root address, .la-root button{font-family: var(--la-font-body);}
 .la-root h1, .la-root h2, .la-root h3, .la-root .la-lead{font-family: var(--la-font-display);}
 
-/* 3. Hero video sits above the poster, under the navy overlay. */
 .la-ins-hero .la-vbg .la-vbg__poster{z-index: 0;}
 .la-ins-hero .la-vbg .la-vbg__video{z-index: 0;}
 .la-ins-hero .la-vbg > .la-vbg__overlay{z-index: 1;}
@@ -688,13 +667,10 @@ body{background: var(--la-bg, #FFFFFF);}
 @media (max-width: 767px){.la-ins-hero .la-vbg .la-vbg__poster img{object-position: 60% 50%;}}
 @media (prefers-reduced-motion: reduce){.la-ins-hero .la-vbg .la-vbg__video{display: none !important;}}
 
-/* 4. Active Insights link in the header. */
 .la-nav__link[aria-current="page"]{color: var(--la-heading);}
 
-/* 5. Feed heading band: same container and type as the site section heads, tighter bottom so it sits over the feed. */
 .la-ins-feedhead{padding-bottom: clamp(20px, 2vw, 28px) !important;}
 
-/* 6. Native HighLevel blog feed, restyled as an institutional card grid. */
 .hl-blog-post-home{
   background: transparent !important;
   max-width: var(--la-max, 1200px);
@@ -757,10 +733,8 @@ body{background: var(--la-bg, #FFFFFF);}
 .hl-blog-post-home .blog-card-chevron-btn{color: #03213D !important;}
 .hl-blog-post-home .blog-heading{font-family: var(--la-font-display) !important; text-transform: none !important; color: var(--la-heading, #0B2340) !important;}
 
-/* Legacy list layout (if the blog element is switched to list view). */
 .hl-blog-post-home .blog-post-wrapper-list{width: 100% !important;}
 
-/* 7. Pagination in site style. Hidden while the feed has no posts. */
 .hl-blog-post-home .pagination-container{font-family: var(--la-font-body) !important; gap: 8px;}
 .hl-blog-post-home .pagination-button{
   font-family: var(--la-font-body) !important;
@@ -778,7 +752,6 @@ body{background: var(--la-bg, #FFFFFF);}
 .hl-blog-post-home:not(:has(.blog-card, .blog-post, .blog-title)) .pagination-container,
 .hl-blog-post-home:not(:has(.blog-card, .blog-post, .blog-title)) .flex.items-center.justify-center.mt-10{display: none !important;}
 
-/* 8. Empty state: clean, ready for the first published article. No placeholder articles. */
 .hl-blog-post-home .blog-post-wrapper:empty::before{
   content: "New perspectives from L&A will appear here as they are published.";
   display: block;
@@ -797,15 +770,12 @@ body{background: var(--la-bg, #FFFFFF);}
   .hl-blog-post-home .blog-post-wrapper{grid-template-columns: minmax(0, 1fr); gap: 18px;}
 }
 
-/* 9. Dark theme: keep feed readable when the footer Display toggle is set to Dark. */
 :root[data-la-theme="dark"] .hl-blog-post-home .blog-card{background: var(--la-card, #0B1E35) !important;}
 
-/* 10. Full bleed safety for any HighLevel section on the blog home, including a newly added footer section whose id is assigned by the builder. */
 .hl_page-preview--content .c-section > .inner,
 #preview-container .c-section > .inner,
 .c-section.fullSection > .inner{max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important;}
 
-/* 11. Header backdrop: the strip behind the floating pill nav is brand navy #03213D, as on the live homepage (where the navy L&A loader shows through the transparent header spacer). */
 .la-header-spacer{background: #03213D !important;}
 
             .la-social-row{display:flex;flex-wrap:nowrap;width:max-content;gap:0 4px;margin:4px 0 0 -6px}
@@ -817,14 +787,8 @@ body{background: var(--la-bg, #FFFFFF);}
             @media (prefers-reduced-motion:reduce){.la-social-row a.la-social-row__a:after{transition:none}}
             
 
-/* =====================================================================
-   12. Insights desktop polish (LASO-15, 2026-12-20). Desktop and tablet only (>= 768px).
-   Nothing here applies below 768px, so the 390px mobile layout is unchanged.
-   The live HighLevel feed renders the "standard" list markup (.blog-box), not .blog-card,
-   so these rules target .blog-box and its children.
-   ===================================================================== */
 @media (min-width: 768px) {
-  /* Card shell */
+  
   .hl-blog-post-home .blog-box {
     background: #FFFFFF !important;
     border: 1px solid rgba(3, 33, 61, 0.12) !important;
@@ -838,7 +802,7 @@ body{background: var(--la-bg, #FFFFFF);}
     transform: translateY(-2px);
   }
 
-  /* Full 16:9 cover, no square crop (HighLevel fixes .blog-image-dap at 300px tall on desktop). */
+  
   .hl-blog-post-home .blog-box > a { display: block !important; width: 100% !important; height: auto !important; }
   .hl-blog-post-home .blog-image-standard-wrapper,
   .hl-blog-post-home .blog-image-dap.blog-image {
@@ -861,7 +825,7 @@ body{background: var(--la-bg, #FFFFFF);}
     object-position: 50% 50% !important;
   }
 
-  /* Content */
+  
   .hl-blog-post-home .standard-blog-content {
     display: flex !important;
     flex-direction: column !important;
@@ -881,7 +845,7 @@ body{background: var(--la-bg, #FFFFFF);}
   .hl-blog-post-home .blog-title a:hover { text-decoration: underline; text-decoration-color: #E39D16; text-underline-offset: 3px; }
   .hl-blog-post-home .blog-description { margin: 10px 0 0 !important; }
 
-  /* Category tags: subtle L&A slate with navy text and a light border, replacing HighLevel mint green. */
+  
   .hl-blog-post-home .blog-tag {
     background: #F1F5F9 !important;
     color: #03213D !important;
@@ -897,7 +861,7 @@ body{background: var(--la-bg, #FFFFFF);}
   }
   .hl-blog-post-home .standard-blog-content > .flex.flex-wrap { margin-top: 14px !important; }
 
-  /* Read More: readable navy, medium weight, clear space below. */
+  
   .hl-blog-post-home .standard-blog-content > .flex:has(> .readme-btn) { margin-top: auto; padding-top: 6px; }
   .hl-blog-post-home .readme-btn,
   .hl-blog-post-home .blog-button.readme-btn {
@@ -918,7 +882,6 @@ body{background: var(--la-bg, #FFFFFF);}
   .hl-blog-post-home .readme-btn:hover { color: #B87D0E !important; -webkit-text-fill-color: #B87D0E !important; text-decoration: underline; text-underline-offset: 3px; }
 }
 
-/* Featured layout: exactly one published post on desktop (>= 960px). Wide horizontal editorial card. */
 @media (min-width: 960px) {
   .hl-blog-post-home .blog-post-wrapper:has(> .blog-post-wrapper-list:only-child) {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -969,14 +932,12 @@ body{background: var(--la-bg, #FFFFFF);}
   .hl-blog-post-home .blog-post-wrapper:has(> .blog-post-wrapper-list:only-child) .standard-blog-content > .flex:has(> .readme-btn) { margin-top: 8px; }
 }
 
-/* Exactly two posts on desktop: two balanced columns instead of a 3-column grid with an empty slot. */
 @media (min-width: 1264px) {
   .hl-blog-post-home .blog-post-wrapper:has(> .blog-post-wrapper-list:nth-child(2):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
-/* Dark theme on desktop: keep the card on the dark surface with light text. */
 @media (min-width: 768px) {
   :root[data-la-theme="dark"] .hl-blog-post-home .blog-box { background: #0B1E35 !important; border-color: rgba(243, 241, 236, 0.14) !important; }
   :root[data-la-theme="dark"] .hl-blog-post-home .blog-title,
@@ -985,7 +946,6 @@ body{background: var(--la-bg, #FFFFFF);}
   :root[data-la-theme="dark"] .hl-blog-post-home .blog-tag { background: rgba(243, 241, 236, 0.08) !important; color: #F3F1EC !important; border-color: rgba(243, 241, 236, 0.22) !important; }
 }
 
-/* Featured cover stays the full 16:9 artwork, vertically centered in the left panel. */
 @media (min-width: 960px) {
   .hl-blog-post-home .blog-post-wrapper:has(> .blog-post-wrapper-list:only-child) .blog-box > a {
     align-self: stretch !important;
@@ -1015,20 +975,76 @@ body{background: var(--la-bg, #FFFFFF);}
     padding: 32px 40px !important;
   }
 }
-/* One published post on tablet (768 to 959px): full-width vertical card instead of a half-width column beside empty space. */
+
 @media (min-width: 768px) and (max-width: 959px) {
   .hl-blog-post-home .blog-post-wrapper:has(> .blog-post-wrapper-list:only-child) {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
-/* Align the feed with the heading and hero container (the HighLevel wrapper adds a 32px inset on desktop). */
+
 @media (min-width: 1264px) {
   .hl-blog-post-home .blog-post-wrapper,
   .hl-blog-post-home .flex.flex-wrap { margin-left: 0 !important; }
   .hl-blog-post-home > .flex.flex-wrap { width: 100% !important; }
 }
 
-/* Align the article feed with the heading and hero: drop the extra 32px inset inside the 1200px feed container on desktop. */
 @media (min-width: 1264px) {
   .hl-blog-post-home { padding-left: 0 !important; padding-right: 0 !important; }
+}
+
+.la-header__right{display:flex;align-items:center;gap:10px;flex:none;}
+.la-header .la-header__cta{min-height:40px;padding:8px 16px;font-size:0.9rem;border-radius:999px;}
+.la-nav__item{position:relative;display:inline-flex;align-items:center;overflow:visible;}
+.la-nav__link{white-space:nowrap;}
+.la-dropdown{display:none;}
+.la-nav__item[data-open="true"] .la-dropdown{display:block;opacity:1;visibility:visible;pointer-events:auto;transform:none;}
+.la-nav__item[data-open="true"] .la-nav__caret svg{transform:rotate(180deg);}
+.la-dropdown--wide{min-width:460px;}
+.la-dropdown--wide .la-dropdown__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;}
+.la-dropdown__section-label{font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--la-muted);padding:8px 10px 4px;grid-column:1 / -1;list-style:none;}
+.la-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid var(--la-rule);border-radius:999px;color:var(--la-heading);cursor:pointer;padding:0;}
+.la-burger svg{width:22px;height:22px;}
+
+@media (max-width:1119px){
+  .la-nav,.la-header__cta{display:none !important;}
+  .la-burger{display:inline-flex !important;}
+}
+
+@media (max-width:767px){
+  .la-w3 .la-header{left:12px;right:12px;top:calc(12px + env(safe-area-inset-top, 0px));}
+  .la-w3 .la-header-spacer{height:calc(var(--la-header-h) + 24px);}
+}
+
+.la-drawer{position:fixed;inset:0;z-index:1100;background:var(--la-overlay-bg,#FFFFFF);color:var(--la-text,#2E2E2E);overflow-y:auto;padding:18px max(24px,var(--la-gutter,16px)) 40px;}
+.la-drawer[hidden]{display:none !important;}
+.la-drawer__top{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-bottom:14px;border-bottom:1px solid var(--la-rule);}
+.la-drawer__close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid var(--la-rule);border-radius:6px;color:var(--la-heading);cursor:pointer;font-size:1.4rem;line-height:1;}
+.la-drawer__group{padding:14px 0;border-bottom:1px solid var(--la-rule);}
+.la-drawer__heading{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--la-muted);margin:0 0 8px;}
+.la-drawer__list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+.la-drawer__list a{display:block;padding:6px 0;color:var(--la-heading);text-decoration:none;font-size:1rem;font-weight:500;}
+.la-drawer__list a:hover{color:var(--la-link);}
+.la-drawer__cta{margin-top:18px;width:100%;justify-content:center;}
+
+.la-footer__desc{max-width:34ch;margin:0;font-size:0.9375rem;line-height:1.55;color:rgba(243,241,236,0.78);}
+.la-footer__promise{max-width:34ch;margin:0;font-family:var(--la-font-display);font-size:1.125rem;line-height:1.45;color:#F3F1EC;}
+.la-social-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.la-social-row a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:4px;border:1px solid rgba(243,241,236,0.22);color:#F3F1EC;text-decoration:none;font-size:0.8rem;font-weight:600;}
+.la-social-row a:hover{border-color:#E9D7A8;color:#E9D7A8;}
+.la-footer__theme{display:inline-flex;align-items:center;gap:10px;font-size:0.8125rem;color:rgba(243,241,236,0.78);}
+.la-footer__theme .la-theme-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(243,241,236,0.24);background:rgba(255,255,255,0.06);color:#F3F1EC;cursor:pointer;font-size:0.75rem;min-height:32px;}
+.la-footer__theme .la-theme-toggle__opt{padding:4px 10px;border-radius:999px;line-height:1.2;}
+:root:not([data-la-theme="dark"]) .la-footer__theme .la-theme-toggle__opt--light{background:#F3F1EC;color:#03213D;font-weight:600;}
+:root[data-la-theme="dark"] .la-footer__theme .la-theme-toggle__opt--dark{background:#E39D16;color:#03213D;font-weight:600;}
+
+.la-ins-decisions{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.la-ins-decisions li{padding:16px 18px;border:1px solid var(--la-rule);border-radius:8px;background:var(--la-card);font-size:0.95rem;line-height:1.5;color:var(--la-text);}
+.la-ins-decisions strong{color:var(--la-heading);font-weight:600;}
+.la-ins-decisions a{color:var(--la-link);text-decoration:underline;text-underline-offset:0.2em;font-weight:500;}
+.la-ins-research{background:var(--la-bg-alt);border-top:1px solid var(--la-rule);border-bottom:1px solid var(--la-rule);padding-block:clamp(40px,2.5rem + 2vw,64px);}
+.la-ins-research__body{max-width:66ch;margin:12px 0 0;font-size:var(--la-body);line-height:1.6;color:var(--la-text);}
+.la-ins-research__links{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:20px;}
+.la-ins-research__links a{display:inline-flex;align-items:center;gap:6px;color:var(--la-heading);font-weight:600;text-decoration:underline;text-decoration-color:var(--la-accent);text-underline-offset:0.25em;}
+@media (max-width:767px){
+  .la-ins-decisions{grid-template-columns:minmax(0,1fr);}
 }
