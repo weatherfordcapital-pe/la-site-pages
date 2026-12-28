@@ -1,0 +1,899 @@
+<script>(function(){try{var s=window.location.search;if(!s||s.length<2)return;var q=new URLSearchParams(s),keep=new URLSearchParams(),inb={},changed=false;q.forEach(function(v,k){var lk=k.toLowerCase();if(lk.indexOf("utm_")===0||lk==="asset_id"||lk==="for"||lk==="intent"||lk==="la_preview"||lk==="gclid"||lk==="gbraid"||lk==="wbraid"||lk==="fbclid"||lk==="li_fat_id"||lk==="msclkid"){keep.append(k,v);}else{changed=true;if(lk==="employees"||lk==="total"||lk==="naics"||lk==="group"||lk==="industry")inb[lk]=v;}});if(Object.keys(inb).length){window.__LA_INBOUND_CTX__=inb;}if(changed&&window.history&&window.history.replaceState){var qs=keep.toString();window.history.replaceState(null,"",window.location.pathname+(qs?"?"+qs:"")+(window.location.hash||""));}}catch(e){}})();</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC3XXG2K');</script>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC3XXG2K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap" onload="this.onload=null;this.rel='stylesheet'" data-la-font>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap"></noscript>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("la-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-la-theme",t);}catch(e){}})();</script>
+<style id="la-band-fix">
+html,body{margin:0 !important;padding:0 !important;}
+.hl_page-preview--content .c-section:has(.custom-code-container),
+.hl_page-preview--content .c-section:has(.custom-code-container) > .inner,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-row,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-row > .inner,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-column,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-column > .inner,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-custom-code,
+.hl_page-preview--content .c-section:has(.custom-code-container) .custom-code-container{padding:0 !important;margin:0 !important;max-width:none !important;}
+</style>
+<style id="la-core-styles">
+:root{
+  --la-navy:#0B2340;
+  --la-navy-deep:#071628;
+  --la-navy-mid:#16355C;
+  --la-gold:#B8944A;
+  --la-gold-deep:#7E6024;
+  --la-gold-soft:#E9D7A8;
+  --la-warm-gray:#E6E4DF;
+  --la-warm-tint:#F7F6F3;
+  --la-charcoal:#2E2E2E;
+  --la-white:#FFFFFF;
+
+  --la-bg:#FFFFFF;
+  --la-bg-alt:#F5F4F0;
+  --la-bg-band:#0B2340;
+  --la-bg-footer:#0B2340;
+  --la-card:#FFFFFF;
+  --la-surface:#F7F6F3;
+  --la-header-bg:rgba(255,255,255,0.96);
+  --la-overlay-bg:#FFFFFF;
+
+  --la-heading:#0B2340;
+  --la-text:#2E2E2E;
+  --la-muted:#52555A;
+  --la-on-band:#FFFFFF;
+  --la-on-band-muted:rgba(255,255,255,0.82);
+
+  --la-rule:rgba(11,35,64,0.14);
+  --la-rule-strong:rgba(11,35,64,0.32);
+  --la-on-band-rule:rgba(255,255,255,0.20);
+
+  --la-link:#7A5D24;
+  --la-accent:#B8944A;
+  --la-focus:#8A6C2F;
+  --la-btn-bg:#0B2340;
+  --la-btn-fg:#FFFFFF;
+  --la-btn-bg-hover:#16355C;
+
+  --la-logo-navy:inline-block;
+  --la-logo-reverse:none;
+
+  --la-font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --la-font-body:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --la-font-mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --la-h1:clamp(2rem,1.35rem + 2.4vw,3.15rem);
+  --la-h2:clamp(1.55rem,1.25rem + 1vw,2.1rem);
+  --la-h3:clamp(1.15rem,1.08rem + 0.25vw,1.3rem);
+  --la-lead:clamp(1.1rem,1.04rem + 0.25vw,1.3rem);
+  --la-body:1.0625rem;
+  --la-small:0.9375rem;
+  --la-label:0.8125rem;
+
+  --la-max:1160px;
+  --la-gutter:28px;
+  --la-section-y:clamp(48px,3rem + 2.5vw,84px);
+  --la-header-h:72px;
+  --la-radius:6px;
+  --la-ease:cubic-bezier(0.2,0.7,0.2,1);
+  color-scheme:light;
+}
+
+:root[data-la-theme="dark"],
+:root[data-theme="dark"]:not([data-la-theme="light"]){
+  --la-bg:#071628;
+  --la-bg-alt:#0D2038;
+  --la-bg-band:#0C2747;
+  --la-bg-footer:#040E1B;
+  --la-card:#0B1E35;
+  --la-surface:#112642;
+  --la-header-bg:rgba(7,22,40,0.95);
+  --la-overlay-bg:#0A1C33;
+
+  --la-heading:#F3F1EC;
+  --la-text:#E2DFD7;
+  --la-muted:#B0B5BD;
+  --la-on-band:#FFFFFF;
+  --la-on-band-muted:rgba(255,255,255,0.82);
+
+  --la-rule:rgba(243,241,236,0.16);
+  --la-rule-strong:rgba(243,241,236,0.34);
+  --la-on-band-rule:rgba(255,255,255,0.20);
+
+  --la-link:#DFBF7D;
+  --la-accent:#D4B26A;
+  --la-focus:#DFBF7D;
+  --la-btn-bg:#D4B26A;
+  --la-btn-fg:#071628;
+  --la-btn-bg-hover:#E4C788;
+
+  --la-logo-navy:none;
+  --la-logo-reverse:inline-block;
+  color-scheme:dark;
+}
+
+@media (max-width:640px){
+  :root{--la-gutter:18px;--la-header-h:64px;}
+}
+
+html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
+.la-root,.la-root *,.la-root *::before,.la-root *::after{box-sizing:border-box;}
+.la-root{font-family:var(--la-font-body);font-size:var(--la-body);line-height:1.62;color:var(--la-text);background:var(--la-bg);-webkit-font-smoothing:antialiased;overflow-x:clip;}
+.la-root :where(h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd){margin:0;padding:0;}
+.la-root img,.la-root svg{display:block;max-width:100%;height:auto;}
+.la-root [hidden]{display:none !important;}
+
+.la-container{width:100%;max-width:calc(var(--la-max) + 2 * var(--la-gutter));margin-inline:auto;padding-inline:var(--la-gutter);}
+.la-narrow{max-width:780px;}
+
+/* Skip link */
+.la-skip{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:200;padding:0;background:var(--la-navy);color:#FFFFFF;font-weight:600;text-decoration:none;}
+.la-skip:focus{left:12px;top:12px;width:auto;height:auto;overflow:visible;clip-path:none;padding:12px 18px;outline:3px solid var(--la-gold);outline-offset:2px;}
+
+/* Focus */
+.la-root :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--la-focus);outline-offset:2px;}
+
+/* Typography */
+.la-eyebrow{font-size:var(--la-label);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--la-gold-deep);margin-bottom:14px;}
+:root[data-la-theme="dark"] .la-eyebrow{color:var(--la-accent);}
+.la-band .la-eyebrow{color:var(--la-gold-soft);}
+
+.la-h1{font-family:var(--la-font-display);font-size:var(--la-h1);font-weight:500;line-height:1.12;letter-spacing:-0.015em;color:var(--la-heading);text-wrap:balance;}
+.la-h2{font-family:var(--la-font-display);font-size:var(--la-h2);font-weight:500;line-height:1.18;letter-spacing:-0.01em;color:var(--la-heading);text-wrap:balance;}
+.la-h3{font-family:var(--la-font-display);font-size:var(--la-h3);font-weight:500;line-height:1.28;color:var(--la-heading);}
+.la-lead{font-size:var(--la-lead);line-height:1.55;color:var(--la-text);}
+.la-muted{color:var(--la-muted);font-size:var(--la-small);}
+.la-num{font-variant-numeric:tabular-nums;}
+
+.la-link{color:var(--la-link);text-decoration:underline;text-underline-offset:0.2em;text-decoration-thickness:1px;font-weight:500;}
+.la-link:hover{text-decoration-thickness:2px;}
+.la-band .la-link{color:var(--la-gold-soft);}
+
+.la-arrow-link{display:inline-flex;align-items:center;gap:8px;color:var(--la-link);font-weight:600;font-size:0.96875rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;}
+.la-arrow-link:hover{opacity:0.86;}
+.la-arrow-link svg{width:16px;height:16px;flex:none;}
+.la-band .la-arrow-link{color:var(--la-gold-soft);}
+
+/* Buttons */
+.la-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px;}
+.la-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:var(--la-radius);font-family:var(--la-font-body);font-size:0.96875rem;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color 0.16s var(--la-ease),color 0.16s var(--la-ease),border-color 0.16s var(--la-ease);}
+.la-btn--primary{background:var(--la-btn-bg);color:var(--la-btn-fg);border-color:var(--la-btn-bg);}
+.la-btn--primary:hover{background:var(--la-btn-bg-hover);border-color:var(--la-btn-bg-hover);}
+.la-btn--secondary{background:transparent;color:var(--la-heading);border-color:var(--la-rule-strong);}
+.la-btn--secondary:hover{border-color:var(--la-heading);background:var(--la-surface);}
+.la-band .la-btn--primary{background:#D4B26A;color:#071628;border-color:#D4B26A;}
+.la-band .la-btn--primary:hover{background:#E4C788;border-color:#E4C788;}
+.la-band .la-btn--secondary{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,0.45);}
+.la-band .la-btn--secondary:hover{background:rgba(255,255,255,0.1);border-color:#FFFFFF;}
+
+/* Header */
+.la-header{position:sticky;top:0;z-index:100;background:var(--la-header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--la-rule);}
+.la-header__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--la-header-h);}
+.la-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--la-heading);flex:none;line-height:1;}
+.la-logo__mark-wrap{display:inline-flex;align-items:center;justify-content:center;padding:4px 0;}
+.la-root .la-logo__mark{height:40px;width:auto;max-width:none;object-fit:contain;flex:none;}
+.la-root img.la-logo__mark--navy{display:var(--la-logo-navy);}
+.la-root img.la-logo__mark--reverse{display:var(--la-logo-reverse);}
+.la-logo--footer .la-logo__mark{height:42px;}
+@media (max-width:767px){.la-root .la-logo__mark{height:34px;}}
+.la-logo__text{font-family:var(--la-font-display);font-size:1.05rem;font-weight:500;letter-spacing:0.01em;white-space:nowrap;}
+
+.la-nav{display:flex;align-items:center;gap:4px;}
+.la-nav__list{display:flex;align-items:center;gap:2px;list-style:none;}
+.la-nav__item{position:relative;display:flex;align-items:center;}
+.la-nav__link{display:inline-flex;align-items:center;padding:8px 4px 8px 10px;color:var(--la-heading);text-decoration:none;font-size:0.9375rem;font-weight:500;border-radius:4px;white-space:nowrap;}
+.la-nav__link:hover,.la-nav__link[aria-current="page"]{color:var(--la-link);}
+.la-nav__caret{display:inline-flex;align-items:center;justify-content:center;width:24px;height:32px;margin-left:0;background:none;border:0;color:var(--la-muted);cursor:pointer;border-radius:4px;}
+.la-nav__caret:hover{color:var(--la-heading);}
+.la-nav__caret svg{width:12px;height:12px;transition:transform 0.15s ease;}
+.la-nav__item[data-open="true"] .la-nav__caret svg{transform:rotate(180deg);}
+
+.la-dropdown{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:290px;padding:12px;background:var(--la-overlay-bg);border:1px solid var(--la-rule);border-radius:8px;box-shadow:0 16px 40px -16px rgba(7,22,40,0.28);z-index:120;}
+.la-nav__item[data-open="true"] .la-dropdown{display:block;}
+.la-dropdown--wide{min-width:440px;}
+.la-dropdown__grid{list-style:none;display:grid;gap:2px;}
+.la-dropdown--wide .la-dropdown__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;}
+.la-dropdown__link{display:block;padding:8px 10px;border-radius:5px;text-decoration:none;color:var(--la-heading);}
+.la-dropdown__link:hover{background:var(--la-surface);}
+.la-dropdown__title{display:block;font-size:0.9375rem;font-weight:600;color:var(--la-heading);}
+.la-dropdown__desc{display:block;font-size:0.8125rem;color:var(--la-muted);margin-top:2px;}
+.la-dropdown__section-label{font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--la-muted);padding:6px 10px 4px;grid-column:1 / -1;}
+.la-dropdown__foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--la-rule);}
+
+.la-header__right{display:flex;align-items:center;gap:10px;flex:none;}
+.la-header__cta{min-height:40px;padding:8px 16px;font-size:0.9rem;}
+
+.la-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid var(--la-rule);border-radius:6px;color:var(--la-heading);cursor:pointer;}
+.la-burger svg{width:22px;height:22px;}
+
+@media (max-width:1080px){
+  .la-nav,.la-header__cta{display:none;}
+  .la-burger{display:inline-flex;}
+}
+
+/* Mobile drawer */
+.la-drawer{position:fixed;inset:0;z-index:150;background:var(--la-overlay-bg);overflow-y:auto;padding:18px var(--la-gutter) 40px;}
+.la-drawer__top{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-bottom:14px;border-bottom:1px solid var(--la-rule);}
+.la-drawer__close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid var(--la-rule);border-radius:6px;color:var(--la-heading);cursor:pointer;font-size:1.4rem;}
+.la-drawer__group{padding:14px 0;border-bottom:1px solid var(--la-rule);}
+.la-drawer__heading{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--la-muted);margin-bottom:8px;}
+.la-drawer__list{list-style:none;display:grid;gap:6px;}
+.la-drawer__list a{display:block;padding:6px 0;color:var(--la-heading);text-decoration:none;font-size:1rem;font-weight:500;}
+.la-drawer__list a:hover{color:var(--la-link);}
+.la-drawer__cta{margin-top:18px;}
+
+/* Sections */
+.la-section{padding-block:var(--la-section-y);border-bottom:1px solid var(--la-rule);}
+.la-section--alt{background:var(--la-bg-alt);}
+.la-section--band{background:var(--la-bg-band);color:var(--la-on-band);border-bottom-color:var(--la-on-band-rule);}
+.la-section--band .la-h1,.la-section--band .la-h2,.la-section--band .la-h3{color:#FFFFFF;}
+.la-section--band .la-lead,.la-section--band p{color:var(--la-on-band-muted);}
+.la-section--compact{padding-block:clamp(36px,2.2rem + 1.5vw,56px);}
+
+/* Hero */
+.la-hero{position:relative;padding-block:clamp(44px,3rem + 3vw,84px);background:var(--la-bg-band);color:var(--la-on-band);border-bottom:3px solid var(--la-gold);overflow:hidden;}
+.la-hero--with-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(7,22,40,0.95) 0%,rgba(11,35,64,0.88) 58%,rgba(11,35,64,0.78) 100%);z-index:1;}
+.la-hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.32;z-index:0;}
+.la-hero__inner{position:relative;z-index:2;max-width:820px;}
+.la-hero .la-h1{color:#FFFFFF;}
+.la-hero__sub{font-size:var(--la-lead);color:#FFFFFF;font-weight:500;margin-top:18px;max-width:680px;}
+.la-hero__body{font-size:1.0625rem;color:var(--la-on-band-muted);margin-top:14px;max-width:680px;}
+.la-hero__evidence{margin-top:18px;}
+
+/* Inner page hero */
+.la-page-hero{padding-block:clamp(40px,2.5rem + 2vw,68px);background:var(--la-bg-alt);border-bottom:1px solid var(--la-rule);}
+.la-page-hero .la-lead{margin-top:16px;max-width:720px;}
+.la-breadcrumb{display:flex;flex-wrap:wrap;gap:6px;list-style:none;font-size:0.875rem;color:var(--la-muted);margin-bottom:16px;}
+.la-breadcrumb a{color:var(--la-link);text-decoration:none;}
+.la-breadcrumb a:hover{text-decoration:underline;}
+
+/* Grids & Cards */
+.la-grid{display:grid;gap:22px;margin-top:28px;}
+.la-grid--2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.la-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.la-grid--4{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media (max-width:960px){
+  .la-grid--3,.la-grid--4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:640px){
+  .la-grid--2,.la-grid--3,.la-grid--4{grid-template-columns:minmax(0,1fr);}
+}
+
+.la-card{background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);padding:24px;display:flex;flex-direction:column;gap:12px;}
+.la-card--accent{border-top:3px solid var(--la-gold);}
+.la-card--result{border-left:4px solid var(--la-gold);background:var(--la-card);}
+.la-card--illustration{border:1px dashed var(--la-rule-strong);background:var(--la-surface);}
+.la-card__meta{font-size:var(--la-label);font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--la-gold-deep);}
+:root[data-la-theme="dark"] .la-card__meta{color:var(--la-accent);}
+.la-card__amount{font-family:var(--la-font-display);font-size:clamp(1.85rem,1.5rem + 1vw,2.5rem);font-weight:500;line-height:1.1;color:var(--la-heading);font-variant-numeric:tabular-nums;}
+.la-card__foot{margin-top:auto;padding-top:8px;}
+
+/* Badges / Tags */
+.la-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;border:1px solid var(--la-rule-strong);color:var(--la-heading);background:var(--la-surface);width:fit-content;}
+.la-badge--realized{background:#0B2340;color:#E9D7A8;border-color:#0B2340;}
+:root[data-la-theme="dark"] .la-badge--realized{background:#D4B26A;color:#071628;border-color:#D4B26A;}
+.la-badge--fictional{background:transparent;color:var(--la-muted);border-style:dashed;}
+
+/* Prose spacing */
+.la-stack > * + *{margin-top:16px;}
+.la-stack--lg > * + *{margin-top:24px;}
+
+/* Ordered steps */
+.la-steps{list-style:none;display:grid;gap:18px;margin-top:28px;counter-reset:la-step;}
+.la-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 22px;background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);}
+.la-step__num{width:40px;height:40px;border-radius:50%;background:var(--la-navy);color:#E9D7A8;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.95rem;flex:none;}
+:root[data-la-theme="dark"] .la-step__num{background:var(--la-accent);color:#071628;}
+.la-step__body{display:grid;gap:6px;}
+.la-step__q{font-size:0.9375rem;color:var(--la-muted);font-style:italic;}
+.la-step__out{font-size:0.875rem;color:var(--la-muted);padding-top:4px;border-top:1px solid var(--la-rule);margin-top:4px;}
+
+/* Tables */
+.la-table-wrap{width:100%;overflow-x:auto;margin-top:24px;border:1px solid var(--la-rule);border-radius:var(--la-radius);background:var(--la-card);}
+.la-table{width:100%;border-collapse:collapse;font-size:0.96875rem;text-align:left;}
+.la-table th,.la-table td{padding:14px 16px;border-bottom:1px solid var(--la-rule);vertical-align:top;}
+.la-table th{font-size:0.8125rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--la-heading);background:var(--la-surface);}
+.la-table tr:last-child td{border-bottom:0;}
+.la-table td:first-child{font-weight:600;color:var(--la-heading);white-space:normal;}
+@media (max-width:680px){
+  .la-table-wrap,[data-la-tool] .lat-table-wrap{overflow-x:visible !important;border:0 !important;background:transparent !important;}
+  .la-table,.la-table tbody,.la-table tr,.la-table td,
+  [data-la-tool] .lat-table,[data-la-tool] .lat-table tbody,[data-la-tool] .lat-table tr,[data-la-tool] .lat-table td{
+    display:block !important;width:100% !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box !important;
+  }
+  .la-table thead,[data-la-tool] .lat-table thead{display:none !important;}
+  .la-table tr,[data-la-tool] .lat-table tr{
+    border:1px solid var(--la-rule) !important;border-radius:6px;padding:10px 14px;margin-bottom:12px;background:var(--la-card);
+  }
+  .la-table td,[data-la-tool] .lat-table td{
+    padding:6px 0 !important;border:0 !important;border-bottom:1px solid var(--la-rule) !important;
+    text-align:left !important;white-space:normal !important;overflow-wrap:anywhere;
+  }
+  .la-table td:last-child,[data-la-tool] .lat-table td:last-child{border-bottom:0 !important;}
+  .la-table td[data-label]::before,[data-la-tool] .lat-table td[data-label]::before{
+    content:attr(data-label);display:block;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--la-muted);margin-bottom:2px;
+  }
+  [data-la-tool] .lat-table input,[data-la-tool] .lat-table select,[data-la-tool] .lat-table textarea{width:100% !important;max-width:100% !important;}
+}
+
+/* Founder strip */
+.la-founder{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:center;padding:28px;background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);}
+.la-founder__photo{width:160px;height:160px;object-fit:cover;object-position:top center;border-radius:var(--la-radius);border:1px solid var(--la-rule);}
+@media (max-width:640px){
+  .la-founder{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .la-founder__photo{width:120px;height:120px;}
+}
+
+/* Tool mount container */
+.la-tool-mount{margin-top:24px;padding:24px;background:var(--la-card);border:1px solid var(--la-rule-strong);border-radius:var(--la-radius);}
+.la-tool-mount__fallback{display:grid;gap:12px;}
+
+/* Intake at #business-case */
+.la-intake-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;}
+@media (max-width:768px){.la-intake-tabs{grid-template-columns:minmax(0,1fr);}}
+.la-intake-tab{text-align:left;padding:16px 18px;background:var(--la-card);border:1px solid var(--la-rule-strong);border-radius:var(--la-radius);cursor:pointer;color:var(--la-heading);font-family:var(--la-font-body);display:grid;gap:6px;transition:border-color 0.15s ease,background-color 0.15s ease;}
+.la-intake-tab:hover{border-color:var(--la-gold);}
+.la-intake-tab[aria-pressed="true"]{border-color:var(--la-navy);border-width:2px;background:var(--la-surface);}
+:root[data-la-theme="dark"] .la-intake-tab[aria-pressed="true"]{border-color:var(--la-accent);}
+.la-intake-tab__title{font-weight:600;font-size:1rem;color:var(--la-heading);}
+.la-intake-tab__desc{font-size:0.875rem;color:var(--la-muted);line-height:1.45;}
+
+.la-next-box{margin-top:20px;padding:18px 20px;background:var(--la-surface);border-left:3px solid var(--la-gold);border-radius:4px;font-size:0.9375rem;display:grid;gap:8px;}
+.la-next-box strong{color:var(--la-heading);}
+.la-form-frame-wrap{margin-top:20px;background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);overflow:hidden;}
+.la-privacy-note{margin-top:12px;font-size:0.875rem;color:var(--la-muted);}
+
+/* FAQ */
+.la-faq{margin-top:24px;border-top:1px solid var(--la-rule);}
+.la-faq__item{border-bottom:1px solid var(--la-rule);}
+.la-faq__q{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:1.03rem;color:var(--la-heading);display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.la-faq__q::-webkit-details-marker{display:none;}
+.la-faq__q::after{content:"+";font-size:1.25rem;font-weight:400;color:var(--la-gold-deep);flex:none;}
+:root[data-la-theme="dark"] .la-faq__q::after{color:var(--la-accent);}
+.la-faq__item[open] .la-faq__q::after{content:"-";}
+.la-faq__a{padding:0 0 18px;color:var(--la-text);max-width:740px;}
+
+/* Callout / Notice */
+.la-callout{padding:18px 20px;border-radius:var(--la-radius);background:var(--la-surface);border:1px solid var(--la-rule);font-size:0.9375rem;color:var(--la-text);}
+.la-callout--disclosure{border-left:3px solid var(--la-gold);}
+
+/* Footer */
+.la-footer{background:var(--la-bg-footer);color:#F3F1EC;padding-block:56px 32px;}
+.la-footer__top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:40px;padding-bottom:36px;}
+@media (max-width:860px){.la-footer__top{grid-template-columns:minmax(0,1fr);gap:28px;}}
+.la-footer__brand{display:grid;gap:12px;align-content:start;}
+.la-footer__desc{color:rgba(243,241,236,0.82);font-size:0.95rem;max-width:340px;}
+.la-footer__promise{font-family:var(--la-font-display);font-size:1.05rem;color:#E9D7A8;}
+.la-footer__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+@media (max-width:640px){.la-footer__cols{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.la-footer__heading{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#E9D7A8;margin-bottom:12px;}
+.la-footer__list{list-style:none;display:grid;gap:8px;font-size:0.9375rem;}
+.la-footer__list a,.la-footer__contact a,.la-footer__legal a{color:rgba(243,241,236,0.86);text-decoration:none;}
+.la-footer__list a:hover,.la-footer__contact a:hover,.la-footer__legal a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:0.2em;}
+.la-footer__contact{display:grid;gap:8px;font-style:normal;font-size:0.9375rem;color:rgba(243,241,236,0.82);}
+.la-social-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.la-social-row a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:4px;border:1px solid rgba(243,241,236,0.22);color:#F3F1EC;text-decoration:none;font-size:0.8rem;font-weight:600;}
+.la-social-row a:hover{border-color:#E9D7A8;color:#E9D7A8;}
+
+.la-footer__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:24px;border-top:1px solid rgba(243,241,236,0.14);font-size:0.85rem;color:rgba(243,241,236,0.7);}
+.la-footer__legal{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;}
+.la-footer__theme{display:inline-flex;align-items:center;gap:10px;}
+.la-theme-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.24);color:#F3F1EC;cursor:pointer;font-family:var(--la-font-body);font-size:0.8rem;font-weight:600;}
+.la-theme-toggle__opt{padding:4px 10px;border-radius:999px;opacity:0.75;}
+:root:not([data-la-theme="dark"]) .la-theme-toggle__opt--light,
+:root[data-la-theme="dark"] .la-theme-toggle__opt--dark{opacity:1;background:#D4B26A;color:#071628;}
+
+/* Booking calendar frame */
+.la-booking{width:100%;max-width:760px;margin-top:20px;scroll-margin-top:calc(var(--la-header-h) + 24px);}
+.la-booking__frame{overflow:hidden;border-radius:var(--la-radius);background:#FFFFFF;border:1px solid var(--la-rule);box-shadow:0 16px 40px -24px rgba(7,22,40,0.35);}
+.la-booking__frame iframe{display:block;width:100%;min-height:760px;border:0;}
+.la-booking__alt{margin-top:14px;font-size:var(--la-small);color:var(--la-muted);}
+@media (max-width:599px){.la-booking__frame iframe{min-height:820px;}}
+.la-booking__frame{min-height:762px;}
+.la-booking__frame iframe#la-booking-frame{position:relative !important;left:auto !important;top:auto !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;}
+@media (max-width:599px){.la-booking__frame{min-height:822px;}}
+
+/* Numeric table alignment */
+.la-table th.la-num,.la-table td.la-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* Print styles */
+@media print{
+  .la-header,.la-drawer,.la-footer__theme,.la-social-row,.la-form-frame-wrap{display:none !important;}
+  .la-root{background:#FFFFFF !important;color:#000000 !important;font-size:11pt;}
+  .la-section,.la-hero,.la-page-hero{padding-block:18pt !important;background:#FFFFFF !important;color:#000000 !important;border-color:#CCCCCC !important;}
+  .la-h1,.la-h2,.la-h3,.la-hero .la-h1,.la-hero__sub,.la-hero__body{color:#000000 !important;}
+  .la-card,.la-step,.la-table-wrap{break-inside:avoid;border-color:#999999 !important;}
+}
+@media (prefers-reduced-motion:reduce){
+  .la-root *,.la-root *::before,.la-root *::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+}
+</style>
+<header class="la-root la-header" data-la-header>
+  <a class="la-skip" href="#la-main">Skip to main content</a>
+  <div class="la-container la-header__bar">
+    <a class="la-logo" href="/" aria-label="Leahy &amp; Associates" data-la-logo-wrap>
+      <span class="la-logo__mark-wrap" aria-hidden="true">
+        <img class="la-logo__mark la-logo__mark--navy" src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@1e52d9b3946ecd3ef20bbaa4f109fd7afed8ad40/assets/brand/la-mark-navy-gold.svg" alt="" width="54" height="36">
+        <img class="la-logo__mark la-logo__mark--reverse" src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@1e52d9b3946ecd3ef20bbaa4f109fd7afed8ad40/assets/brand/la-mark-white-gold.svg" alt="" width="54" height="36">
+      </span>
+    </a>
+
+    <nav class="la-nav" aria-label="Primary">
+      <ul class="la-nav__list">
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/who-we-serve">Who We Serve</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-serve" aria-label="Who We Serve menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-serve">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/who-we-serve-private-equity"><span class="la-dropdown__title">Private Equity Firms</span><span class="la-dropdown__desc">Portfolio prioritization and screening</span></a></li>
+              <li><a class="la-dropdown__link" href="/who-we-serve-portfolio-companies"><span class="la-dropdown__title">Portfolio Companies</span><span class="la-dropdown__desc">Board-ready workforce cash decisions</span></a></li>
+              <li><a class="la-dropdown__link" href="/who-we-serve-private-businesses"><span class="la-dropdown__title">Privately Held Businesses</span><span class="la-dropdown__desc">Owner-tested cash flow and downside checks</span></a></li>
+              <li><a class="la-dropdown__link" href="/cpa-partners"><span class="la-dropdown__title">CPA Partners</span><span class="la-dropdown__desc">Client-safe review and coordination</span></a></li>
+            </ul>
+            <div class="la-dropdown__foot"><a class="la-arrow-link" href="/who-we-serve">All of who we serve <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/industries">Industries</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-industries" aria-label="Industries menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown la-dropdown--wide" id="la-dd-industries">
+            <ul class="la-dropdown__grid">
+              <li class="la-dropdown__section-label">Primary sectors</li>
+              <li><a class="la-dropdown__link" href="/industries-restaurants"><span class="la-dropdown__title">Restaurants</span><span class="la-dropdown__desc">Multi-unit hospitality and QSR</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-home-healthcare"><span class="la-dropdown__title">Home Healthcare</span><span class="la-dropdown__desc">Caregiver turnover and scheduling</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-staffing"><span class="la-dropdown__title">Staffing</span><span class="la-dropdown__desc">Assignment length and payroll burden</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-manufacturing"><span class="la-dropdown__title">Manufacturing</span><span class="la-dropdown__desc">Plant shifts and overtime economics</span></a></li>
+              <li class="la-dropdown__section-label">Additional sectors</li>
+              <li><a class="la-dropdown__link" href="/industries-business-services"><span class="la-dropdown__title">Business Services</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-transportation-logistics"><span class="la-dropdown__title">Transportation &amp; Logistics</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-construction"><span class="la-dropdown__title">Construction</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-retail"><span class="la-dropdown__title">Retail</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-education"><span class="la-dropdown__title">Education</span></a></li>
+            </ul>
+            <div class="la-dropdown__foot"><a class="la-arrow-link" href="/industries">All nine industries <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/our-approach">How It Works</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-how" aria-label="How It Works menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-how">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/our-approach#value-gap"><span class="la-dropdown__title">The Value Gap</span><span class="la-dropdown__desc">Why opportunities go unowned</span></a></li>
+              <li><a class="la-dropdown__link" href="/our-approach#how-we-work"><span class="la-dropdown__title">Six-Step Method</span><span class="la-dropdown__desc">From identification to monthly close</span></a></li>
+              <li><a class="la-dropdown__link" href="/sample-cfo-review"><span class="la-dropdown__title">Sample CFO Review</span><span class="la-dropdown__desc">Proposal through first monthly close</span></a></li>
+              <li><a class="la-dropdown__link" href="/payroll-tax-review"><span class="la-dropdown__title">Payroll Tax Review</span><span class="la-dropdown__desc">Comparison worksheet and diligence questions</span></a></li>
+              <li><a class="la-dropdown__link" href="/#faq"><span class="la-dropdown__title">Questions Before a Review</span><span class="la-dropdown__desc">Common CFO, CPA and counsel checks</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/results">Results</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-results" aria-label="Results menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-results">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/results"><span class="la-dropdown__title">Measured Client Results</span><span class="la-dropdown__desc">Completed reporting periods after fees</span></a></li>
+              <li><a class="la-dropdown__link" href="/estimates"><span class="la-dropdown__title">Estimates &amp; Assumptions</span><span class="la-dropdown__desc">How screening models work and differ</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/insights">Insights</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-insights" aria-label="Insights menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-insights">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/insights"><span class="la-dropdown__title">All Insights</span><span class="la-dropdown__desc">Articles and operating notes</span></a></li>
+              <li><a class="la-dropdown__link" href="/insights#research"><span class="la-dropdown__title">Research Program</span><span class="la-dropdown__desc">Published analysis and memos</span></a></li>
+              <li><a class="la-dropdown__link" href="/healthcare-affordability"><span class="la-dropdown__title">Healthcare Affordability</span><span class="la-dropdown__desc">Employee impact and benefit questions</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/about">About</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-about" aria-label="About menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-about">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/about"><span class="la-dropdown__title">About L&amp;A</span><span class="la-dropdown__desc">Firm focus and operating discipline</span></a></li>
+              <li><a class="la-dropdown__link" href="/meet-the-team"><span class="la-dropdown__title">Meet the Team</span><span class="la-dropdown__desc">Preston Leahy, Managing Partner</span></a></li>
+              <li><a class="la-dropdown__link" href="/#contact"><span class="la-dropdown__title">Contact</span><span class="la-dropdown__desc">Start with the business question</span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="la-header__right">
+      <a class="la-btn la-btn--primary la-header__cta" href="/#business-case" data-la-track="header_start_review">Start a review</a>
+      <button class="la-burger" type="button" aria-expanded="false" aria-controls="la-mobile-drawer" aria-label="Open navigation menu" data-la-drawer-open>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+</header>
+
+<div class="la-root la-drawer" id="la-mobile-drawer" hidden>
+    <div class="la-drawer__top">
+      <a class="la-logo" href="/" aria-label="Leahy &amp; Associates home">
+        <span class="la-logo__text">Leahy &amp; Associates</span>
+      </a>
+      <button class="la-drawer__close" type="button" aria-label="Close navigation menu" data-la-drawer-close>&times;</button>
+    </div>
+    <div class="la-drawer__cta">
+      <a class="la-btn la-btn--primary" style="width:100%" href="/#business-case" data-la-drawer-link>Start a review</a>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">How It Works &amp; Results</p>
+      <ul class="la-drawer__list">
+        <li><a href="/our-approach" data-la-drawer-link>Our Approach</a></li>
+        <li><a href="/sample-cfo-review" data-la-drawer-link>Sample CFO Review</a></li>
+        <li><a href="/payroll-tax-review" data-la-drawer-link>Payroll Tax Review</a></li>
+        <li><a href="/results" data-la-drawer-link>Measured Client Results</a></li>
+        <li><a href="/estimates" data-la-drawer-link>Estimates &amp; Assumptions</a></li>
+      </ul>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">Who We Serve</p>
+      <ul class="la-drawer__list">
+        <li><a href="/who-we-serve" data-la-drawer-link>Overview</a></li>
+        <li><a href="/who-we-serve-private-equity" data-la-drawer-link>Private Equity Firms</a></li>
+        <li><a href="/who-we-serve-portfolio-companies" data-la-drawer-link>Portfolio Companies</a></li>
+        <li><a href="/who-we-serve-private-businesses" data-la-drawer-link>Privately Held Businesses</a></li>
+        <li><a href="/cpa-partners" data-la-drawer-link>CPA Partners</a></li>
+      </ul>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">Industries</p>
+      <ul class="la-drawer__list">
+        <li><a href="/industries-restaurants" data-la-drawer-link>Restaurants</a></li>
+        <li><a href="/industries-home-healthcare" data-la-drawer-link>Home Healthcare</a></li>
+        <li><a href="/industries-staffing" data-la-drawer-link>Staffing</a></li>
+        <li><a href="/industries-manufacturing" data-la-drawer-link>Manufacturing</a></li>
+        <li><a href="/industries" data-la-drawer-link>All Nine Industries</a></li>
+      </ul>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">Insights &amp; Firm</p>
+      <ul class="la-drawer__list">
+        <li><a href="/insights" data-la-drawer-link>Insights</a></li>
+        <li><a href="/about" data-la-drawer-link>About L&amp;A</a></li>
+        <li><a href="/meet-the-team" data-la-drawer-link>Meet the Team</a></li>
+        <li><a href="/disclosures" data-la-drawer-link>Disclosures</a></li>
+        <li><a href="/#contact" data-la-drawer-link>Contact</a></li>
+      </ul>
+    </div>
+</div>
+<main class="la-root" id="la-main" tabindex="-1">
+<section class="la-page-hero" aria-labelledby="la-404-h1">
+  <div class="la-container">
+    <p class="la-eyebrow">404 · Page not found</p>
+    <h1 class="la-h1" id="la-404-h1">We couldn&#39;t find that page.</h1>
+    <p class="la-lead">Return to the homepage, explore our approach or contact L&amp;A.</p>
+    <div class="la-actions">
+      <a class="la-btn la-btn--primary" href="/" data-la-track="404_home">Return to the homepage</a>
+      <a class="la-btn la-btn--secondary" href="/our-approach" data-la-track="404_approach">Explore our approach</a>
+      <a class="la-arrow-link" href="/#contact" data-la-track="404_contact">Contact L&amp;A <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="la-root la-footer" data-la-footer>
+  <div class="la-container">
+    <div class="la-footer__top">
+      <div class="la-footer__brand">
+        <a class="la-logo la-logo--footer" href="/" aria-label="Leahy &amp; Associates">
+          <span class="la-logo__mark-wrap" aria-hidden="true">
+            <img class="la-logo__mark" src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@1e52d9b3946ecd3ef20bbaa4f109fd7afed8ad40/assets/brand/la-mark-white-gold.svg" alt="" width="54" height="36" style="display:inline-block">
+          </span>
+          <span class="la-logo__text" style="color:#FFFFFF">Leahy &amp; Associates</span>
+        </a>
+        <p class="la-footer__desc">Workforce cash flow advisory for business owners, finance leaders and private equity firms.</p>
+        <p class="la-footer__promise">Cash Flow Without Compromise.</p>
+      </div>
+
+      <div class="la-footer__cols">
+        <nav aria-labelledby="la-f-method">
+          <h3 class="la-footer__heading" id="la-f-method">Advisory</h3>
+          <ul class="la-footer__list">
+            <li><a href="/our-approach">Our Approach</a></li>
+            <li><a href="/sample-cfo-review">Sample CFO Review</a></li>
+            <li><a href="/results">Measured Results</a></li>
+            <li><a href="/estimates">Estimates &amp; Assumptions</a></li>
+            <li><a href="/payroll-tax-review#compare">See how to evaluate a proposal</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="la-f-firm">
+          <h3 class="la-footer__heading" id="la-f-firm">Firm</h3>
+          <ul class="la-footer__list">
+            <li><a href="/who-we-serve">Who We Serve</a></li>
+            <li><a href="/industries">Industries</a></li>
+            <li><a href="/insights">Insights</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/meet-the-team">Meet the Team</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3 class="la-footer__heading">Contact</h3>
+          <address class="la-footer__contact">
+            <span>Dallas, TX</span>
+            <a href="mailto:preston@leahyassociates.com" data-la-track="footer_email">preston@leahyassociates.com</a>
+            <a href="tel:+12149083973" data-la-track="footer_phone">214-908-3973</a>
+            <div class="la-social-row" role="group" aria-label="Leahy &amp; Associates social channels">
+              <a href="https://www.linkedin.com/company/leahyassociates" target="_blank" rel="noopener" aria-label="LinkedIn" data-la-track="footer_social_linkedin">in</a>
+              <a href="https://x.com/LeahyAssociates" target="_blank" rel="noopener" aria-label="X" data-la-track="footer_social_x">X</a>
+              <a href="https://www.youtube.com/@leahyassociates" target="_blank" rel="noopener" aria-label="YouTube" data-la-track="footer_social_youtube">YT</a>
+              <a href="https://www.instagram.com/leahyassociates" target="_blank" rel="noopener" aria-label="Instagram" data-la-track="footer_social_instagram">IG</a>
+            </div>
+          </address>
+        </div>
+      </div>
+    </div>
+
+    <div class="la-footer__bottom">
+      <div class="la-footer__theme">
+        <span>Display</span>
+        <button class="la-theme-toggle" type="button" aria-label="Switch theme" data-la-theme-toggle>
+          <span class="la-theme-toggle__opt la-theme-toggle__opt--light">Light</span>
+          <span class="la-theme-toggle__opt la-theme-toggle__opt--dark">Dark</span>
+        </button>
+      </div>
+      <p>&copy; <span data-la-year>2026</span> Leahy & Associates</p>
+      <ul class="la-footer__legal">
+        <li><a href="/disclosures">Disclosures</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var STORAGE_KEY = "la-theme";
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function currentTheme() {
+    return root.getAttribute("data-la-theme") || (media && media.matches ? "dark" : "light");
+  }
+
+  function syncThemeButtons() {
+    var t = currentTheme();
+    var next = t === "dark" ? "light" : "dark";
+    document.querySelectorAll("[data-la-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-label", "Switch to " + next + " theme");
+      btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(t) {
+    root.setAttribute("data-la-theme", t);
+    try { window.localStorage.setItem(STORAGE_KEY, t); } catch (e) {}
+    syncThemeButtons();
+  }
+
+  document.querySelectorAll("[data-la-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setTheme(currentTheme() === "dark" ? "light" : "dark");
+    });
+  });
+  syncThemeButtons();
+
+  /* Stamp data-label from <thead> headers onto <td> cells for mobile stacked-card tables */
+  function stampTableLabels(scope) {
+    (scope || document).querySelectorAll("table.la-table, [data-la-tool] table.lat-table").forEach(function (tbl) {
+      var headers = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function (th) {
+        return (th.textContent || "").replace(/\s+/g, " ").trim();
+      });
+      if (!headers.length) return;
+      tbl.querySelectorAll("tbody tr").forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (cell, idx) {
+          if (cell.tagName === "TD" && headers[idx] && !cell.getAttribute("data-label")) {
+            cell.setAttribute("data-label", headers[idx]);
+          }
+        });
+      });
+    });
+  }
+  stampTableLabels(document);
+  window.__laStampTableLabels = stampTableLabels;
+  if (typeof MutationObserver !== "undefined") {
+    var mo = new MutationObserver(function () { stampTableLabels(document); });
+    document.querySelectorAll("[data-la-tool]").forEach(function (el) {
+      mo.observe(el, { childList: true, subtree: true });
+    });
+  }
+
+  /* Footer year */
+  var y = String(new Date().getFullYear());
+  document.querySelectorAll("[data-la-year]").forEach(function (el) {
+    if (Number(y) >= 2026) el.textContent = y;
+  });
+
+  /* Dropdown menus */
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll("[data-la-dropdown]"));
+  function closeAllDropdowns(except) {
+    dropdowns.forEach(function (item) {
+      if (item === except) return;
+      item.removeAttribute("data-open");
+      var btn = item.querySelector("[data-la-dropdown-toggle]");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  dropdowns.forEach(function (item) {
+    var btn = item.querySelector("[data-la-dropdown-toggle]");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = item.getAttribute("data-open") === "true";
+      closeAllDropdowns(open ? null : item);
+      if (!open) {
+        item.setAttribute("data-open", "true");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-la-dropdown]")) closeAllDropdowns(null);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeAllDropdowns(null);
+      closeDrawer();
+    }
+  });
+
+  /* Mobile drawer */
+  var drawer = document.getElementById("la-mobile-drawer");
+  var openBtn = document.querySelector("[data-la-drawer-open]");
+  var closeBtn = document.querySelector("[data-la-drawer-close]");
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.hidden = false;
+    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeDrawer() {
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true;
+    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    if (openBtn) openBtn.focus();
+  }
+  if (openBtn) openBtn.addEventListener("click", openDrawer);
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  if (drawer) {
+    drawer.querySelectorAll("[data-la-drawer-link]").forEach(function (a) {
+      a.addEventListener("click", closeDrawer);
+    });
+  }
+
+  /* Intake intent switcher + safe attribution pass-through */
+  var intake = document.querySelector("[data-la-intake]");
+  if (intake) {
+    var btns = Array.prototype.slice.call(intake.querySelectorAll("[data-la-intent-btn]"));
+    var notes = Array.prototype.slice.call(intake.querySelectorAll("[data-la-intent-note]"));
+    function selectIntent(intent) {
+      intake.setAttribute("data-la-active-intent", intent);
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-la-intent-btn") === intent ? "true" : "false");
+      });
+      notes.forEach(function (n) {
+        n.hidden = n.getAttribute("data-la-intent-note") !== intent;
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        selectIntent(b.getAttribute("data-la-intent-btn"));
+      });
+    });
+    window.addEventListener("la:select-intent", function (ev) {
+      if (ev && ev.detail && ev.detail.intent) selectIntent(ev.detail.intent);
+    });
+
+    /* Preserve inbound utm_* and asset_id on HighLevel iframe without adding PII or headcount to analytics */
+    var ifr = intake.querySelector("[data-la-intake-iframe]");
+    if (ifr) {
+      try {
+        var pageParams = new URLSearchParams(window.location.search);
+        var forward = new URLSearchParams();
+        ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","asset_id","intent","industry"].forEach(function (k) {
+          var v = pageParams.get(k);
+          if (v) forward.set(k, v);
+        });
+        if (forward.toString()) {
+          ifr.src = ifr.src.split("?")[0] + "?" + forward.toString();
+        }
+      } catch (e) {}
+    }
+  }
+
+  /* Privacy-safe analytics hooks (never send headcount, dollar amounts, PII or free text) */
+  /* v2 P0: gtag command format. GTM-NC3XXG2K forwards Arguments-object commands only. */
+  function laGtagShim() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(arguments);
+  }
+  if (typeof window.gtag !== "function") window.gtag = laGtagShim;
+  function pushEvent(name, data) {
+    var params = Object.assign({ la_page: window.location.pathname }, data || {});
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === "function" && window.gtag !== laGtagShim) {
+      window.gtag("event", name, params);
+      return;
+    }
+    window.dataLayer.push(function () { return arguments; }.apply(null, ["event", name, params]));
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("[data-la-track]");
+    if (!el) return;
+    pushEvent("la_cta_click", { la_cta: el.getAttribute("data-la-track") });
+  });
+
+  /* HighLevel form lead tracking (supports both static and dynamically mounted intake iframes) */
+  if (!window.__laHlLeadTracking) {
+    window.__laHlLeadTracking = true;
+    var leadSent = false;
+    var bookSent = false;
+    var insightsSent = false;
+    window.addEventListener("message", function (e) {
+      var ok = false;
+      try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
+      if (!ok) return;
+      var m = e.data;
+      if (typeof m === "string") {
+        if (m.charAt(0) !== "[") return;
+        try { m = JSON.parse(m); } catch (x) { return; }
+      }
+      if (!Array.isArray(m)) return;
+
+      /* v2 P0: route by the iframe that sent the message (e.source), never by message name alone.
+         The default HighLevel calendar posts ["set-sticky-contacts","_ud",...] after a booking. */
+      function fromFrame(f) { return !!(f && e.source && e.source === f.contentWindow); }
+      function bookingFrames() {
+        return Array.prototype.slice.call(document.querySelectorAll('#la-booking-frame, iframe[src*="widget/booking"]'));
+      }
+      var isBookingSource = bookingFrames().some(fromFrame);
+      var isSticky = m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H";
+
+      if (isBookingSource) {
+        if (!bookSent && (m[0] === "msgsndr-booking-complete" || isSticky)) {
+          bookSent = true;
+          pushEvent("generate_lead", { form_id: "aB8n61kunls7nQjt4kBN", form_name: "LA Booking Calendar", lead_source: "hl_booking_iframe", la_cta: "financial_assessment_booking", la_page: window.location.pathname });
+        }
+        return;
+      }
+
+      if (!isSticky) return;
+
+      var intakeIfr = document.querySelector('iframe[data-la-intake-iframe], iframe[data-form-id="BRcYtxTQ9Yg0ahmw8mEM"], iframe[id="inline-BRcYtxTQ9Yg0ahmw8mEM"]');
+      if (!leadSent && fromFrame(intakeIfr)) {
+        leadSent = true;
+        var p = { form_id: "BRcYtxTQ9Yg0ahmw8mEM", form_name: "LA Lead Intake", lead_source: "hl_intake_iframe", la_page: window.location.pathname };
+        pushEvent("generate_lead", p);
+        pushEvent("form_submit", p);
+        return;
+      }
+
+      var insightsIfr = document.querySelector('iframe[data-form-id="X8ls71MPffdFXoiQF8ra"], iframe[id="inline-X8ls71MPffdFXoiQF8ra"]');
+      if (!insightsSent && fromFrame(insightsIfr)) {
+        insightsSent = true;
+        pushEvent("generate_lead", { form_id: "X8ls71MPffdFXoiQF8ra", form_name: "LA Insights Subscribe", lead_source: "hl_insights_iframe", la_cta: "insights_subscribe", la_page: window.location.pathname });
+      }
+    });
+  }
+})();
+</script>

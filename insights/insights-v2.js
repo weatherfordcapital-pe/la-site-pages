@@ -1,3 +1,5 @@
+/* ==== top: font fallback (LA-SPEED) ==== */
+/* LA-SPEED: fallback for the non-blocking font stylesheet, then load the italic (used once, far down the page) after the page load. */
 (function () {
   function sw() { var l = document.querySelectorAll("link[data-la-font]"); for (var i = 0; i < l.length; i++) { if (l[i].rel === "preload") l[i].rel = "stylesheet"; } }
   function it() {
@@ -9,9 +11,12 @@
 })();
 ;
 
+/* ==== top: early theme + la-w3 ==== */
 (function(){var d=document.documentElement;d.classList.add("la-w3");try{var t=localStorage.getItem("la-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-la-theme",t)}catch(e){}})();
 ;
 
+/* ==== top: hero video ==== */
+/* Insights hero video: reveal once it plays, honor reduced motion and data saver, pause when off screen. */
 (function () {
   "use strict";
   function init() {
@@ -35,13 +40,16 @@
 })();
 ;
 
+/* ==== bottom: LA_CONFIG ==== */
 window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@1e52d9b3946ecd3ef20bbaa4f109fd7afed8ad40/assets/brand/la-mark-white-gold.svg" } };
 ;
 
+/* ==== bottom: site script ==== */
+/* Leahy &amp; Associates site script: same code as the homepage global script, minus hero/tabs/dial/reveal. */
 (function () {
   "use strict";
 
-  
+  /* ---- Site configuration: the ONLY place to set logo files and toggles ---- */
   var DEFAULTS = {
     logos: {
       monogram: "",     // reverse LA monogram (white + gold): header on dark, footer, closing CTA
@@ -70,7 +78,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     return null;
   }
 
-  
+  /* ---- Theme ---------------------------------------------------------- */
   var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   function systemTheme() { return media && media.matches ? "dark" : "light"; }
@@ -105,7 +113,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+  /* ---- Logos ---------------------------------------------------------- */
   function mountLogos() {
     document.querySelectorAll("img[data-la-logo]").forEach(function (img) {
       var url = CONFIG.logos[img.getAttribute("data-la-logo")];
@@ -121,7 +129,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     }
   }
 
-  
+  /* ---- Header: overlay over hero, solid once scrolled ------------------ */
   function initHeader() {
     var header = document.querySelector("[data-la-header]");
     if (!header) return;
@@ -153,7 +161,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     update();
   }
 
-  
+  /* ---- Desktop dropdown ------------------------------------------------ */
   function initDropdowns() {
     var items = document.querySelectorAll("[data-la-dropdown]");
     function closeAll(except) {
@@ -196,7 +204,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+  /* ---- Mobile menu ----------------------------------------------------- */
   function initMobileMenu() {
     var burger = document.querySelector("[data-la-burger]");
     var panel = document.querySelector("[data-la-mobile]");
@@ -243,7 +251,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+  /* ---- Current page highlighting -------------------------------------- */
   function markCurrent() {
     var path = window.location.pathname.replace(/\/+$/, "") || "/";
     document.querySelectorAll(".la-nav__link, .la-mobile__link").forEach(function (a) {
@@ -253,7 +261,8 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+
+  /* ---- Analytics: CTA clicks by page (works with GTM/GA4 dataLayer) ---- */
   function initTracking() {
     document.addEventListener("click", function (e) {
       var el = e.target.closest && e.target.closest("[data-la-track]");
@@ -266,7 +275,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push(payload);
       laGa4Event("la_cta_click", { la_cta: payload.la_cta, la_page: payload.la_page });
-      
+      /* LRN-2026-022: internal Proof Wall / Tier 2 CTAs no longer carry UTM parameters; track them as a GA4 event instead. */
       var cta = payload.la_cta || "";
       if (/^(proof_wall_cta_|tier2_modeled_benchmarks_)/.test(cta) || cta === "results_hero_primary") {
         var dest = "";
@@ -276,14 +285,21 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+  /* ---- GA4 delivery -----------------------------------------------------
+     The site loads GA4 through the Google tag inside GTM-NC3XXG2K; window.gtag is not defined on the page,
+     and plain dataLayer objects ({event: ...}) are GTM custom events that this container does not forward.
+     gtag commands are Arguments objects pushed to dataLayer, which the Google tag processes directly. */
   function laGa4Event(name, params) {
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag === "function") { window.gtag("event", name, params || {}); return; }
     window.dataLayer.push(function () { return arguments; }.apply(null, ["event", name, params || {}]));
   }
 
-  
+  /* ---- HighLevel intake form -> GA4 lead events (LASO-22 P0) -------------
+     The [L&A] Lead Intake form (BRcYtxTQ9Yg0ahmw8mEM) runs in a cross-origin api.leadconnectorhq.com iframe,
+     so GA4 Enhanced Measurement on the parent page never sees its submit. After a successful submission the
+     form posts ["set-sticky-contacts", "_ud", <contact JSON>, <locationId>, <fingerprint>] to the parent
+     (same signature the calculator PDF export listener already relies on). Map that to generate_lead + form_submit. */
   function initHlLeadTracking() {
     if (window.__laHlLeadTracking) return;
     var ifr = document.getElementById("inline-BRcYtxTQ9Yg0ahmw8mEM");
@@ -308,7 +324,11 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+  /* ---- HighLevel Insights Subscribe form -> GA4 lead event (LASO-27) ----
+     The [L&A] Insights Subscribe form (X8ls71MPffdFXoiQF8ra, iframe #inline-X8ls71MPffdFXoiQF8ra) is injected
+     by insights-v2-bottom-markup.js on /insights and /post/..., possibly after this script runs, so the iframe
+     is looked up when each message arrives. A successful submission posts
+     ["set-sticky-contacts", "_ud", <contact JSON>, <locationId>, <fingerprint>]. `sent` dedupes repeats. */
   function initHlSubscribeTracking() {
     if (window.__laHlSubscribeTracking) return;
     window.__laHlSubscribeTracking = true;
@@ -331,13 +351,14 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+  /* ---- Footer year ---------------------------------------------------- */
   function setYear() {
     var y = String(new Date().getFullYear());
     document.querySelectorAll("[data-la-year]").forEach(function (el) {
       if (Number(y) >= 2026) el.textContent = y;
     });
   }
+
 
   function pushEvent(name, data) {
     var payload = Object.assign({ event: name, la_page: window.location.pathname }, data);
@@ -346,7 +367,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     if (typeof window.gtag === "function") window.gtag("event", name, data);
   }
 
-  
+  /* ---- Booking: buttons scroll to the embedded calendar when present --- */
   function initBooking() {
     var target = document.getElementById("book");
     document.addEventListener("click", function (e) {
@@ -359,7 +380,7 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
     });
   }
 
-  
+  /* ---- Listing card dates: show day-first 19/12/2026 as December 19, 2026 ---- */
   function formatCardDates() {
     var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     document.querySelectorAll(".blog-publish-date").forEach(function (el) {
@@ -401,72 +422,3 @@ window.LA_CONFIG = { logos: { monogram: "https://cdn.jsdelivr.net/gh/weatherford
   else init();
 })();
 ;
-
-(function(){
-  if (window.__laMasterHeaderWired) return;
-  window.__laMasterHeaderWired = true;
-  function wire() {
-    // 1. Mobile drawer (data-la-drawer-open / data-la-drawer-close)
-    var openBtn = document.querySelector("[data-la-drawer-open]");
-    var drawer = document.getElementById("la-mobile-drawer");
-    var closeBtn = document.querySelector("[data-la-drawer-close]");
-    if (openBtn && drawer) {
-      if (drawer.parentNode !== document.body) {
-        drawer.classList.add("la-root");
-        document.body.appendChild(drawer);
-      }
-      function setDrawer(open) {
-        drawer.hidden = !open;
-        openBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        document.documentElement.style.overflow = open ? "hidden" : "";
-        if (open && closeBtn) closeBtn.focus();
-      }
-      openBtn.addEventListener("click", function() { setDrawer(drawer.hidden); });
-      if (closeBtn) closeBtn.addEventListener("click", function() { setDrawer(false); openBtn.focus(); });
-      drawer.querySelectorAll("[data-la-drawer-link]").forEach(function(a) {
-        a.addEventListener("click", function() { setDrawer(false); });
-      });
-      document.addEventListener("keydown", function(e) {
-        if (e.key === "Escape" && !drawer.hidden) { setDrawer(false); openBtn.focus(); }
-      });
-    }
-    // 2. Desktop dropdown carets (data-la-dropdown / data-la-dropdown-toggle -> data-open="true")
-    var items = Array.prototype.slice.call(document.querySelectorAll("[data-la-dropdown]"));
-    function closeAll(except) {
-      items.forEach(function(it) {
-        if (it === except) return;
-        it.removeAttribute("data-open");
-        var b = it.querySelector("[data-la-dropdown-toggle]");
-        if (b) b.setAttribute("aria-expanded", "false");
-      });
-    }
-    items.forEach(function(it) {
-      var btn = it.querySelector("[data-la-dropdown-toggle]");
-      if (!btn) return;
-      btn.addEventListener("click", function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var isOpen = it.getAttribute("data-open") === "true";
-        closeAll(it);
-        if (isOpen) {
-          it.removeAttribute("data-open");
-          btn.setAttribute("aria-expanded", "false");
-        } else {
-          it.setAttribute("data-open", "true");
-          btn.setAttribute("aria-expanded", "true");
-        }
-      });
-    });
-    document.addEventListener("click", function(e) {
-      if (!e.target || !e.target.closest || !e.target.closest("[data-la-dropdown]")) closeAll(null);
-    });
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") closeAll(null);
-    });
-    // 3. Footer year + theme toggle fallback
-    var y = String(new Date().getFullYear());
-    document.querySelectorAll("[data-la-year]").forEach(function(el) { el.textContent = y; });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
-  else wire();
-})();
