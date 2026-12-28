@@ -1,12 +1,22 @@
+/* =====================================================================
+   L&A Blog Post template styles (/post/...). Loaded after insights-v2.css from the post top Custom Code.
+   Keeps the article's own featured image and H1. Styles the article body only, inside the native
+   HighLevel blog post container (.blog-html-container-single), so HighLevel keeps rendering posts.
+   Brand: navy #03213D, gold #E39D16.
+   ===================================================================== */
+
+/* 1. Space under the floating pill header, and side gutters on small screens. */
 .hl_page-preview--content .c-blog-content{padding-top: clamp(28px, 2rem + 2vw, 56px) !important; padding-bottom: clamp(32px, 2rem + 2vw, 56px) !important;}
 .blog-html-container-single{max-width: 800px; padding-left: 24px; padding-right: 24px; box-sizing: border-box; color: #2E2E2E; font-family: "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif; line-height: 1.65;}
 @media (max-width: 767px){.blog-html-container-single{padding-left: 16px; padding-right: 16px;}}
 
+/* 2. Featured image and title. */
 .blog-html-container-single .blog-cover-image-container img,
 .blog-html-container-single .blog-cover-image-container picture{border-radius: 6px;}
 .blog-html-container-single .header-title.blog-content-title{font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif; font-weight: 500; color: #03213D; line-height: 1.18; letter-spacing: -0.01em; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.75rem); margin: 28px 0 14px;}
 .blog-html-container-single .meta-section-1 span{color: #55575B; font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;}
 
+/* 3. Body type. */
 .blog-html-container-single .blog-html{font-size: 1.0625rem; line-height: 1.7; color: #2E2E2E;}
 .blog-html-container-single .blog-html p,
 .blog-html-container-single .blog-html li{font-size: 1.0625rem; line-height: 1.7;}
@@ -18,6 +28,7 @@
 .blog-html-container-single .blog-html hr{border: 0; border-top: 1px solid rgba(3, 33, 61, 0.14); margin: 2em 0;}
 .blog-html-container-single .blog-html blockquote{border-left: 3px solid #E39D16; padding-left: 18px; color: #2E2E2E;}
 
+/* 4. Tables: institutional dark-navy header with brushed-gold accent, clean wrapping on desktop and stacked cards on mobile. */
 .blog-html-container-single .blog-html .la-table-wrap,
 .blog-html-container-single .blog-html div[style*="overflow-x"]{
   border: 1px solid #E2E8F0;
@@ -51,11 +62,13 @@
   color: #0F172A !important;
 }
 
+/* 5. In-article assessment link as a gold button with navy text. */
 .blog-html-container-single .blog-html a.la-post-cta{display: inline-block; margin: 6px 0; padding: 13px 24px; background: #E39D16; color: #03213D !important; font-weight: 600; font-size: 1rem; line-height: 1.3; text-decoration: none !important; border-radius: 8px; border: 1px solid #E39D16; transition: background-color .15s ease, border-color .15s ease;}
 .blog-html-container-single .blog-html a.la-post-cta:hover{background: #F0AE2E; border-color: #F0AE2E; color: #03213D !important;}
 .blog-html-container-single .blog-html a.la-post-cta:focus-visible{outline: 2px solid #03213D; outline-offset: 3px;}
 @media (max-width: 480px){.blog-html-container-single .blog-html a.la-post-cta{display: block; text-align: center;}}
 
+/* 6. FAQ block: one clean card, set off from the body text. Classes are added by insights-post.js. */
 .blog-html-container-single .blog-html .la-post-faq-title{padding-bottom: 14px; border-bottom: 2px solid #E39D16; margin-bottom: 20px;}
 .blog-html-container-single .blog-html .la-post-faq-item{margin-left: 0; margin-right: 0; padding-left: clamp(18px, 3vw, 28px); padding-right: clamp(18px, 3vw, 28px); background: #F7F6F3; border-left: 1px solid rgba(3, 33, 61, 0.12); border-right: 1px solid rgba(3, 33, 61, 0.12);}
 .blog-html-container-single .blog-html .la-post-faq-q{margin: 0; padding-top: 20px; padding-bottom: 6px; border-top: 1px solid rgba(3, 33, 61, 0.10); font-size: 1.125rem;}
@@ -64,11 +77,22 @@
 .blog-html-container-single .blog-html .la-post-faq-item:not(.la-post-faq-q){margin-top: 0; margin-bottom: 0; padding-bottom: 18px; color: #2E2E2E;}
 .blog-html-container-single .blog-html .la-post-faq-last{border-bottom: 1px solid rgba(3, 33, 61, 0.12); border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; margin-bottom: 8px;}
 
+/* 7. Tags, author box, back link. */
 .blog-html-container-single .blog-tags .tag{background-color: #F1EEE7; color: #03213D; border-radius: 999px;}
 .blog-html-container-single .blog-back-button{color: #03213D !important;}
 
+/* 8. Bottom blocks sit full width under the article. */
 .la-ins-bottom, .la-footer{width: 100%;}
 
+/* =====================================================================
+   9. Mobile margins and editorial polish (2026-12-19).
+   HighLevel's element style .hl_page-preview--content .cblog-content-<id>{padding:10px 0 0}
+   overrode the side padding above, so article text ran edge to edge on phones.
+   These rules win on specificity (and use !important only where HighLevel sets it).
+   The floating pill header (.la-header) is intentionally not touched.
+   ===================================================================== */
+
+/* 9a. 24px side gutters on every screen; centered 760px editorial measure on desktop. */
 html body #preview-container.hl_page-preview--content .c-blog-content .blog-html-container-single{
   max-width: 760px !important;
   margin-left: auto !important;
@@ -80,6 +104,7 @@ html body #preview-container.hl_page-preview--content .c-blog-content .blog-html
 }
 html body #preview-container.hl_page-preview--content .c-blog-content{overflow-x: clip;}
 
+/* 9b. Title: HighLevel forces Montserrat 700 capitalize via #id rules; restore the editorial serif. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single h1.header-title.blog-content-title{
   font-family: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif !important;
   font-weight: 500 !important; font-variation-settings: "wght" 500;
@@ -93,12 +118,15 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
   text-wrap: balance;
 }
 
+/* 9c. Category, date and read time row. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single .meta-section-1{margin: 0 0 6px !important; line-height: 1.5;}
 html body #preview-container.hl_page-preview--content .blog-html-container-single .meta-section-1 + .meta-section-1{margin-bottom: 22px !important;}
 html body #preview-container.hl_page-preview--content .blog-html-container-single .meta-section-1 .blog-category{color: #03213D !important; font-weight: 600; letter-spacing: 0.02em;}
 
+/* 9d. Featured image stays inside the gutters with soft corners. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-cover-image-container img{border-radius: 8px; display: block;}
 
+/* 9e. Body copy rhythm. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html{font-size: 1.0625rem; line-height: 1.7; color: #2E2E2E !important;}
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html p,
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html li{font-size: 1.0625rem; line-height: 1.7;}
@@ -120,6 +148,7 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html li::marker{color: #E39D16;}
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html hr{margin: 2.2em 0 !important;}
 
+/* 9f. Links: navy text with gold underline instead of HighLevel default blue. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a:not(.la-post-cta){
   color: #03213D !important;
   text-decoration: underline;
@@ -129,6 +158,7 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
   overflow-wrap: anywhere;
 }
 
+/* 9g. Institutional desktop tables: crisp navy header, gold accent, proper prose wrapping, right-aligned numeric cells only. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html .la-table-wrap,
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html div[style*="overflow-x"]{
   max-width: 100% !important;
@@ -198,9 +228,11 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
   white-space: nowrap !important;
 }
 
+/* 9h. Tags, author box, back link. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-tags{margin-top: 2em;}
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-author-container{margin-left: 0 !important; margin-right: 0 !important; max-width: 100% !important; box-sizing: border-box;}
 
+/* 9i. Subscribe and CTA bands under the article: 24px side gutters on phones (footer and header unchanged). */
 @media (max-width: 768px){
   html body #preview-container .la-ins-bottom .la-container{
     padding-left: max(24px, env(safe-area-inset-left, 0px)) !important;
@@ -208,11 +240,14 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
   }
 }
 
+/* 9j. Phone type sizing. */
 @media (max-width: 480px){
   html body #preview-container.hl_page-preview--content .blog-html-container-single h1.header-title.blog-content-title{font-size: 1.875rem !important; margin: 22px 0 14px !important;}
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html h2{font-size: 1.5rem !important;}
 }
 
+/* 9k. Mobile tables (<= 680px): transform each row into a full-width, zero-clipping stacked institutional card.
+   Never force nowrap or right-alignment on prose cells. */
 @media (max-width: 680px){
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html .la-table-wrap.la-table-wrap-stackable{
     border: 0 !important;
@@ -312,7 +347,7 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
     font-weight: 600 !important;
     color: #03213D !important;
   }
-  
+  /* Fallback for any table without thead: clean wrapping inside scrollable wrapper, never nowrap prose. */
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html table:not(.la-table-stackable) th,
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html table:not(.la-table-stackable) td{
     white-space: normal !important;
@@ -322,6 +357,11 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
   }
 }
 
+/* 9l. LASO-32: stackable tables at 681px and up never overflow their wrapper, on this and future posts.
+   A wrapper that overflows sideways (scroll-state container query) lets its numeric-column cells wrap at spaces.
+   While that happens, a 1px invisible spacer keeps the wrapper in the scrollable state, so the fix stays applied
+   (no flip-flop back to overflow). 1px stays within the QA gate tolerance. Wrappers that fit never match, so
+   tables that already fit, and the mobile stacked cards (<= 680px), are unchanged. */
 @media (min-width: 681px){
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html .la-table-wrap.la-table-wrap-stackable{
     container-type: scroll-state;
@@ -340,6 +380,11 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
   }
 }
 
+/* 9m. LASO-35: in-article CTA anchors written with an inline navy button style render as the gold la-post-cta button,
+   whether or not insights-post.js adds la-post-cta. Matches the live posts (display:inline-block;padding:12px 22px;background:#03213D;...)
+   and the RT-011 variant (display:inline-block;background:#03213D;...;padding:11px 18px;border-radius:5px).
+   Inline declarations beat normal stylesheet rules, so the button properties use !important. Scoped to the article body
+   and excluded inside .la-root, so ordinary links and bottom-block links are unchanged. */
 html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a[style*="display:inline-block"][style*="background:#03213D" i]:not(.la-root a){
   display: inline-block !important;
   margin: 6px 0;
@@ -367,11 +412,5 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
   html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html a[style*="display:inline-block"][style*="background:#03213D" i]:not(.la-root a){
     display: block !important;
     text-align: center;
-  }
-}
-
-@media (max-width: 767px){
-  html body #preview-container.hl_page-preview--content .c-blog-content{
-    padding-top: 24px !important;
   }
 }

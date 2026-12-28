@@ -1,3 +1,4 @@
+/* L&A Blog Post template behavior (/post/...). Marks the FAQ block, in-article assessment link, and responsive institutional tables so insights-post.css can style them. Loaded deferred from the post top Custom Code. */
 (function () {
   function norm(t) { return (t || "").replace(/\s+/g, " ").trim().toLowerCase(); }
   function cleanText(t) { return (t || "").replace(/\s+/g, " ").trim(); }
@@ -28,7 +29,7 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i], href = a.getAttribute("href") || "", text = norm(a.textContent);
       if (a.closest && a.closest(".la-root")) continue;
-      if (/estimate|payroll-tax-review|sample-cfo-review|industries-(home-healthcare|restaurants)|who-we-serve-private-equity#model/i.test(href) || /complimentary assessment|estimate my (savings|opportunity)|request an assessment|book a .*assessment/.test(text)) a.classList.add("la-post-cta");
+      if (/estimate/i.test(href) || /complimentary assessment|estimate my (savings|opportunity)|request an assessment|book a .*assessment/.test(text)) a.classList.add("la-post-cta");
     }
   }
   function enhanceTables(root) {
@@ -109,9 +110,14 @@
     if (!root) return;
     try { markFaq(root); markCta(root); enhanceTables(root); } catch (e) {}
   }
-  function boot(){run();if(window.MutationObserver){var p=false,mo=new MutationObserver(function(){if(p)return;p=true;setTimeout(function(){p=false;run();},120);});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();run();},10000);}setTimeout(run,400);setTimeout(run,1200);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
 
+/* Blog Post bottom bands (/post/... only). HighLevel does not run <script> tags in the bottom Custom Code on Blog Post pages,
+   so the bottom markup script there never loads. This loader runs from the top Custom Code instead and loads the same
+   insights-v2-bottom-markup.js (email subscribe band, 30-minute conversation CTA band, L&A footer) into the bottom slot.
+   Idempotent: does nothing if the bands are already on the page, and keeps watching briefly in case HighLevel re-renders the slot.
+   Does nothing on /insights (Blog Home), which does not load this file and already renders its own bottom block. */
 (function () {
   "use strict";
   if (!/^\/post(\/|$)/.test(location.pathname)) return;
