@@ -389,6 +389,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 .la-booking__frame iframe{display:block;width:100%;min-height:760px;border:0;}
 .la-booking__alt{margin-top:14px;font-size:var(--la-small);color:var(--la-muted);}
 @media (max-width:599px){.la-booking__frame iframe{min-height:820px;}}
+.la-booking__frame{min-height:762px;}
+.la-booking__frame iframe#la-booking-frame{position:relative !important;left:auto !important;top:auto !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;}
+@media (max-width:599px){.la-booking__frame{min-height:822px;}}
 
 /* Numeric table alignment */
 .la-table th.la-num,.la-table td.la-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -728,7 +731,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
   function stampTableLabels(scope) {
     (scope || document).querySelectorAll("table.la-table, [data-la-tool] table.lat-table").forEach(function (tbl) {
       var headers = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function (th) {
-        return (th.textContent || "").replace(/s+/g, " ").trim();
+        return (th.textContent || "").replace(/\s+/g, " ").trim();
       });
       if (!headers.length) return;
       tbl.querySelectorAll("tbody tr").forEach(function (tr) {
@@ -878,7 +881,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     var bookSent = false;
     window.addEventListener("message", function (e) {
       var ok = false;
-      try { ok = /(^|.)leadconnectorhq.com$|(^|.)msgsndr.com$|(^|.)monolithic.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
+      try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
       if (!ok) return;
       var m = e.data;
       if (typeof m === "string") {
