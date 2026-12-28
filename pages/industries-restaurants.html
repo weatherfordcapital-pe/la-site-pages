@@ -581,7 +581,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     </nav>
     <div class="la-narrow">
       <p class="la-eyebrow">Industries · Restaurants</p>
-      <h1 class="la-h1" id="la-sector-h1">Which restaurants would still keep cash in a slow month?</h1>
+      <h1 class="la-h1" id="la-sector-h1">Which locations still keep cash in a slow month after shared employees are counted once?</h1>
       <p class="la-lead">A strong quarter can make an average store look ready for a rollout. The controller needs to know which locations would still cover their share of the costs when shifts thin out.</p>
       <div class="la-actions">
         <a class="la-btn la-btn--primary" href="#opportunity-calculator" data-la-track="industries-restaurants_hero_calc">Find savings in my business</a>
@@ -775,7 +775,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
     <div class="la-tool-mount" data-la-tool="intake" data-la-default-intent="find-savings">
       <div class="la-tool-mount__fallback">
-        <p><strong>What happens next:</strong> Preston Leahy reviews initial inquiries at Leahy &amp; Associates. Written fee terms and scope are confirmed before any commitment. <a class="la-link" href="/disclosures#fees">Read how L&amp;A is paid</a>.</p>
+        <p><strong>What happens next:</strong> Preston Leahy reviews initial inquiries at Leahy &amp; Associates. Ask for the written fee terms before deciding. They should identify who pays L&amp;A, when payments begin and what you would owe if you decide to pass. Written fee terms and scope are confirmed before any commitment. <a class="la-link" href="/disclosures#fees">Read how L&amp;A is paid</a>.</p>
         <p class="la-muted">Please keep employee names, personal details, payroll records, contracts and health information out of any inquiry. Email <a class="la-link" href="mailto:preston@leahyassociates.com">preston@leahyassociates.com</a> or call <a class="la-link" href="tel:+12149083973">214-908-3973</a>.</p>
       </div>
     </div>
@@ -1038,11 +1038,20 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
   }
 
   /* Privacy-safe analytics hooks (never send headcount, dollar amounts, PII or free text) */
-  function pushEvent(name, data) {
-    var payload = Object.assign({ event: name, la_page: window.location.pathname }, data || {});
+  /* v2 P0: gtag command format. GTM-NC3XXG2K forwards Arguments-object commands only. */
+  function laGtagShim() {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(payload);
-    if (typeof window.gtag === "function") window.gtag("event", name, data || {});
+    window.dataLayer.push(arguments);
+  }
+  if (typeof window.gtag !== "function") window.gtag = laGtagShim;
+  function pushEvent(name, data) {
+    var params = Object.assign({ la_page: window.location.pathname }, data || {});
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === "function" && window.gtag !== laGtagShim) {
+      window.gtag("event", name, params);
+      return;
+    }
+    window.dataLayer.push(function () { return arguments; }.apply(null, ["event", name, params]));
   }
 
   document.addEventListener("click", function (e) {
@@ -1056,6 +1065,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     window.__laHlLeadTracking = true;
     var leadSent = false;
     var bookSent = false;
+    var insightsSent = false;
     window.addEventListener("message", function (e) {
       var ok = false;
       try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
@@ -1067,18 +1077,38 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       }
       if (!Array.isArray(m)) return;
 
-      var bookIfr = document.getElementById("la-booking-frame");
-      if (!bookSent && bookIfr && e.source === bookIfr.contentWindow && m[0] === "msgsndr-booking-complete") {
-        bookSent = true;
-        pushEvent("generate_lead", { form_id: "aB8n61kunls7nQjt4kBN", la_cta: "discovery_call_booking", la_page: window.location.pathname });
+      /* v2 P0: route by the iframe that sent the message (e.source), never by message name alone.
+         The default HighLevel calendar posts ["set-sticky-contacts","_ud",...] after a booking. */
+      function fromFrame(f) { return !!(f && e.source && e.source === f.contentWindow); }
+      function bookingFrames() {
+        return Array.prototype.slice.call(document.querySelectorAll('#la-booking-frame, iframe[src*="widget/booking"]'));
+      }
+      var isBookingSource = bookingFrames().some(fromFrame);
+      var isSticky = m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H";
+
+      if (isBookingSource) {
+        if (!bookSent && (m[0] === "msgsndr-booking-complete" || isSticky)) {
+          bookSent = true;
+          pushEvent("generate_lead", { form_id: "aB8n61kunls7nQjt4kBN", form_name: "LA Booking Calendar", lead_source: "hl_booking_iframe", la_cta: "financial_assessment_booking", la_page: window.location.pathname });
+        }
         return;
       }
 
-      if (!leadSent && m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H") {
+      if (!isSticky) return;
+
+      var intakeIfr = document.querySelector('iframe[data-la-intake-iframe], iframe[data-form-id="BRcYtxTQ9Yg0ahmw8mEM"], iframe[id="inline-BRcYtxTQ9Yg0ahmw8mEM"]');
+      if (!leadSent && fromFrame(intakeIfr)) {
         leadSent = true;
         var p = { form_id: "BRcYtxTQ9Yg0ahmw8mEM", form_name: "LA Lead Intake", lead_source: "hl_intake_iframe", la_page: window.location.pathname };
         pushEvent("generate_lead", p);
         pushEvent("form_submit", p);
+        return;
+      }
+
+      var insightsIfr = document.querySelector('iframe[data-form-id="X8ls71MPffdFXoiQF8ra"], iframe[id="inline-X8ls71MPffdFXoiQF8ra"]');
+      if (!insightsSent && fromFrame(insightsIfr)) {
+        insightsSent = true;
+        pushEvent("generate_lead", { form_id: "X8ls71MPffdFXoiQF8ra", form_name: "LA Insights Subscribe", lead_source: "hl_insights_iframe", la_cta: "insights_subscribe", la_page: window.location.pathname });
       }
     });
   }
@@ -1874,6 +1904,45 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
   }
 }
 
+/* OQE R2: compact card header (eyebrow label only) when the page section already carries the heading. */
+.lat-header.lat-header--compact {
+  margin-bottom: 14px;
+}
+.lat-header.lat-header--compact .lat-eyebrow {
+  margin-bottom: 0;
+}
+
+/* OQE R2 (Fix 3): compact, non-input carried-context strip above the Lead Intake form. */
+.lat-carried {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--lat-gold);
+}
+.lat-carried[hidden] {
+  display: none;
+}
+.lat-carried__text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.lat-carried__clear {
+  flex: none;
+  min-height: 36px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
 </style>
 <script id="la-tools-bundle">
 
@@ -2647,18 +2716,38 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     return clean;
   }
 
+  
+  function laGa4Event(name, params) {
+    if (!name) return;
+    var w = typeof window !== "undefined" ? window : root;
+    w.dataLayer = w.dataLayer || [];
+    var p = params || {};
+    if (typeof w.gtag === "function" && w.gtag !== laGtagShim) { w.gtag("event", name, p); return; }
+    w.dataLayer.push(function () { return arguments; }.apply(null, ["event", name, p]));
+  }
+  function laGtagShim() {
+    var w = typeof window !== "undefined" ? window : root;
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push(arguments);
+  }
+  try {
+    var _w = typeof window !== "undefined" ? window : root;
+    if (typeof _w.gtag !== "function") _w.gtag = laGtagShim;
+  } catch (e) {}
+
   var analyticsListeners = [];
 
   function trackEvent(raw) {
     var clean = sanitizeAnalyticsPayload(raw);
     if (!clean.event) return clean;
     try {
-      if (root.dataLayer && typeof root.dataLayer.push === "function") {
-        root.dataLayer.push(clean);
-      } else if (typeof window !== "undefined") {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push(clean);
-      }
+      var params = {};
+      Object.keys(clean).forEach(function (k) { if (k !== "event") params[k] = clean[k]; });
+      if (!params.la_page && root.location) params.la_page = root.location.pathname;
+      laGa4Event(clean.event, params);
+    } catch (e) {}
+    try {
+      if (typeof document !== "undefined") document.dispatchEvent(new CustomEvent("la:analytics", { detail: clean }));
     } catch (e) {}
     for (var i = 0; i < analyticsListeners.length; i++) {
       try { analyticsListeners[i](clean); } catch (e) {}
@@ -2830,6 +2919,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     mergeCampaignQuery: mergeCampaignQuery,
     sanitizeAnalyticsPayload: sanitizeAnalyticsPayload,
     trackEvent: trackEvent,
+    laGa4Event: laGa4Event,
     onAnalyticsEvent: onAnalyticsEvent,
     normalizeIntent: normalizeIntent,
     onIntakeHandoff: onIntakeHandoff,
@@ -2857,6 +2947,18 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
   var STORAGE_KEY = "la_company_screen_v1";
 
   function mountCompanyScreen(el, options) {
+
+
+  function sectionHeadingPrecedes(node) {
+    var sec = node && node.closest ? node.closest("section") : null;
+    if (!sec) return false;
+    var hs = sec.querySelectorAll("h1, h2");
+    for (var i = 0; i < hs.length; i++) {
+      if (node.contains(hs[i])) continue;
+      if (hs[i].compareDocumentPosition(node) & 4) return true;
+    }
+    return false;
+  }
     var mode = el.getAttribute("data-la-mode") || options.mode || "scenario";
     var verifiedConfig = null;
     if (mode === "verified") {
@@ -2988,6 +3090,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
       var assumptionFieldsHtml = mode === "scenario"
         ? (
+          '<details class="lat-advanced lat-no-print" data-slot="advanced" style="margin-top:16px">' +
+            '<summary class="lat-advanced__summary" style="cursor:pointer;font-weight:700;color:#03213D">Use my own assumptions</summary>' +
+            '<p class="lat-hint">Optional. Enter eligible share, participation and annual net savings per participant to see an illustrative scenario. A dollar figure needs these assumptions.</p>' +
           '<div class="lat-grid lat-grid--3" style="margin-top:16px">' +
             '<div class="lat-field" data-field="eligiblePct">' +
               '<label class="lat-label" for="' + uid + '-elig">Estimated eligible share (%)</label>' +
@@ -3007,18 +3112,23 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
               '<p class="lat-hint" id="' + uid + '-rate-hint">Net of recurring fees for one full year.</p>' +
               '<p class="lat-error" id="' + uid + '-rate-err" hidden></p>' +
             '</div>' +
-          '</div>'
+          '</div>' +
+          '</details>'
         )
         : "";
 
       el.innerHTML =
         '<div class="lat-card" data-la-print-area="company-screen">' +
           '<div class="lat-print-meta">Leahy &amp; Associates | Workforce Cash Flow Scenario | Generated ' + T.todayIso() + ' | Revision ' + M.REVISION_DATE + '</div>' +
-          '<div class="lat-header">' +
-            '<p class="lat-eyebrow">Company Screen</p>' +
-            '<h2 class="lat-title">What could the opportunity be worth?</h2>' +
-            '<p class="lat-lead">Start with a representative U.S. payroll. You can see the assumptions and your first estimate before sharing contact information.</p>' +
-          '</div>' +
+          (sectionHeadingPrecedes(el)
+            ? '<div class="lat-header lat-header--compact" data-la-card-heading="label-only">' +
+                '<p class="lat-eyebrow">Company Screen</p>' +
+              '</div>'
+            : '<div class="lat-header">' +
+                '<p class="lat-eyebrow">Company Screen</p>' +
+                '<h2 class="lat-title">What could your business keep?</h2>' +
+                '<p class="lat-lead">Choose your industry and enter the approximate number of U.S. employees on a representative payroll.</p>' +
+              '</div>') +
           '<form class="lat-form" novalidate>' +
             '<div class="lat-grid">' +
               '<div class="lat-field" data-field="industry">' +
@@ -3027,27 +3137,39 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
                 '<p class="lat-error" id="' + uid + '-ind-err" hidden></p>' +
               '</div>' +
               '<div class="lat-field" data-field="employees">' +
-                '<label class="lat-label" for="' + uid + '-emp">U.S. employees</label>' +
+                '<label class="lat-label" for="' + uid + '-emp">U.S. W-2 employees</label>' +
                 '<input class="lat-input" id="' + uid + '-emp" name="employees" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 500" aria-describedby="' + uid + '-emp-err">' +
                 '<p class="lat-error" id="' + uid + '-emp-err" hidden></p>' +
               '</div>' +
             '</div>' +
             assumptionFieldsHtml +
             '<div class="lat-actions lat-no-print">' +
-              '<button type="submit" class="lat-btn lat-btn--primary">Estimate my savings</button>' +
+              '<button type="submit" class="lat-btn lat-btn--primary" data-slot="submit-label">Run quick check</button>' +
               '<button type="button" class="lat-btn lat-btn--ghost" data-action="reset">Reset</button>' +
             '</div>' +
           '</form>' +
 
           '<div class="lat-empty" data-slot="empty">' +
-            '<p class="lat-empty__title">Complete the assumptions to see a scenario</p>' +
-            '<p class="lat-hint">Enter your industry, representative U.S. employee count, and your scenario assumptions above. No hidden dollar default is applied.</p>' +
+            '<p class="lat-empty__title">Start with your industry and U.S. W-2 employee count</p>' +
+            '<p class="lat-hint">Two inputs are enough for a quick check. It lists the assumptions to review and does not show a dollar figure. No hidden dollar default is applied.</p>' +
             '<ul class="lat-checklist">' +
               '<li>Confirm which U.S. employees qualify under the arrangement you are testing.</li>' +
               '<li>Check expected participation among eligible employees across full-time and seasonal staff.</li>' +
               '<li>Verify annual employer savings per participant net of recurring fees before projecting a budget impact.</li>' +
               '<li>Review the records checklist with Finance before treating any scenario as a budget number.</li>' +
             '</ul>' +
+          '</div>' +
+
+          '<div class="lat-empty" data-slot="quick" hidden tabindex="-1">' +
+            '<p class="lat-eyebrow">Quick check</p>' +
+            '<p class="lat-empty__title" data-slot="quick-title">Assumptions to check before Finance can rely on a number</p>' +
+            '<p class="lat-hint" data-slot="quick-note"></p>' +
+            '<ul class="lat-checklist" data-slot="quick-list"></ul>' +
+            '<p class="lat-hint">A dollar figure needs eligible share, participation among eligible employees, and annual net savings per participant after recurring fees. No approved benchmark is applied here, so this quick check does not show a dollar amount.</p>' +
+            '<div class="lat-actions lat-no-print">' +
+              '<button type="button" class="lat-btn lat-btn--primary" data-action="open-advanced">Use my own assumptions</button>' +
+              '<a class="lat-btn lat-btn--ghost" data-action="request-review" href="' + T.esc(intakeHref) + '">Request a review</a>' +
+            '</div>' +
           '</div>' +
 
           '<div class="lat-output" data-slot="output" hidden tabindex="-1">' +
@@ -3098,6 +3220,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     var inpPart = el.querySelector('input[name="participationPct"]');
     var inpRate = el.querySelector('input[name="annualNetPerParticipant"]');
     var emptySlot = el.querySelector('[data-slot="empty"]');
+    var quickSlot = el.querySelector('[data-slot="quick"]');
+    var advancedSlot = el.querySelector('[data-slot="advanced"]');
+    var submitBtn = el.querySelector('[data-slot="submit-label"]');
     var outputSlot = el.querySelector('[data-slot="output"]');
     var participantsSlot = el.querySelector('[data-slot="participants"]');
     var annualSlot = el.querySelector('[data-slot="annual"]');
@@ -3109,6 +3234,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     var btnPrint = el.querySelector('[data-action="print-estimate"]');
     var btnReset = el.querySelector('[data-action="reset"]');
     var linkDiscuss = el.querySelector('[data-action="discuss-estimate"]');
+    var linkReview = el.querySelector('[data-action="request-review"]');
 
     function syncInputsFromState() {
       selInd.value = state.industry || "";
@@ -3149,9 +3275,52 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
     var lastCalc = null;
 
+    function assumptionsBlank() {
+      if (mode !== "scenario") return false;
+      return !String(state.eligiblePct || "").trim() && !String(state.participationPct || "").trim() && !String(state.annualNetPerParticipant || "").trim();
+    }
+
+    function advancedOpen() {
+      return !!(advancedSlot && advancedSlot.open);
+    }
+
+    function syncSubmitLabel() {
+      if (!submitBtn) return;
+      submitBtn.textContent = (mode === "scenario" && !advancedOpen() && assumptionsBlank()) ? "Run quick check" : "Estimate my savings";
+    }
+
+    function hideQuick() {
+      if (quickSlot) quickSlot.hidden = true;
+    }
+
+    function showQuickCheck() {
+      var indObj = T.INDUSTRY_MAP[state.industry];
+      var label = indObj ? indObj.label : "your industry";
+      var note = quickSlot.querySelector('[data-slot="quick-note"]');
+      var list = quickSlot.querySelector('[data-slot="quick-list"]');
+      note.textContent = "Quick check for " + label + ". These are the assumptions to check. No dollar figure is shown.";
+      list.innerHTML =
+        "<li>Confirm which U.S. W-2 employees in " + T.esc(label) + " qualify under the arrangement you are testing.</li>" +
+        "<li>Check expected participation among eligible employees, including full-time and seasonal staff.</li>" +
+        "<li>Verify annual employer savings per participant net of recurring fees before projecting a budget impact.</li>" +
+        "<li>Review setup costs, one-time costs and savings already in the budget with Finance.</li>";
+      emptySlot.hidden = true;
+      outputSlot.hidden = true;
+      quickSlot.hidden = false;
+      btnSave.hidden = true;
+      btnPrint.hidden = true;
+      state.calculated = false;
+      lastCalc = null;
+      statusSlot.textContent = "Quick check ready. No dollar figure is shown until assumptions are entered.";
+      quickSlot.focus();
+      saveState();
+      T.trackEvent({ event: "tool_complete", tool: "company-screen", action: "quick_check", industry_group: state.industry || "other", mode: "quick" });
+    }
+
     function computeAndRender(focusOutput, showErrors) {
       clearErrors();
       readStateFromInputs();
+      hideQuick();
 
       var missingIndustry = !state.industry;
       var calc = M.calculateCompanyScreen({
@@ -3195,7 +3364,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       btnPrint.hidden = false;
 
       var indLabel = T.INDUSTRY_MAP[state.industry] ? T.INDUSTRY_MAP[state.industry].label : "Other";
-      participantsSlot.textContent = calc.display.participantsWhole + " (" + calc.display.participantsExact + " exact)";
+      participantsSlot.textContent = String(calc.display.participantsWhole) === String(calc.display.participantsExact)
+        ? String(calc.display.participantsWhole)
+        : calc.display.participantsWhole + " (" + calc.display.participantsExact + " expected)";
       annualSlot.textContent = calc.display.annualExact;
       monthlySlot.textContent = calc.display.monthlyExact;
 
@@ -3287,6 +3458,24 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      readStateFromInputs();
+      if (mode === "scenario" && assumptionsBlank() && !advancedOpen()) {
+        clearErrors();
+        var empCheck = M.calculateCompanyScreen({ employees: state.employees, eligiblePct: "1", participationPct: "1", annualNetPerParticipant: "1" });
+        var empBad = (empCheck.errors || []).some(function (er) { return er.field === "employees"; });
+        if (!state.industry || empBad) {
+          hideQuick();
+          if (!state.industry) setFieldError("industry", "Select an industry.");
+          if (empBad) {
+            var empErr = (empCheck.errors || []).filter(function (er) { return er.field === "employees"; })[0];
+            setFieldError("employees", empErr ? empErr.message : "Enter the number of U.S. W-2 employees.");
+          }
+          statusSlot.textContent = "Choose an industry and enter U.S. W-2 employees to run the quick check.";
+          return;
+        }
+        showQuickCheck();
+        return;
+      }
       if (computeAndRender(true, true)) {
         T.trackEvent({
           event: "tool_complete",
@@ -3319,7 +3508,13 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       emptySlot.hidden = false;
       btnSave.hidden = true;
       btnPrint.hidden = true;
+      hideQuick();
+      if (advancedSlot) advancedSlot.open = false;
+      syncSubmitLabel();
       statusSlot.textContent = "Scenario reset.";
+      try {
+        document.dispatchEvent(new CustomEvent("la:scenario-reset", { detail: { sourceTool: "company-screen" } }));
+      } catch (e) {}
       T.trackEvent({ event: "tool_action", tool: "company-screen", action: "reset" });
       selInd.focus();
     });
@@ -3336,7 +3531,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       T.printElement(el.querySelector('[data-la-print-area="company-screen"]'));
     });
 
-    linkDiscuss.addEventListener("click", function (e) {
+    function onDiscussClick(e) {
       readStateFromInputs();
       saveState();
       var indObj = T.INDUSTRY_MAP[state.industry];
@@ -3346,8 +3541,11 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
       var handoffPayload = {
         intent: "find-savings",
+        request_type: "assessment",
         sourceTool: "company-screen",
+        industry_key: state.industry || "",
         industryGroup: state.industry,
+        us_employee_count: empNum > 0 ? empNum : null,
         industryLabel: indObj ? indObj.label : "",
         naics: naics,
         employees: empNum || null,
@@ -3392,7 +3590,22 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
         var parts = intakeHref.split("#");
         root.location.href = parts[0] + query + (parts[1] ? "#" + parts[1] : "");
       }
-    });
+    }
+    if (linkDiscuss) linkDiscuss.addEventListener("click", onDiscussClick);
+    if (linkReview) linkReview.addEventListener("click", onDiscussClick);
+
+    var btnOpenAdvanced = el.querySelector('[data-action="open-advanced"]');
+    if (btnOpenAdvanced) {
+      btnOpenAdvanced.addEventListener("click", function () {
+        if (advancedSlot) advancedSlot.open = true;
+        syncSubmitLabel();
+        if (inpElig) inpElig.focus();
+        T.trackEvent({ event: "tool_action", tool: "company-screen", action: "open_advanced", industry_group: state.industry || "other" });
+      });
+    }
+    if (advancedSlot) {
+      advancedSlot.addEventListener("toggle", syncSubmitLabel);
+    }
 
     window.addEventListener("pageshow", function (ev) {
       if (ev.persisted) {
@@ -3403,6 +3616,8 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     });
 
     syncInputsFromState();
+    if (advancedSlot && mode === "scenario" && !assumptionsBlank()) advancedSlot.open = true;
+    syncSubmitLabel();
     if (state.calculated) {
       computeAndRender(false, false);
     }
@@ -3465,19 +3680,19 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       key: "find-savings",
       label: "Find savings",
       helper: "Start with your industry and approximate U.S. employee count. We will identify the assumptions to check.",
-      cta: "Discuss my estimate"
+      cta: "Request my review"
     },
     {
       key: "review-proposal",
       label: "Review a proposal",
       helper: "Tell us what you want to decide before signing. We will confirm the scope of a review before you share documents.",
-      cta: "See how to evaluate a proposal"
+      cta: "Open the proposal comparison worksheet"
     },
     {
       key: "explain-shortfall",
       label: "Explain a shortfall",
       helper: "Tell us which reporting period raised the question. We will outline how to compare the forecast with what changed.",
-      cta: "See how to reconcile a shortfall"
+      cta: "Open the monthly reconciliation worksheet"
     }
   ];
 
@@ -3593,8 +3808,48 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       submittingInsights: false,
       insightsSubmitted: false,
       lastIframeSrc: "",
-      hasToolHandoff: false
+      hasToolHandoff: false,
+      industryEdited: false,
+      employeesEdited: false,
+      audience: "",
+      requestType: ""
     };
+
+    function canonicalIndustryKey(d) {
+      if (!d) return "";
+      var cands = [d.industry_key, d.industry, d.industryGroup, d.group, d.industryLabel, d.naics];
+      for (var i = 0; i < cands.length; i++) {
+        var c = cands[i];
+        if (c === undefined || c === null || String(c).trim() === "") continue;
+        var k = T.resolveIndustryKey(String(c));
+        if (!k && T.INDUSTRIES) {
+          var lab = String(c).trim().toLowerCase();
+          for (var j = 0; j < T.INDUSTRIES.length; j++) {
+            if (String(T.INDUSTRIES[j].label).toLowerCase() === lab) { k = T.INDUSTRIES[j].key; break; }
+          }
+        }
+        if (k) return k;
+      }
+      return "";
+    }
+    function canonicalEmployees(d) {
+      if (!d) return "";
+      var v = d.us_employee_count;
+      if (v === undefined || v === null || v === "") v = d.employees;
+      if (v === undefined || v === null || v === "") v = d.total;
+      var n = parseInt(String(v === undefined || v === null ? "" : v).replace(/[^0-9]/g, ""), 10);
+      return n > 0 ? String(n) : "";
+    }
+    function audienceFromPath() {
+      try {
+        var path = (root.location && root.location.pathname) || "";
+        var q = new URLSearchParams(root.location ? root.location.search : "");
+        var f = (q.get("for") || "").toLowerCase();
+        if (f === "pe" || /private-equity|portfolio/.test(path)) return "sponsor";
+        if (f === "cpa" || /cpa-partners/.test(path)) return "advisor";
+        return "employer";
+      } catch (e) { return ""; }
+    }
 
     function loadInitialContext() {
 
@@ -3686,7 +3941,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
             '</div>' +
           '</div>' +
           '<div class="lat-actions">' +
-            '<button type="submit" class="lat-btn lat-btn--primary" data-slot="assess-submit">Discuss my estimate</button>' +
+            '<button type="submit" class="lat-btn lat-btn--primary" data-slot="assess-submit">Request my review</button>' +
           '</div>' +
           '<div data-slot="assess-feedback" class="lat-note" hidden role="status" aria-live="polite"></div>' +
         '</form>';
@@ -3720,18 +3975,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
           
           '<div data-panel="find-savings">' +
-            '<div class="lat-note" data-slot="calc-context" hidden style="margin-top:0;margin-bottom:16px"></div>' +
-            '<div class="lat-grid" style="margin-bottom:16px">' +
-              '<div class="lat-field" data-field="industry">' +
-                '<label class="lat-label" for="' + uid + '-ind">Industry</label>' +
-                '<select class="lat-select" id="' + uid + '-ind" data-prefill="industry">' + indOptions + '</select>' +
-                '<p class="lat-hint" data-slot="sector-prompt" hidden></p>' +
-              '</div>' +
-              '<div class="lat-field" data-field="employees">' +
-                '<label class="lat-label" for="' + uid + '-emp">Approximate U.S. employees</label>' +
-                '<input class="lat-input" id="' + uid + '-emp" data-prefill="employees" type="text" inputmode="numeric" placeholder="e.g. 500">' +
-                '<p class="lat-error" data-slot="emp-err" hidden></p>' +
-              '</div>' +
+            '<div class="lat-note lat-carried" data-slot="calc-context" data-la-carried-context hidden style="margin-top:0">' +
+              '<span class="lat-carried__text" data-slot="calc-context-text"></span>' +
+              '<button type="button" class="lat-carried__clear" data-action="clear-carried-context" aria-label="Clear the industry and employee count carried from your check">Clear</button>' +
             '</div>' +
             '<p class="lat-hint" style="margin-bottom:14px">Please keep employee names, personal details, payroll records, contracts and health information out of this form.</p>' +
             (transport === "mock" ? mockAssessmentFormHtml : iframeAssessmentHtml) +
@@ -3743,7 +3989,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
               '<p class="lat-empty__title">Start with the ungated Proposal Comparison Worksheet</p>' +
               '<p class="lat-hint">Use this worksheet with any provider to compare gross reduction, recurring fees, setup costs, budget overlap, employee effects and commercial incentives side by side. Confirm review availability with L&amp;A before sharing records.</p>' +
               '<div class="lat-actions">' +
-                '<a class="lat-btn lat-btn--primary" href="' + T.esc(proposalHref) + '" data-action="open-proposal-ws">See how to evaluate a proposal</a>' +
+                '<a class="lat-btn lat-btn--primary" href="' + T.esc(proposalHref) + '" data-action="open-proposal-ws">Open the proposal comparison worksheet</a>' +
                 '<a class="lat-btn lat-btn--secondary" href="mailto:' + PRESTON_EMAIL + '?subject=Proposal%20Comparison%20Availability">Email Preston</a>' +
                 '<a class="lat-btn lat-btn--ghost" href="' + T.esc(bookingHref) + '" data-booking-link>Schedule a financial assessment</a>' +
               '</div>' +
@@ -3756,7 +4002,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
               '<p class="lat-empty__title">Start with the ungated Monthly Reconciliation Worksheet</p>' +
               '<p class="lat-hint">Compare actual cash retained against the prior arrangement, the original operating budget and the approved project forecast before expanding a rollout. Confirm review availability with L&amp;A before sharing records.</p>' +
               '<div class="lat-actions">' +
-                '<a class="lat-btn lat-btn--primary" href="' + T.esc(reconcileHref) + '" data-action="open-reconcile-ws">See how to reconcile a shortfall</a>' +
+                '<a class="lat-btn lat-btn--primary" href="' + T.esc(reconcileHref) + '" data-action="open-reconcile-ws">Open the monthly reconciliation worksheet</a>' +
                 '<a class="lat-btn lat-btn--secondary" href="mailto:' + PRESTON_EMAIL + '?subject=Monthly%20Reconciliation%20Question">Email Preston</a>' +
                 '<a class="lat-btn lat-btn--ghost" href="' + T.esc(bookingHref) + '" data-booking-link>Schedule a financial assessment</a>' +
               '</div>' +
@@ -3819,6 +4065,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     }
 
     function updateSectorPrompt() {
+      if (!sectorPromptSlot) return;
       var prompt = SECTOR_PROMPTS[state.industry] || "";
       if (prompt) {
         sectorPromptSlot.textContent = "Sector note: " + prompt;
@@ -3828,28 +4075,72 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       }
     }
 
-    function updateContextSummary() {
+
+
+    function stampIntakeState() {
       var indObj = T.INDUSTRY_MAP[state.industry];
       var empNum = parseInt(state.employees || "0", 10) || 0;
-      if (!indObj && !empNum) {
-        calcContextSlot.hidden = true;
-        return;
-      }
-      calcContextSlot.hidden = false;
-      calcContextSlot.innerHTML =
-        '<strong>Carried from your screen:</strong> ' +
-        'Industry: ' + T.esc(indObj ? indObj.label : "Not selected") + ' | ' +
-        'Approximate U.S. employees: ' + T.esc(empNum ? empNum.toLocaleString("en-US") : "Not entered") + '. ' +
-        'Both fields remain editable below.';
+      var carried = Boolean(state.hasToolHandoff && (indObj || empNum));
+      var reqType = state.requestType || toShortIntent(state.intent);
+      try {
+        el.setAttribute("data-la-industry-key", state.industry || "");
+        el.setAttribute("data-la-industry-label", indObj ? indObj.label : "");
+        el.setAttribute("data-la-us-employee-count", empNum ? String(empNum) : "");
+        el.setAttribute("data-la-request-type", reqType || "");
+        el.setAttribute("data-la-carried-from-check", carried ? "true" : "false");
+      } catch (x) {}
+      try {
+        if (carried) {
+          sessionStorage.setItem("la_intake_state", JSON.stringify({
+            industry_key: state.industry || "",
+            industry_label: indObj ? indObj.label : "",
+            us_employee_count: empNum || null,
+            request_type: reqType || "",
+            carried_from_check: true
+          }));
+        } else {
+          sessionStorage.removeItem("la_intake_state");
+        }
+      } catch (x) {}
     }
 
-    function buildLeadIframeUrl() {
-      var fields = {};
-      var naicsLabel = NAICS_LABELS[state.industry] || "";
-      if (naicsLabel) fields.industry = naicsLabel;
+    function updateContextSummary() {
+      stampIntakeState();
+      if (!calcContextSlot) return;
+      var textSlot = calcContextSlot.querySelector('[data-slot="calc-context-text"]') || calcContextSlot;
+      var indObj = T.INDUSTRY_MAP[state.industry];
       var empNum = parseInt(state.employees || "0", 10) || 0;
-      if (empNum > 0) fields[LEAD_EMP_KEY] = String(empNum);
-      return buildHighLevelUrl(LEAD_FORM_BASE, fields);
+      if (!state.hasToolHandoff || (!indObj && !empNum)) {
+        calcContextSlot.hidden = true;
+        textSlot.textContent = "";
+        return;
+      }
+      var parts = [];
+      if (indObj) parts.push(indObj.label);
+      if (empNum) parts.push(empNum.toLocaleString("en-US") + " U.S. employees");
+      calcContextSlot.hidden = false;
+      calcContextSlot.setAttribute("data-la-summary", "carried");
+      textSlot.textContent = "Carried from your check: " + parts.join(" \u00b7 ");
+    }
+
+    function clearCarriedContext() {
+      try { sessionStorage.removeItem("la_calc"); } catch (x) {}
+      state.industry = "";
+      state.naics = "";
+      state.employees = "";
+      state.industryEdited = false;
+      state.employeesEdited = false;
+      state.hasToolHandoff = false;
+      updateSectorPrompt();
+      updateContextSummary();
+      syncLeadIframe(false);
+    }
+
+
+
+
+    function buildLeadIframeUrl() {
+      return buildHighLevelUrl(LEAD_FORM_BASE, {});
     }
 
     function syncLeadIframe(forceReload) {
@@ -3941,6 +4232,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       if (act === "retry-iframe") {
         syncLeadIframe(true);
         T.trackEvent({ event: "intake_action", tool: "intake", action: "retry_iframe" });
+      } else if (act === "clear-carried-context") {
+        clearCarriedContext();
+        T.trackEvent({ event: "intake_action", tool: "intake", action: "clear_carried_context" });
       } else if (act === "open-proposal-ws") {
         T.trackEvent({ event: "intake_cta_click", tool: "intake", action: "open_proposal_worksheet", intent: "review-proposal" });
       } else if (act === "open-reconcile-ws") {
@@ -3948,14 +4242,16 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       }
     });
 
-    selInd.addEventListener("change", function () {
+    if (selInd) selInd.addEventListener("change", function () {
       state.industry = selInd.value;
+      state.industryEdited = true;
       updateSectorPrompt();
       updateContextSummary();
       syncLeadIframe(false);
     });
 
-    inpEmp.addEventListener("input", function () {
+    if (inpEmp) inpEmp.addEventListener("input", function () {
+      state.employeesEdited = true;
       var raw = inpEmp.value.replace(/[^0-9]/g, "");
       if (raw.length > 7) raw = raw.slice(0, 7);
       state.employees = raw;
@@ -4040,14 +4336,18 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
             state.assessmentSubmitted = true;
             if (fb) {
               fb.hidden = false;
-              fb.textContent = "We received your request and will follow up within one business day.";
+              fb.textContent = state.intent === "review-proposal"
+              ? "We received your request. We'll follow up about scope, availability and what to compare before you share documents."
+              : state.intent === "explain-shortfall"
+              ? "We received your request. We'll follow up with the baseline, forecast and actuals checklist for the period you named."
+              : "We received your request. We'll follow up about the assumptions and records to check. You can also choose a time to talk.";
             }
             T.trackEvent({ event: "intake_submit", tool: "intake", intent: state.intent, status: "ok" });
           } else {
             if (btn) btn.disabled = false;
             if (fb) {
               fb.hidden = false;
-              fb.textContent = "We could not confirm receipt right now. Your entries are still here; try again or email " + PRESTON_EMAIL + ".";
+              fb.textContent = "We couldn't confirm receipt. You can contact L&A directly or choose a time to talk. Your entries are still here. Email " + PRESTON_EMAIL + ".";
             }
             T.trackEvent({ event: "intake_submit", tool: "intake", intent: state.intent, status: "error" });
           }
@@ -4056,7 +4356,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
           if (btn) btn.disabled = false;
           if (fb) {
             fb.hidden = false;
-            fb.textContent = "We could not confirm receipt right now. Your entries are still here; try again or email " + PRESTON_EMAIL + ".";
+            fb.textContent = "We couldn't confirm receipt. You can contact L&A directly or choose a time to talk. Your entries are still here. Email " + PRESTON_EMAIL + ".";
           }
         });
       } else if (formType === "mock-insights") {
@@ -4122,29 +4422,44 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
     root.addEventListener("la:select-intent", function (e) {
       if (!e || !e.detail) return;
-      var nextIntent = toInternalIntent(e.detail.intent);
-      if (nextIntent) {
-        if (e.detail.industry) {
-          var mapped = T.resolveIndustryKey(e.detail.industry);
-          if (mapped) state.industry = mapped;
-          if (/^\d/.test(String(e.detail.industry))) state.naics = String(e.detail.industry);
-        }
-        if (e.detail.employees) {
-          state.employees = String(e.detail.employees).replace(/[^0-9]/g, "");
-        }
-        if (e.detail.industry || e.detail.employees) state.hasToolHandoff = true;
-        selInd.value = state.industry || "";
-        inpEmp.value = state.employees ? Number(state.employees).toLocaleString("en-US") : "";
-        updateSectorPrompt();
-        updateContextSummary();
-        setIntent(nextIntent, false);
-        syncLeadIframe(false);
+      var d = e.detail;
+      var nextIntent = toInternalIntent(d.intent);
+      if (!nextIntent) return;
+      var k = canonicalIndustryKey(d);
+      var emp = canonicalEmployees(d);
+
+      if (!k || !emp) {
+        try {
+          var saved = JSON.parse(sessionStorage.getItem("la_calc") || "null");
+          if (saved && typeof saved === "object") {
+            if (!k) k = canonicalIndustryKey({ industryGroup: saved.group, naics: saved.naics });
+            if (!emp) emp = canonicalEmployees(saved);
+          }
+        } catch (x) {}
       }
+
+      if (k && !state.industryEdited) state.industry = k;
+      if (emp && !state.employeesEdited) state.employees = emp;
+      if (d.audience) state.audience = String(d.audience);
+      state.requestType = d.request_type ? String(d.request_type) : nextIntent;
+      if (k || emp) state.hasToolHandoff = true;
+      updateSectorPrompt();
+      updateContextSummary();
+      setIntent(nextIntent, false);
+      syncLeadIframe(false);
+    });
+
+    document.addEventListener("la:scenario-reset", function () {
+      clearCarriedContext();
     });
 
     loadInitialContext();
-    selInd.value = state.industry || "";
-    inpEmp.value = state.employees ? Number(state.employees).toLocaleString("en-US") : "";
+    state.audience = audienceFromPath();
+    state.requestType = toShortIntent(state.intent);
+    try {
+      el.setAttribute("data-la-audience", state.audience);
+      el.setAttribute("data-la-request-type", state.requestType);
+    } catch (x) {}
     decorateBookingLinks();
     updateSectorPrompt();
     updateContextSummary();
@@ -4153,7 +4468,14 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     syncLeadIframe(false);
 
     return {
-      getState: function () { return Object.assign({}, state); },
+      getState: function () {
+        var o = Object.assign({}, state);
+        o.industry_key = state.industry || "";
+        o.industry_label = T.INDUSTRY_MAP[state.industry] ? T.INDUSTRY_MAP[state.industry].label : "";
+        o.us_employee_count = parseInt(state.employees || "0", 10) || null;
+        o.request_type = toShortIntent(state.intent);
+        return o;
+      },
       setIntent: function (i) { setIntent(toInternalIntent(i) || "find-savings", false); },
       setMockHandlers: function (h) { mockHandlers = h || null; }
     };
