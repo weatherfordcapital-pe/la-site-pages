@@ -1,0 +1,4068 @@
+<script>(function(){try{var s=window.location.search;if(!s||s.length<2)return;var q=new URLSearchParams(s),keep=new URLSearchParams(),inb={},changed=false;q.forEach(function(v,k){var lk=k.toLowerCase();if(lk.indexOf("utm_")===0||lk==="asset_id"||lk==="for"||lk==="intent"||lk==="la_preview"||lk==="gclid"||lk==="gbraid"||lk==="wbraid"||lk==="fbclid"||lk==="li_fat_id"||lk==="msclkid"){keep.append(k,v);}else{changed=true;if(lk==="employees"||lk==="total"||lk==="naics"||lk==="group"||lk==="industry")inb[lk]=v;}});if(Object.keys(inb).length){window.__LA_INBOUND_CTX__=inb;}if(changed&&window.history&&window.history.replaceState){var qs=keep.toString();window.history.replaceState(null,"",window.location.pathname+(qs?"?"+qs:"")+(window.location.hash||""));}}catch(e){}})();</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC3XXG2K');</script>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC3XXG2K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap" onload="this.onload=null;this.rel='stylesheet'" data-la-font>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap"></noscript>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("la-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-la-theme",t);}catch(e){}})();</script>
+<style id="la-band-fix">
+html,body{margin:0 !important;padding:0 !important;}
+.hl_page-preview--content .c-section:has(.custom-code-container),
+.hl_page-preview--content .c-section:has(.custom-code-container) > .inner,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-row,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-row > .inner,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-column,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-column > .inner,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-custom-code,
+.hl_page-preview--content .c-section:has(.custom-code-container) .custom-code-container{padding:0 !important;margin:0 !important;max-width:none !important;}
+</style>
+<style id="la-core-styles">
+:root{
+  --la-navy:#0B2340;
+  --la-navy-deep:#071628;
+  --la-navy-mid:#16355C;
+  --la-gold:#B8944A;
+  --la-gold-deep:#7E6024;
+  --la-gold-soft:#E9D7A8;
+  --la-warm-gray:#E6E4DF;
+  --la-warm-tint:#F7F6F3;
+  --la-charcoal:#2E2E2E;
+  --la-white:#FFFFFF;
+
+  --la-bg:#FFFFFF;
+  --la-bg-alt:#F5F4F0;
+  --la-bg-band:#0B2340;
+  --la-bg-footer:#0B2340;
+  --la-card:#FFFFFF;
+  --la-surface:#F7F6F3;
+  --la-header-bg:rgba(255,255,255,0.96);
+  --la-overlay-bg:#FFFFFF;
+
+  --la-heading:#0B2340;
+  --la-text:#2E2E2E;
+  --la-muted:#52555A;
+  --la-on-band:#FFFFFF;
+  --la-on-band-muted:rgba(255,255,255,0.82);
+
+  --la-rule:rgba(11,35,64,0.14);
+  --la-rule-strong:rgba(11,35,64,0.32);
+  --la-on-band-rule:rgba(255,255,255,0.20);
+
+  --la-link:#7A5D24;
+  --la-accent:#B8944A;
+  --la-focus:#8A6C2F;
+  --la-btn-bg:#0B2340;
+  --la-btn-fg:#FFFFFF;
+  --la-btn-bg-hover:#16355C;
+
+  --la-logo-navy:inline-block;
+  --la-logo-reverse:none;
+
+  --la-font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --la-font-body:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+  --la-font-mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --la-h1:clamp(2rem,1.35rem + 2.4vw,3.15rem);
+  --la-h2:clamp(1.55rem,1.25rem + 1vw,2.1rem);
+  --la-h3:clamp(1.15rem,1.08rem + 0.25vw,1.3rem);
+  --la-lead:clamp(1.1rem,1.04rem + 0.25vw,1.3rem);
+  --la-body:1.0625rem;
+  --la-small:0.9375rem;
+  --la-label:0.8125rem;
+
+  --la-max:1160px;
+  --la-gutter:28px;
+  --la-section-y:clamp(48px,3rem + 2.5vw,84px);
+  --la-header-h:72px;
+  --la-radius:6px;
+  --la-ease:cubic-bezier(0.2,0.7,0.2,1);
+  color-scheme:light;
+}
+
+:root[data-la-theme="dark"],
+:root[data-theme="dark"]:not([data-la-theme="light"]){
+  --la-bg:#071628;
+  --la-bg-alt:#0D2038;
+  --la-bg-band:#0C2747;
+  --la-bg-footer:#040E1B;
+  --la-card:#0B1E35;
+  --la-surface:#112642;
+  --la-header-bg:rgba(7,22,40,0.95);
+  --la-overlay-bg:#0A1C33;
+
+  --la-heading:#F3F1EC;
+  --la-text:#E2DFD7;
+  --la-muted:#B0B5BD;
+  --la-on-band:#FFFFFF;
+  --la-on-band-muted:rgba(255,255,255,0.82);
+
+  --la-rule:rgba(243,241,236,0.16);
+  --la-rule-strong:rgba(243,241,236,0.34);
+  --la-on-band-rule:rgba(255,255,255,0.20);
+
+  --la-link:#DFBF7D;
+  --la-accent:#D4B26A;
+  --la-focus:#DFBF7D;
+  --la-btn-bg:#D4B26A;
+  --la-btn-fg:#071628;
+  --la-btn-bg-hover:#E4C788;
+
+  --la-logo-navy:none;
+  --la-logo-reverse:inline-block;
+  color-scheme:dark;
+}
+
+@media (max-width:640px){
+  :root{--la-gutter:18px;--la-header-h:64px;}
+}
+
+html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
+.la-root,.la-root *,.la-root *::before,.la-root *::after{box-sizing:border-box;}
+.la-root{font-family:var(--la-font-body);font-size:var(--la-body);line-height:1.62;color:var(--la-text);background:var(--la-bg);-webkit-font-smoothing:antialiased;overflow-x:clip;}
+.la-root :where(h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd){margin:0;padding:0;}
+.la-root img,.la-root svg{display:block;max-width:100%;height:auto;}
+.la-root [hidden]{display:none !important;}
+
+.la-container{width:100%;max-width:calc(var(--la-max) + 2 * var(--la-gutter));margin-inline:auto;padding-inline:var(--la-gutter);}
+.la-narrow{max-width:780px;}
+
+/* Skip link */
+.la-skip{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:200;padding:0;background:var(--la-navy);color:#FFFFFF;font-weight:600;text-decoration:none;}
+.la-skip:focus{left:12px;top:12px;width:auto;height:auto;overflow:visible;clip-path:none;padding:12px 18px;outline:3px solid var(--la-gold);outline-offset:2px;}
+
+/* Focus */
+.la-root :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--la-focus);outline-offset:2px;}
+
+/* Typography */
+.la-eyebrow{font-size:var(--la-label);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--la-gold-deep);margin-bottom:14px;}
+:root[data-la-theme="dark"] .la-eyebrow{color:var(--la-accent);}
+.la-band .la-eyebrow{color:var(--la-gold-soft);}
+
+.la-h1{font-family:var(--la-font-display);font-size:var(--la-h1);font-weight:500;line-height:1.12;letter-spacing:-0.015em;color:var(--la-heading);text-wrap:balance;}
+.la-h2{font-family:var(--la-font-display);font-size:var(--la-h2);font-weight:500;line-height:1.18;letter-spacing:-0.01em;color:var(--la-heading);text-wrap:balance;}
+.la-h3{font-family:var(--la-font-display);font-size:var(--la-h3);font-weight:500;line-height:1.28;color:var(--la-heading);}
+.la-lead{font-size:var(--la-lead);line-height:1.55;color:var(--la-text);}
+.la-muted{color:var(--la-muted);font-size:var(--la-small);}
+.la-num{font-variant-numeric:tabular-nums;}
+
+.la-link{color:var(--la-link);text-decoration:underline;text-underline-offset:0.2em;text-decoration-thickness:1px;font-weight:500;}
+.la-link:hover{text-decoration-thickness:2px;}
+.la-band .la-link{color:var(--la-gold-soft);}
+
+.la-arrow-link{display:inline-flex;align-items:center;gap:8px;color:var(--la-link);font-weight:600;font-size:0.96875rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;}
+.la-arrow-link:hover{opacity:0.86;}
+.la-arrow-link svg{width:16px;height:16px;flex:none;}
+.la-band .la-arrow-link{color:var(--la-gold-soft);}
+
+/* Buttons */
+.la-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px;}
+.la-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:var(--la-radius);font-family:var(--la-font-body);font-size:0.96875rem;font-weight:600;line-height:1.25;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color 0.16s var(--la-ease),color 0.16s var(--la-ease),border-color 0.16s var(--la-ease);}
+.la-btn--primary{background:var(--la-btn-bg);color:var(--la-btn-fg);border-color:var(--la-btn-bg);}
+.la-btn--primary:hover{background:var(--la-btn-bg-hover);border-color:var(--la-btn-bg-hover);}
+.la-btn--secondary{background:transparent;color:var(--la-heading);border-color:var(--la-rule-strong);}
+.la-btn--secondary:hover{border-color:var(--la-heading);background:var(--la-surface);}
+.la-band .la-btn--primary{background:#D4B26A;color:#071628;border-color:#D4B26A;}
+.la-band .la-btn--primary:hover{background:#E4C788;border-color:#E4C788;}
+.la-band .la-btn--secondary{background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,0.45);}
+.la-band .la-btn--secondary:hover{background:rgba(255,255,255,0.1);border-color:#FFFFFF;}
+
+/* Header */
+.la-header{position:sticky;top:0;z-index:100;background:var(--la-header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--la-rule);}
+.la-header__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--la-header-h);}
+.la-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--la-heading);flex:none;line-height:1;}
+.la-logo__mark-wrap{display:inline-flex;align-items:center;justify-content:center;padding:4px 0;}
+.la-root .la-logo__mark{height:40px;width:auto;max-width:none;object-fit:contain;flex:none;}
+.la-root img.la-logo__mark--navy{display:var(--la-logo-navy);}
+.la-root img.la-logo__mark--reverse{display:var(--la-logo-reverse);}
+.la-logo--footer .la-logo__mark{height:42px;}
+@media (max-width:767px){.la-root .la-logo__mark{height:34px;}}
+.la-logo__text{font-family:var(--la-font-display);font-size:1.05rem;font-weight:500;letter-spacing:0.01em;white-space:nowrap;}
+
+.la-nav{display:flex;align-items:center;gap:4px;}
+.la-nav__list{display:flex;align-items:center;gap:2px;list-style:none;}
+.la-nav__item{position:relative;display:flex;align-items:center;}
+.la-nav__link{display:inline-flex;align-items:center;padding:8px 4px 8px 10px;color:var(--la-heading);text-decoration:none;font-size:0.9375rem;font-weight:500;border-radius:4px;white-space:nowrap;}
+.la-nav__link:hover,.la-nav__link[aria-current="page"]{color:var(--la-link);}
+.la-nav__caret{display:inline-flex;align-items:center;justify-content:center;width:24px;height:32px;margin-left:0;background:none;border:0;color:var(--la-muted);cursor:pointer;border-radius:4px;}
+.la-nav__caret:hover{color:var(--la-heading);}
+.la-nav__caret svg{width:12px;height:12px;transition:transform 0.15s ease;}
+.la-nav__item[data-open="true"] .la-nav__caret svg{transform:rotate(180deg);}
+
+.la-dropdown{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:290px;padding:12px;background:var(--la-overlay-bg);border:1px solid var(--la-rule);border-radius:8px;box-shadow:0 16px 40px -16px rgba(7,22,40,0.28);z-index:120;}
+.la-nav__item[data-open="true"] .la-dropdown{display:block;}
+.la-dropdown--wide{min-width:440px;}
+.la-dropdown__grid{list-style:none;display:grid;gap:2px;}
+.la-dropdown--wide .la-dropdown__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;}
+.la-dropdown__link{display:block;padding:8px 10px;border-radius:5px;text-decoration:none;color:var(--la-heading);}
+.la-dropdown__link:hover{background:var(--la-surface);}
+.la-dropdown__title{display:block;font-size:0.9375rem;font-weight:600;color:var(--la-heading);}
+.la-dropdown__desc{display:block;font-size:0.8125rem;color:var(--la-muted);margin-top:2px;}
+.la-dropdown__section-label{font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--la-muted);padding:6px 10px 4px;grid-column:1 / -1;}
+.la-dropdown__foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--la-rule);}
+
+.la-header__right{display:flex;align-items:center;gap:10px;flex:none;}
+.la-header__cta{min-height:40px;padding:8px 16px;font-size:0.9rem;}
+
+.la-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid var(--la-rule);border-radius:6px;color:var(--la-heading);cursor:pointer;}
+.la-burger svg{width:22px;height:22px;}
+
+@media (max-width:1080px){
+  .la-nav,.la-header__cta{display:none;}
+  .la-burger{display:inline-flex;}
+}
+
+/* Mobile drawer */
+.la-drawer{position:fixed;inset:0;z-index:150;background:var(--la-overlay-bg);overflow-y:auto;padding:18px var(--la-gutter) 40px;}
+.la-drawer__top{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding-bottom:14px;border-bottom:1px solid var(--la-rule);}
+.la-drawer__close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid var(--la-rule);border-radius:6px;color:var(--la-heading);cursor:pointer;font-size:1.4rem;}
+.la-drawer__group{padding:14px 0;border-bottom:1px solid var(--la-rule);}
+.la-drawer__heading{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--la-muted);margin-bottom:8px;}
+.la-drawer__list{list-style:none;display:grid;gap:6px;}
+.la-drawer__list a{display:block;padding:6px 0;color:var(--la-heading);text-decoration:none;font-size:1rem;font-weight:500;}
+.la-drawer__list a:hover{color:var(--la-link);}
+.la-drawer__cta{margin-top:18px;}
+
+/* Sections */
+.la-section{padding-block:var(--la-section-y);border-bottom:1px solid var(--la-rule);}
+.la-section--alt{background:var(--la-bg-alt);}
+.la-section--band{background:var(--la-bg-band);color:var(--la-on-band);border-bottom-color:var(--la-on-band-rule);}
+.la-section--band .la-h1,.la-section--band .la-h2,.la-section--band .la-h3{color:#FFFFFF;}
+.la-section--band .la-lead,.la-section--band p{color:var(--la-on-band-muted);}
+.la-section--compact{padding-block:clamp(36px,2.2rem + 1.5vw,56px);}
+
+/* Hero */
+.la-hero{position:relative;padding-block:clamp(44px,3rem + 3vw,84px);background:var(--la-bg-band);color:var(--la-on-band);border-bottom:3px solid var(--la-gold);overflow:hidden;}
+.la-hero--with-bg::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(7,22,40,0.95) 0%,rgba(11,35,64,0.88) 58%,rgba(11,35,64,0.78) 100%);z-index:1;}
+.la-hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.32;z-index:0;}
+.la-hero__inner{position:relative;z-index:2;max-width:820px;}
+.la-hero .la-h1{color:#FFFFFF;}
+.la-hero__sub{font-size:var(--la-lead);color:#FFFFFF;font-weight:500;margin-top:18px;max-width:680px;}
+.la-hero__body{font-size:1.0625rem;color:var(--la-on-band-muted);margin-top:14px;max-width:680px;}
+.la-hero__evidence{margin-top:18px;}
+
+/* Inner page hero */
+.la-page-hero{padding-block:clamp(40px,2.5rem + 2vw,68px);background:var(--la-bg-alt);border-bottom:1px solid var(--la-rule);}
+.la-page-hero .la-lead{margin-top:16px;max-width:720px;}
+.la-breadcrumb{display:flex;flex-wrap:wrap;gap:6px;list-style:none;font-size:0.875rem;color:var(--la-muted);margin-bottom:16px;}
+.la-breadcrumb a{color:var(--la-link);text-decoration:none;}
+.la-breadcrumb a:hover{text-decoration:underline;}
+
+/* Grids & Cards */
+.la-grid{display:grid;gap:22px;margin-top:28px;}
+.la-grid--2{grid-template-columns:repeat(2,minmax(0,1fr));}
+.la-grid--3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.la-grid--4{grid-template-columns:repeat(4,minmax(0,1fr));}
+@media (max-width:960px){
+  .la-grid--3,.la-grid--4{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:640px){
+  .la-grid--2,.la-grid--3,.la-grid--4{grid-template-columns:minmax(0,1fr);}
+}
+
+.la-card{background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);padding:24px;display:flex;flex-direction:column;gap:12px;}
+.la-card--accent{border-top:3px solid var(--la-gold);}
+.la-card--result{border-left:4px solid var(--la-gold);background:var(--la-card);}
+.la-card--illustration{border:1px dashed var(--la-rule-strong);background:var(--la-surface);}
+.la-card__meta{font-size:var(--la-label);font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--la-gold-deep);}
+:root[data-la-theme="dark"] .la-card__meta{color:var(--la-accent);}
+.la-card__amount{font-family:var(--la-font-display);font-size:clamp(1.85rem,1.5rem + 1vw,2.5rem);font-weight:500;line-height:1.1;color:var(--la-heading);font-variant-numeric:tabular-nums;}
+.la-card__foot{margin-top:auto;padding-top:8px;}
+
+/* Badges / Tags */
+.la-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;border:1px solid var(--la-rule-strong);color:var(--la-heading);background:var(--la-surface);width:fit-content;}
+.la-badge--realized{background:#0B2340;color:#E9D7A8;border-color:#0B2340;}
+:root[data-la-theme="dark"] .la-badge--realized{background:#D4B26A;color:#071628;border-color:#D4B26A;}
+.la-badge--fictional{background:transparent;color:var(--la-muted);border-style:dashed;}
+
+/* Prose spacing */
+.la-stack > * + *{margin-top:16px;}
+.la-stack--lg > * + *{margin-top:24px;}
+
+/* Ordered steps */
+.la-steps{list-style:none;display:grid;gap:18px;margin-top:28px;counter-reset:la-step;}
+.la-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 22px;background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);}
+.la-step__num{width:40px;height:40px;border-radius:50%;background:var(--la-navy);color:#E9D7A8;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.95rem;flex:none;}
+:root[data-la-theme="dark"] .la-step__num{background:var(--la-accent);color:#071628;}
+.la-step__body{display:grid;gap:6px;}
+.la-step__q{font-size:0.9375rem;color:var(--la-muted);font-style:italic;}
+.la-step__out{font-size:0.875rem;color:var(--la-muted);padding-top:4px;border-top:1px solid var(--la-rule);margin-top:4px;}
+
+/* Tables */
+.la-table-wrap{width:100%;overflow-x:auto;margin-top:24px;border:1px solid var(--la-rule);border-radius:var(--la-radius);background:var(--la-card);}
+.la-table{width:100%;border-collapse:collapse;font-size:0.96875rem;text-align:left;}
+.la-table th,.la-table td{padding:14px 16px;border-bottom:1px solid var(--la-rule);vertical-align:top;}
+.la-table th{font-size:0.8125rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--la-heading);background:var(--la-surface);}
+.la-table tr:last-child td{border-bottom:0;}
+.la-table td:first-child{font-weight:600;color:var(--la-heading);white-space:normal;}
+@media (max-width:680px){
+  .la-table-wrap,[data-la-tool] .lat-table-wrap{overflow-x:visible !important;border:0 !important;background:transparent !important;}
+  .la-table,.la-table tbody,.la-table tr,.la-table td,
+  [data-la-tool] .lat-table,[data-la-tool] .lat-table tbody,[data-la-tool] .lat-table tr,[data-la-tool] .lat-table td{
+    display:block !important;width:100% !important;min-width:0 !important;max-width:100% !important;box-sizing:border-box !important;
+  }
+  .la-table thead,[data-la-tool] .lat-table thead{display:none !important;}
+  .la-table tr,[data-la-tool] .lat-table tr{
+    border:1px solid var(--la-rule) !important;border-radius:6px;padding:10px 14px;margin-bottom:12px;background:var(--la-card);
+  }
+  .la-table td,[data-la-tool] .lat-table td{
+    padding:6px 0 !important;border:0 !important;border-bottom:1px solid var(--la-rule) !important;
+    text-align:left !important;white-space:normal !important;overflow-wrap:anywhere;
+  }
+  .la-table td:last-child,[data-la-tool] .lat-table td:last-child{border-bottom:0 !important;}
+  .la-table td[data-label]::before,[data-la-tool] .lat-table td[data-label]::before{
+    content:attr(data-label);display:block;font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--la-muted);margin-bottom:2px;
+  }
+  [data-la-tool] .lat-table input,[data-la-tool] .lat-table select,[data-la-tool] .lat-table textarea{width:100% !important;max-width:100% !important;}
+}
+
+/* Founder strip */
+.la-founder{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:center;padding:28px;background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);}
+.la-founder__photo{width:160px;height:160px;object-fit:cover;object-position:top center;border-radius:var(--la-radius);border:1px solid var(--la-rule);}
+@media (max-width:640px){
+  .la-founder{grid-template-columns:minmax(0,1fr);gap:18px;}
+  .la-founder__photo{width:120px;height:120px;}
+}
+
+/* Tool mount container */
+.la-tool-mount{margin-top:24px;padding:24px;background:var(--la-card);border:1px solid var(--la-rule-strong);border-radius:var(--la-radius);}
+.la-tool-mount__fallback{display:grid;gap:12px;}
+
+/* Intake at #business-case */
+.la-intake-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;}
+@media (max-width:768px){.la-intake-tabs{grid-template-columns:minmax(0,1fr);}}
+.la-intake-tab{text-align:left;padding:16px 18px;background:var(--la-card);border:1px solid var(--la-rule-strong);border-radius:var(--la-radius);cursor:pointer;color:var(--la-heading);font-family:var(--la-font-body);display:grid;gap:6px;transition:border-color 0.15s ease,background-color 0.15s ease;}
+.la-intake-tab:hover{border-color:var(--la-gold);}
+.la-intake-tab[aria-pressed="true"]{border-color:var(--la-navy);border-width:2px;background:var(--la-surface);}
+:root[data-la-theme="dark"] .la-intake-tab[aria-pressed="true"]{border-color:var(--la-accent);}
+.la-intake-tab__title{font-weight:600;font-size:1rem;color:var(--la-heading);}
+.la-intake-tab__desc{font-size:0.875rem;color:var(--la-muted);line-height:1.45;}
+
+.la-next-box{margin-top:20px;padding:18px 20px;background:var(--la-surface);border-left:3px solid var(--la-gold);border-radius:4px;font-size:0.9375rem;display:grid;gap:8px;}
+.la-next-box strong{color:var(--la-heading);}
+.la-form-frame-wrap{margin-top:20px;background:var(--la-card);border:1px solid var(--la-rule);border-radius:var(--la-radius);overflow:hidden;}
+.la-privacy-note{margin-top:12px;font-size:0.875rem;color:var(--la-muted);}
+
+/* FAQ */
+.la-faq{margin-top:24px;border-top:1px solid var(--la-rule);}
+.la-faq__item{border-bottom:1px solid var(--la-rule);}
+.la-faq__q{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:1.03rem;color:var(--la-heading);display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.la-faq__q::-webkit-details-marker{display:none;}
+.la-faq__q::after{content:"+";font-size:1.25rem;font-weight:400;color:var(--la-gold-deep);flex:none;}
+:root[data-la-theme="dark"] .la-faq__q::after{color:var(--la-accent);}
+.la-faq__item[open] .la-faq__q::after{content:"-";}
+.la-faq__a{padding:0 0 18px;color:var(--la-text);max-width:740px;}
+
+/* Callout / Notice */
+.la-callout{padding:18px 20px;border-radius:var(--la-radius);background:var(--la-surface);border:1px solid var(--la-rule);font-size:0.9375rem;color:var(--la-text);}
+.la-callout--disclosure{border-left:3px solid var(--la-gold);}
+
+/* Footer */
+.la-footer{background:var(--la-bg-footer);color:#F3F1EC;padding-block:56px 32px;}
+.la-footer__top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:40px;padding-bottom:36px;}
+@media (max-width:860px){.la-footer__top{grid-template-columns:minmax(0,1fr);gap:28px;}}
+.la-footer__brand{display:grid;gap:12px;align-content:start;}
+.la-footer__desc{color:rgba(243,241,236,0.82);font-size:0.95rem;max-width:340px;}
+.la-footer__promise{font-family:var(--la-font-display);font-size:1.05rem;color:#E9D7A8;}
+.la-footer__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+@media (max-width:640px){.la-footer__cols{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.la-footer__heading{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#E9D7A8;margin-bottom:12px;}
+.la-footer__list{list-style:none;display:grid;gap:8px;font-size:0.9375rem;}
+.la-footer__list a,.la-footer__contact a,.la-footer__legal a{color:rgba(243,241,236,0.86);text-decoration:none;}
+.la-footer__list a:hover,.la-footer__contact a:hover,.la-footer__legal a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:0.2em;}
+.la-footer__contact{display:grid;gap:8px;font-style:normal;font-size:0.9375rem;color:rgba(243,241,236,0.82);}
+.la-social-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.la-social-row a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:4px;border:1px solid rgba(243,241,236,0.22);color:#F3F1EC;text-decoration:none;font-size:0.8rem;font-weight:600;}
+.la-social-row a:hover{border-color:#E9D7A8;color:#E9D7A8;}
+
+.la-footer__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:24px;border-top:1px solid rgba(243,241,236,0.14);font-size:0.85rem;color:rgba(243,241,236,0.7);}
+.la-footer__legal{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;}
+.la-footer__theme{display:inline-flex;align-items:center;gap:10px;}
+.la-theme-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.24);color:#F3F1EC;cursor:pointer;font-family:var(--la-font-body);font-size:0.8rem;font-weight:600;}
+.la-theme-toggle__opt{padding:4px 10px;border-radius:999px;opacity:0.75;}
+:root:not([data-la-theme="dark"]) .la-theme-toggle__opt--light,
+:root[data-la-theme="dark"] .la-theme-toggle__opt--dark{opacity:1;background:#D4B26A;color:#071628;}
+
+/* Booking calendar frame */
+.la-booking{width:100%;max-width:760px;margin-top:20px;scroll-margin-top:calc(var(--la-header-h) + 24px);}
+.la-booking__frame{overflow:hidden;border-radius:var(--la-radius);background:#FFFFFF;border:1px solid var(--la-rule);box-shadow:0 16px 40px -24px rgba(7,22,40,0.35);}
+.la-booking__frame iframe{display:block;width:100%;min-height:760px;border:0;}
+.la-booking__alt{margin-top:14px;font-size:var(--la-small);color:var(--la-muted);}
+@media (max-width:599px){.la-booking__frame iframe{min-height:820px;}}
+
+/* Numeric table alignment */
+.la-table th.la-num,.la-table td.la-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* Print styles */
+@media print{
+  .la-header,.la-drawer,.la-footer__theme,.la-social-row,.la-form-frame-wrap{display:none !important;}
+  .la-root{background:#FFFFFF !important;color:#000000 !important;font-size:11pt;}
+  .la-section,.la-hero,.la-page-hero{padding-block:18pt !important;background:#FFFFFF !important;color:#000000 !important;border-color:#CCCCCC !important;}
+  .la-h1,.la-h2,.la-h3,.la-hero .la-h1,.la-hero__sub,.la-hero__body{color:#000000 !important;}
+  .la-card,.la-step,.la-table-wrap{break-inside:avoid;border-color:#999999 !important;}
+}
+@media (prefers-reduced-motion:reduce){
+  .la-root *,.la-root *::before,.la-root *::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+}
+</style>
+<header class="la-root la-header" data-la-header>
+  <a class="la-skip" href="#la-main">Skip to main content</a>
+  <div class="la-container la-header__bar">
+    <a class="la-logo" href="/" aria-label="Leahy &amp; Associates" data-la-logo-wrap>
+      <span class="la-logo__mark-wrap" aria-hidden="true">
+        <img class="la-logo__mark la-logo__mark--navy" src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@1e52d9b3946ecd3ef20bbaa4f109fd7afed8ad40/assets/brand/la-mark-navy-gold.svg" alt="" width="54" height="36">
+        <img class="la-logo__mark la-logo__mark--reverse" src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@1e52d9b3946ecd3ef20bbaa4f109fd7afed8ad40/assets/brand/la-mark-white-gold.svg" alt="" width="54" height="36">
+      </span>
+    </a>
+
+    <nav class="la-nav" aria-label="Primary">
+      <ul class="la-nav__list">
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/who-we-serve">Who We Serve</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-serve" aria-label="Who We Serve menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-serve">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/who-we-serve-private-equity"><span class="la-dropdown__title">Private Equity Firms</span><span class="la-dropdown__desc">Portfolio prioritization and screening</span></a></li>
+              <li><a class="la-dropdown__link" href="/who-we-serve-portfolio-companies"><span class="la-dropdown__title">Portfolio Companies</span><span class="la-dropdown__desc">Board-ready workforce cash decisions</span></a></li>
+              <li><a class="la-dropdown__link" href="/who-we-serve-private-businesses"><span class="la-dropdown__title">Privately Held Businesses</span><span class="la-dropdown__desc">Owner-tested cash flow and downside checks</span></a></li>
+              <li><a class="la-dropdown__link" href="/cpa-partners"><span class="la-dropdown__title">CPA Partners</span><span class="la-dropdown__desc">Client-safe review and coordination</span></a></li>
+            </ul>
+            <div class="la-dropdown__foot"><a class="la-arrow-link" href="/who-we-serve">All of who we serve <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/industries">Industries</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-industries" aria-label="Industries menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown la-dropdown--wide" id="la-dd-industries">
+            <ul class="la-dropdown__grid">
+              <li class="la-dropdown__section-label">Primary sectors</li>
+              <li><a class="la-dropdown__link" href="/industries-restaurants"><span class="la-dropdown__title">Restaurants</span><span class="la-dropdown__desc">Multi-unit hospitality and QSR</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-home-healthcare"><span class="la-dropdown__title">Home Healthcare</span><span class="la-dropdown__desc">Caregiver turnover and scheduling</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-staffing"><span class="la-dropdown__title">Staffing</span><span class="la-dropdown__desc">Assignment length and payroll burden</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-manufacturing"><span class="la-dropdown__title">Manufacturing</span><span class="la-dropdown__desc">Plant shifts and overtime economics</span></a></li>
+              <li class="la-dropdown__section-label">Additional sectors</li>
+              <li><a class="la-dropdown__link" href="/industries-business-services"><span class="la-dropdown__title">Business Services</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-transportation-logistics"><span class="la-dropdown__title">Transportation &amp; Logistics</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-construction"><span class="la-dropdown__title">Construction</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-retail"><span class="la-dropdown__title">Retail</span></a></li>
+              <li><a class="la-dropdown__link" href="/industries-education"><span class="la-dropdown__title">Education</span></a></li>
+            </ul>
+            <div class="la-dropdown__foot"><a class="la-arrow-link" href="/industries">All nine industries <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/our-approach">How It Works</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-how" aria-label="How It Works menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-how">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/our-approach#value-gap"><span class="la-dropdown__title">The Value Gap</span><span class="la-dropdown__desc">Why opportunities go unowned</span></a></li>
+              <li><a class="la-dropdown__link" href="/our-approach#how-we-work"><span class="la-dropdown__title">Six-Step Method</span><span class="la-dropdown__desc">From identification to monthly close</span></a></li>
+              <li><a class="la-dropdown__link" href="/sample-cfo-review"><span class="la-dropdown__title">Sample CFO Review</span><span class="la-dropdown__desc">Proposal through first monthly close</span></a></li>
+              <li><a class="la-dropdown__link" href="/payroll-tax-review"><span class="la-dropdown__title">Payroll Tax Review</span><span class="la-dropdown__desc">Comparison worksheet and diligence questions</span></a></li>
+              <li><a class="la-dropdown__link" href="/#faq"><span class="la-dropdown__title">Questions Before a Review</span><span class="la-dropdown__desc">Common CFO, CPA and counsel checks</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/results">Results</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-results" aria-label="Results menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-results">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/results"><span class="la-dropdown__title">Measured Client Results</span><span class="la-dropdown__desc">Completed reporting periods after fees</span></a></li>
+              <li><a class="la-dropdown__link" href="/estimates"><span class="la-dropdown__title">Estimates &amp; Assumptions</span><span class="la-dropdown__desc">How screening models work and differ</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/insights">Insights</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-insights" aria-label="Insights menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-insights">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/insights"><span class="la-dropdown__title">All Insights</span><span class="la-dropdown__desc">Articles and operating notes</span></a></li>
+              <li><a class="la-dropdown__link" href="/insights#research"><span class="la-dropdown__title">Research Program</span><span class="la-dropdown__desc">Published analysis and memos</span></a></li>
+              <li><a class="la-dropdown__link" href="/healthcare-affordability"><span class="la-dropdown__title">Healthcare Affordability</span><span class="la-dropdown__desc">Employee impact and benefit questions</span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="la-nav__item" data-la-dropdown>
+          <a class="la-nav__link" href="/about">About</a>
+          <button class="la-nav__caret" type="button" aria-expanded="false" aria-controls="la-dd-about" aria-label="About menu" data-la-dropdown-toggle><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="la-dropdown" id="la-dd-about">
+            <ul class="la-dropdown__grid">
+              <li><a class="la-dropdown__link" href="/about"><span class="la-dropdown__title">About L&amp;A</span><span class="la-dropdown__desc">Firm focus and operating discipline</span></a></li>
+              <li><a class="la-dropdown__link" href="/meet-the-team"><span class="la-dropdown__title">Meet the Team</span><span class="la-dropdown__desc">Preston Leahy, Managing Partner</span></a></li>
+              <li><a class="la-dropdown__link" href="/#contact"><span class="la-dropdown__title">Contact</span><span class="la-dropdown__desc">Start with the business question</span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="la-header__right">
+      <a class="la-btn la-btn--primary la-header__cta" href="/#business-case" data-la-track="header_start_review">Start a review</a>
+      <button class="la-burger" type="button" aria-expanded="false" aria-controls="la-mobile-drawer" aria-label="Open navigation menu" data-la-drawer-open>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+</header>
+
+<div class="la-root la-drawer" id="la-mobile-drawer" hidden>
+    <div class="la-drawer__top">
+      <a class="la-logo" href="/" aria-label="Leahy &amp; Associates home">
+        <span class="la-logo__text">Leahy &amp; Associates</span>
+      </a>
+      <button class="la-drawer__close" type="button" aria-label="Close navigation menu" data-la-drawer-close>&times;</button>
+    </div>
+    <div class="la-drawer__cta">
+      <a class="la-btn la-btn--primary" style="width:100%" href="/#business-case" data-la-drawer-link>Start a review</a>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">How It Works &amp; Results</p>
+      <ul class="la-drawer__list">
+        <li><a href="/our-approach" data-la-drawer-link>Our Approach</a></li>
+        <li><a href="/sample-cfo-review" data-la-drawer-link>Sample CFO Review</a></li>
+        <li><a href="/payroll-tax-review" data-la-drawer-link>Payroll Tax Review</a></li>
+        <li><a href="/results" data-la-drawer-link>Measured Client Results</a></li>
+        <li><a href="/estimates" data-la-drawer-link>Estimates &amp; Assumptions</a></li>
+      </ul>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">Who We Serve</p>
+      <ul class="la-drawer__list">
+        <li><a href="/who-we-serve" data-la-drawer-link>Overview</a></li>
+        <li><a href="/who-we-serve-private-equity" data-la-drawer-link>Private Equity Firms</a></li>
+        <li><a href="/who-we-serve-portfolio-companies" data-la-drawer-link>Portfolio Companies</a></li>
+        <li><a href="/who-we-serve-private-businesses" data-la-drawer-link>Privately Held Businesses</a></li>
+        <li><a href="/cpa-partners" data-la-drawer-link>CPA Partners</a></li>
+      </ul>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">Industries</p>
+      <ul class="la-drawer__list">
+        <li><a href="/industries-restaurants" data-la-drawer-link>Restaurants</a></li>
+        <li><a href="/industries-home-healthcare" data-la-drawer-link>Home Healthcare</a></li>
+        <li><a href="/industries-staffing" data-la-drawer-link>Staffing</a></li>
+        <li><a href="/industries-manufacturing" data-la-drawer-link>Manufacturing</a></li>
+        <li><a href="/industries" data-la-drawer-link>All Nine Industries</a></li>
+      </ul>
+    </div>
+    <div class="la-drawer__group">
+      <p class="la-drawer__heading">Insights &amp; Firm</p>
+      <ul class="la-drawer__list">
+        <li><a href="/insights" data-la-drawer-link>Insights</a></li>
+        <li><a href="/about" data-la-drawer-link>About L&amp;A</a></li>
+        <li><a href="/meet-the-team" data-la-drawer-link>Meet the Team</a></li>
+        <li><a href="/disclosures" data-la-drawer-link>Disclosures</a></li>
+        <li><a href="/#contact" data-la-drawer-link>Contact</a></li>
+      </ul>
+    </div>
+</div>
+<main class="la-root" id="la-main" tabindex="-1">
+<section class="la-page-hero" aria-labelledby="la-estimates-h1">
+  <div class="la-container">
+    <nav aria-label="Breadcrumb">
+      <ol class="la-breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Estimates</li>
+      </ol>
+    </nav>
+    <div class="la-narrow">
+      <p class="la-eyebrow">Estimates and assumptions</p>
+      <h1 class="la-h1" id="la-estimates-h1">Which assumption would change your estimate the most?</h1>
+      <p class="la-lead">Two businesses with the same headcount can keep very different amounts. Start with who qualifies. Then check who participates, how long they stay, what fees apply and when the business will pay them.</p>
+      <div class="la-actions">
+        <a class="la-btn la-btn--primary" href="#opportunity-calculator" data-la-track="estimates_hero_calc">Estimate my savings</a>
+        <a class="la-arrow-link" href="/our-approach#how-we-work" data-la-track="estimates_stages">Review the evidence stages <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="la-section" id="assumptions" aria-labelledby="la-tell-title">
+  <div class="la-container">
+    <div class="la-narrow la-stack">
+      <p class="la-eyebrow">Separating estimates from measured results</p>
+      <h2 class="la-h2" id="la-tell-title">How much can the number tell you?</h2>
+    </div>
+    <div class="la-table-wrap">
+      <table class="la-table">
+        <thead>
+          <tr>
+            <th scope="col">Starting point</th>
+            <th scope="col">What it tells you</th>
+            <th scope="col">What comes next</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Starting point">Headcount screen</td>
+            <td data-label="What it tells you">A first estimate based on stated assumptions</td>
+            <td data-label="What comes next">Check the eligible population and pricing</td>
+          </tr>
+          <tr>
+            <td data-label="Starting point">Model using company records</td>
+            <td data-label="What it tells you">How the estimate changes with actual workforce information</td>
+            <td data-label="What comes next">Confirm the baseline, competing initiatives, fees, start date and downside case with Finance</td>
+          </tr>
+          <tr>
+            <td data-label="Starting point">Completed period</td>
+            <td data-label="What it tells you">What changed for that period under the stated measurement method</td>
+            <td data-label="What comes next">Reconcile cash timing and test whether the change can last</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="la-section la-section--alt" aria-labelledby="la-differ-title">
+  <div class="la-container">
+    <div class="la-narrow la-stack">
+      <p class="la-eyebrow">Reconciliation discipline</p>
+      <h2 class="la-h2" id="la-differ-title">Why would a proposal differ from this screen?</h2>
+      <p>Compare the same entities and months. Check whether each rate applies to every employee, each eligible employee or each participant. Ask which costs are included and whether another project already claims part of the improvement. Put each difference on a separate line until the two amounts reconcile.</p>
+      <p><a class="la-arrow-link" href="/results" data-la-track="estimates_to_results">Looking for completed reporting periods? View measured results <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="la-section la-section--alt" id="opportunity-calculator" aria-labelledby="opportunity-calculator-title">
+  <div class="la-container">
+    <div class="la-narrow la-stack">
+      <p class="la-eyebrow">Interactive tool</p>
+      <h2 class="la-h2" id="opportunity-calculator-title">Test your company assumptions</h2>
+      <p class="la-lead">Build an illustrative scenario with your own assumptions and inspect the records checklist Finance needs before putting an estimate into the operating plan.</p>
+    </div>
+    <div class="la-tool-mount" data-la-tool="company-screen" data-la-mode="scenario" data-la-intake-target="#business-case" data-la-intake-href="#business-case" data-la-assumptions-href="/estimates" data-la-single-href="/#opportunity-calculator">
+      <div class="la-tool-mount__fallback">
+        <h3 class="la-h3">Company assumptions screen</h3>
+        <p>Enter your industry, U.S. employee count and company-specific assumptions to generate a printable scenario without sharing private records.</p>
+        <p class="la-muted">Your assumptions · Illustrative scenario. Complete the assumptions to see a scenario, or review the assumptions checklist with Finance.</p>
+        <div class="la-actions" style="margin-top:8px">
+          <a class="la-btn la-btn--primary" href="#business-case">Discuss my estimate</a>
+          <a class="la-arrow-link" href="/estimates">How we calculated this <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="la-section" id="business-case" aria-label="Start a review">
+  <div class="la-container">
+    
+
+    <div class="la-tool-mount" data-la-tool="intake" data-la-default-intent="find-savings">
+      <div class="la-tool-mount__fallback">
+        <p><strong>What happens next:</strong> Preston Leahy reviews initial inquiries at Leahy &amp; Associates. Written fee terms and scope are confirmed before any commitment. <a class="la-link" href="/disclosures#fees">Read how L&amp;A is paid</a>.</p>
+        <p class="la-muted">Please keep employee names, personal details, payroll records, contracts and health information out of any inquiry. Email <a class="la-link" href="mailto:preston@leahyassociates.com">preston@leahyassociates.com</a> or call <a class="la-link" href="tel:+12149083973">214-908-3973</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="la-section la-section--alt la-section--compact" id="contact" aria-labelledby="la-contact-title">
+  <div class="la-container">
+    <div class="la-narrow la-stack">
+      <p class="la-eyebrow">Direct contact</p>
+      <h2 class="la-h2" id="la-contact-title">What are you trying to decide?</h2>
+      <p class="la-lead">We can start with the business question. No employee records are needed for an introduction.</p>
+      <div class="la-actions">
+        <a class="la-btn la-btn--primary" href="mailto:preston@leahyassociates.com" data-la-track="contact_email_preston">Email Preston</a>
+        <a class="la-btn la-btn--secondary" href="/booking" data-la-booking-link data-la-track="contact_schedule">Schedule a financial assessment</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="la-root la-footer" data-la-footer>
+  <div class="la-container">
+    <div class="la-footer__top">
+      <div class="la-footer__brand">
+        <a class="la-logo la-logo--footer" href="/" aria-label="Leahy &amp; Associates">
+          <span class="la-logo__mark-wrap" aria-hidden="true">
+            <img class="la-logo__mark" src="https://cdn.jsdelivr.net/gh/weatherfordcapital-pe/la-site-pages@1e52d9b3946ecd3ef20bbaa4f109fd7afed8ad40/assets/brand/la-mark-white-gold.svg" alt="" width="54" height="36" style="display:inline-block">
+          </span>
+          <span class="la-logo__text" style="color:#FFFFFF">Leahy &amp; Associates</span>
+        </a>
+        <p class="la-footer__desc">Workforce cash flow advisory for business owners, finance leaders and private equity firms.</p>
+        <p class="la-footer__promise">Cash Flow Without Compromise.</p>
+      </div>
+
+      <div class="la-footer__cols">
+        <nav aria-labelledby="la-f-method">
+          <h3 class="la-footer__heading" id="la-f-method">Advisory</h3>
+          <ul class="la-footer__list">
+            <li><a href="/our-approach">Our Approach</a></li>
+            <li><a href="/sample-cfo-review">Sample CFO Review</a></li>
+            <li><a href="/results">Measured Results</a></li>
+            <li><a href="/estimates">Estimates &amp; Assumptions</a></li>
+            <li><a href="/payroll-tax-review#compare">See how to evaluate a proposal</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="la-f-firm">
+          <h3 class="la-footer__heading" id="la-f-firm">Firm</h3>
+          <ul class="la-footer__list">
+            <li><a href="/who-we-serve">Who We Serve</a></li>
+            <li><a href="/industries">Industries</a></li>
+            <li><a href="/insights">Insights</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/meet-the-team">Meet the Team</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h3 class="la-footer__heading">Contact</h3>
+          <address class="la-footer__contact">
+            <span>Dallas, TX</span>
+            <a href="mailto:preston@leahyassociates.com" data-la-track="footer_email">preston@leahyassociates.com</a>
+            <a href="tel:+12149083973" data-la-track="footer_phone">214-908-3973</a>
+            <div class="la-social-row" role="group" aria-label="Leahy &amp; Associates social channels">
+              <a href="https://www.linkedin.com/company/leahyassociates" target="_blank" rel="noopener" aria-label="LinkedIn" data-la-track="footer_social_linkedin">in</a>
+              <a href="https://x.com/LeahyAssociates" target="_blank" rel="noopener" aria-label="X" data-la-track="footer_social_x">X</a>
+              <a href="https://www.youtube.com/@leahyassociates" target="_blank" rel="noopener" aria-label="YouTube" data-la-track="footer_social_youtube">YT</a>
+              <a href="https://www.instagram.com/leahyassociates" target="_blank" rel="noopener" aria-label="Instagram" data-la-track="footer_social_instagram">IG</a>
+            </div>
+          </address>
+        </div>
+      </div>
+    </div>
+
+    <div class="la-footer__bottom">
+      <div class="la-footer__theme">
+        <span>Display</span>
+        <button class="la-theme-toggle" type="button" aria-label="Switch theme" data-la-theme-toggle>
+          <span class="la-theme-toggle__opt la-theme-toggle__opt--light">Light</span>
+          <span class="la-theme-toggle__opt la-theme-toggle__opt--dark">Dark</span>
+        </button>
+      </div>
+      <p>&copy; <span data-la-year>2026</span> Leahy & Associates</p>
+      <ul class="la-footer__legal">
+        <li><a href="/disclosures">Disclosures</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var STORAGE_KEY = "la-theme";
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function currentTheme() {
+    return root.getAttribute("data-la-theme") || (media && media.matches ? "dark" : "light");
+  }
+
+  function syncThemeButtons() {
+    var t = currentTheme();
+    var next = t === "dark" ? "light" : "dark";
+    document.querySelectorAll("[data-la-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-label", "Switch to " + next + " theme");
+      btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(t) {
+    root.setAttribute("data-la-theme", t);
+    try { window.localStorage.setItem(STORAGE_KEY, t); } catch (e) {}
+    syncThemeButtons();
+  }
+
+  document.querySelectorAll("[data-la-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setTheme(currentTheme() === "dark" ? "light" : "dark");
+    });
+  });
+  syncThemeButtons();
+
+  /* Stamp data-label from <thead> headers onto <td> cells for mobile stacked-card tables */
+  function stampTableLabels(scope) {
+    (scope || document).querySelectorAll("table.la-table, [data-la-tool] table.lat-table").forEach(function (tbl) {
+      var headers = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function (th) {
+        return (th.textContent || "").replace(/s+/g, " ").trim();
+      });
+      if (!headers.length) return;
+      tbl.querySelectorAll("tbody tr").forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (cell, idx) {
+          if (cell.tagName === "TD" && headers[idx] && !cell.getAttribute("data-label")) {
+            cell.setAttribute("data-label", headers[idx]);
+          }
+        });
+      });
+    });
+  }
+  stampTableLabels(document);
+  window.__laStampTableLabels = stampTableLabels;
+  if (typeof MutationObserver !== "undefined") {
+    var mo = new MutationObserver(function () { stampTableLabels(document); });
+    document.querySelectorAll("[data-la-tool]").forEach(function (el) {
+      mo.observe(el, { childList: true, subtree: true });
+    });
+  }
+
+  /* Footer year */
+  var y = String(new Date().getFullYear());
+  document.querySelectorAll("[data-la-year]").forEach(function (el) {
+    if (Number(y) >= 2026) el.textContent = y;
+  });
+
+  /* Dropdown menus */
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll("[data-la-dropdown]"));
+  function closeAllDropdowns(except) {
+    dropdowns.forEach(function (item) {
+      if (item === except) return;
+      item.removeAttribute("data-open");
+      var btn = item.querySelector("[data-la-dropdown-toggle]");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  dropdowns.forEach(function (item) {
+    var btn = item.querySelector("[data-la-dropdown-toggle]");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = item.getAttribute("data-open") === "true";
+      closeAllDropdowns(open ? null : item);
+      if (!open) {
+        item.setAttribute("data-open", "true");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-la-dropdown]")) closeAllDropdowns(null);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeAllDropdowns(null);
+      closeDrawer();
+    }
+  });
+
+  /* Mobile drawer */
+  var drawer = document.getElementById("la-mobile-drawer");
+  var openBtn = document.querySelector("[data-la-drawer-open]");
+  var closeBtn = document.querySelector("[data-la-drawer-close]");
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.hidden = false;
+    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeDrawer() {
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true;
+    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    if (openBtn) openBtn.focus();
+  }
+  if (openBtn) openBtn.addEventListener("click", openDrawer);
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  if (drawer) {
+    drawer.querySelectorAll("[data-la-drawer-link]").forEach(function (a) {
+      a.addEventListener("click", closeDrawer);
+    });
+  }
+
+  /* Intake intent switcher + safe attribution pass-through */
+  var intake = document.querySelector("[data-la-intake]");
+  if (intake) {
+    var btns = Array.prototype.slice.call(intake.querySelectorAll("[data-la-intent-btn]"));
+    var notes = Array.prototype.slice.call(intake.querySelectorAll("[data-la-intent-note]"));
+    function selectIntent(intent) {
+      intake.setAttribute("data-la-active-intent", intent);
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-la-intent-btn") === intent ? "true" : "false");
+      });
+      notes.forEach(function (n) {
+        n.hidden = n.getAttribute("data-la-intent-note") !== intent;
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        selectIntent(b.getAttribute("data-la-intent-btn"));
+      });
+    });
+    window.addEventListener("la:select-intent", function (ev) {
+      if (ev && ev.detail && ev.detail.intent) selectIntent(ev.detail.intent);
+    });
+
+    /* Preserve inbound utm_* and asset_id on HighLevel iframe without adding PII or headcount to analytics */
+    var ifr = intake.querySelector("[data-la-intake-iframe]");
+    if (ifr) {
+      try {
+        var pageParams = new URLSearchParams(window.location.search);
+        var forward = new URLSearchParams();
+        ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","asset_id","intent","industry"].forEach(function (k) {
+          var v = pageParams.get(k);
+          if (v) forward.set(k, v);
+        });
+        if (forward.toString()) {
+          ifr.src = ifr.src.split("?")[0] + "?" + forward.toString();
+        }
+      } catch (e) {}
+    }
+  }
+
+  /* Privacy-safe analytics hooks (never send headcount, dollar amounts, PII or free text) */
+  function pushEvent(name, data) {
+    var payload = Object.assign({ event: name, la_page: window.location.pathname }, data || {});
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+    if (typeof window.gtag === "function") window.gtag("event", name, data || {});
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("[data-la-track]");
+    if (!el) return;
+    pushEvent("la_cta_click", { la_cta: el.getAttribute("data-la-track") });
+  });
+
+  /* HighLevel form lead tracking (supports both static and dynamically mounted intake iframes) */
+  if (!window.__laHlLeadTracking) {
+    window.__laHlLeadTracking = true;
+    var leadSent = false;
+    var bookSent = false;
+    window.addEventListener("message", function (e) {
+      var ok = false;
+      try { ok = /(^|.)leadconnectorhq.com$|(^|.)msgsndr.com$|(^|.)monolithic.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
+      if (!ok) return;
+      var m = e.data;
+      if (typeof m === "string") {
+        if (m.charAt(0) !== "[") return;
+        try { m = JSON.parse(m); } catch (x) { return; }
+      }
+      if (!Array.isArray(m)) return;
+
+      var bookIfr = document.getElementById("la-booking-frame");
+      if (!bookSent && bookIfr && e.source === bookIfr.contentWindow && m[0] === "msgsndr-booking-complete") {
+        bookSent = true;
+        pushEvent("generate_lead", { form_id: "aB8n61kunls7nQjt4kBN", la_cta: "discovery_call_booking", la_page: window.location.pathname });
+        return;
+      }
+
+      if (!leadSent && m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H") {
+        leadSent = true;
+        var p = { form_id: "BRcYtxTQ9Yg0ahmw8mEM", form_name: "LA Lead Intake", lead_source: "hl_intake_iframe", la_page: window.location.pathname };
+        pushEvent("generate_lead", p);
+        pushEvent("form_submit", p);
+      }
+    });
+  }
+})();
+</script>
+<style id="la-tools-styles">
+/*!
+ * L&A Financial Tools - Brand Stylesheet (v1.0.0)
+ * Brand palette: Navy #03213D, Brushed Gold #E39D16.
+ * Accessible WCAG 2.2 AA in light and dark themes, 320px-1440px responsive, print-ready.
+ */
+
+[data-la-tool] {
+  --lat-navy: #03213D;
+  --lat-navy-mid: #0C3257;
+  --lat-gold: #E39D16;
+  --lat-gold-text: #8A5D00;
+  --lat-bg: #FFFFFF;
+  --lat-surface: #F7F8FA;
+  --lat-surface-strong: #EEF1F5;
+  --lat-border: #C9D2DC;
+  --lat-border-strong: #8A99AA;
+  --lat-text: #102438;
+  --lat-muted: #46576B;
+  --lat-danger: #A61B1B;
+  --lat-danger-bg: #FDF2F2;
+  --lat-success: #145A32;
+  --lat-success-bg: #EEF8F1;
+  --lat-warn-bg: #FEF7E6;
+  --lat-warn-text: #7A4F00;
+  --lat-focus: #E39D16;
+  --lat-radius: 8px;
+  --lat-font-sans: var(--la-font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --lat-font-display: var(--la-font-display, "Georgia", "Times New Roman", serif);
+
+  box-sizing: border-box;
+  font-family: var(--lat-font-sans);
+  color: var(--lat-text);
+  background: var(--lat-bg);
+  line-height: 1.5;
+  font-size: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+[data-la-tool] *,
+[data-la-tool] *::before,
+[data-la-tool] *::after {
+  box-sizing: border-box;
+}
+
+/* Dark theme support: data-la-theme="dark", data-theme="dark", or system prefers-color-scheme */
+:root[data-la-theme="dark"] [data-la-tool],
+:root[data-theme="dark"]:not([data-la-theme="light"]) [data-la-tool] {
+  --lat-bg: #071628;
+  --lat-surface: #0D223B;
+  --lat-surface-strong: #132E4F;
+  --lat-border: #274466;
+  --lat-border-strong: #4A6D94;
+  --lat-text: #F3F5F8;
+  --lat-muted: #B6C3D2;
+  --lat-gold-text: #F4BA49;
+  --lat-danger: #FF8A8A;
+  --lat-danger-bg: #361419;
+  --lat-success: #6EE7A0;
+  --lat-success-bg: #103221;
+  --lat-warn-bg: #33260C;
+  --lat-warn-text: #F6C453;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-la-theme="light"]):not([data-theme="light"]) [data-la-tool] {
+    --lat-bg: #071628;
+    --lat-surface: #0D223B;
+    --lat-surface-strong: #132E4F;
+    --lat-border: #274466;
+    --lat-border-strong: #4A6D94;
+    --lat-text: #F3F5F8;
+    --lat-muted: #B6C3D2;
+    --lat-gold-text: #F4BA49;
+    --lat-danger: #FF8A8A;
+    --lat-danger-bg: #361419;
+    --lat-success: #6EE7A0;
+    --lat-success-bg: #103221;
+    --lat-warn-bg: #33260C;
+    --lat-warn-text: #F6C453;
+  }
+}
+
+.lat-card {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--lat-bg);
+  border: 1px solid var(--lat-border);
+  border-top: 3px solid var(--lat-gold);
+  border-radius: var(--lat-radius);
+  padding: 24px;
+}
+
+.lat-header {
+  margin-bottom: 20px;
+}
+
+.lat-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lat-gold-text);
+}
+
+.lat-title {
+  margin: 0 0 8px;
+  font-family: var(--lat-font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--lat-text);
+}
+
+.lat-lead {
+  margin: 0;
+  font-size: 0.975rem;
+  color: var(--lat-muted);
+  max-width: 68ch;
+}
+
+.lat-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--lat-warn-bg);
+  color: var(--lat-warn-text);
+  border: 1px solid var(--lat-gold);
+  margin-bottom: 12px;
+}
+
+.lat-badge--navy {
+  background: var(--lat-navy);
+  color: #FFFFFF;
+  border-color: var(--lat-gold);
+}
+
+/* Form layout */
+.lat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lat-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lat-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lat-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lat-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lat-text);
+}
+
+.lat-hint {
+  font-size: 0.8125rem;
+  color: var(--lat-muted);
+  margin: 0;
+}
+
+.lat-input,
+.lat-select,
+.lat-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--lat-border-strong);
+  border-radius: 6px;
+  background: var(--lat-bg);
+  color: var(--lat-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.lat-textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.lat-input:focus-visible,
+.lat-select:focus-visible,
+.lat-textarea:focus-visible,
+.lat-btn:focus-visible,
+.lat-link:focus-visible,
+.lat-tab:focus-visible {
+  outline: 3px solid var(--lat-focus);
+  outline-offset: 2px;
+}
+
+.lat-field--error .lat-input,
+.lat-field--error .lat-select {
+  border-color: var(--lat-danger);
+  background: var(--lat-danger-bg);
+}
+
+.lat-error {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--lat-danger);
+}
+
+/* Buttons */
+.lat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.lat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lat-btn--primary {
+  background: var(--lat-navy);
+  color: #FFFFFF;
+  border-color: var(--lat-navy);
+}
+
+.lat-btn--primary:hover {
+  background: var(--lat-navy-mid);
+}
+
+:root[data-la-theme="dark"] [data-la-tool] .lat-btn--primary,
+:root[data-theme="dark"]:not([data-la-theme="light"]) [data-la-tool] .lat-btn--primary {
+  background: var(--lat-gold);
+  color: #03213D;
+  border-color: var(--lat-gold);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-la-theme="light"]):not([data-theme="light"]) [data-la-tool] .lat-btn--primary {
+    background: var(--lat-gold);
+    color: #03213D;
+    border-color: var(--lat-gold);
+  }
+}
+
+.lat-btn--secondary {
+  background: var(--lat-surface);
+  color: var(--lat-text);
+  border-color: var(--lat-border-strong);
+}
+
+.lat-btn--secondary:hover {
+  background: var(--lat-surface-strong);
+}
+
+.lat-btn--ghost {
+  background: transparent;
+  color: var(--lat-text);
+  border-color: var(--lat-border);
+}
+
+.lat-btn--ghost:hover {
+  background: var(--lat-surface);
+}
+
+.lat-btn--sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.lat-link {
+  color: var(--lat-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:root[data-la-theme="dark"] [data-la-tool] .lat-link,
+:root[data-theme="dark"]:not([data-la-theme="light"]) [data-la-tool] .lat-link {
+  color: #F4BA49;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-la-theme="light"]):not([data-theme="light"]) [data-la-tool] .lat-link {
+    color: #F4BA49;
+  }
+}
+
+/* Output panel */
+.lat-output {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: var(--lat-radius);
+  background: var(--lat-navy);
+  color: #FFFFFF;
+  border-left: 4px solid var(--lat-gold);
+}
+
+.lat-output__heading {
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #F6C453;
+}
+
+.lat-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.lat-kpi {
+  min-width: 0;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+}
+
+.lat-kpi dt {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  color: #D5E0EC;
+}
+
+.lat-kpi dd {
+  margin: 0;
+  font-family: var(--lat-font-display);
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.lat-kpi--accent dd {
+  color: #F6C453;
+}
+
+.lat-output__meta {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: #D5E0EC;
+}
+
+.lat-empty {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: var(--lat-radius);
+  background: var(--lat-surface);
+  border: 1px dashed var(--lat-border-strong);
+}
+
+.lat-empty__title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--lat-text);
+}
+
+.lat-checklist {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  color: var(--lat-muted);
+}
+
+.lat-checklist li {
+  margin-bottom: 4px;
+}
+
+/* Tables */
+.lat-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--lat-border);
+  border-radius: 6px;
+  margin-top: 14px;
+}
+
+.lat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lat-table th,
+.lat-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--lat-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lat-table thead th {
+  background: var(--lat-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.lat-table tbody tr:nth-child(even) {
+  background: var(--lat-surface);
+}
+
+.lat-table tfoot th,
+.lat-table tfoot td {
+  background: var(--lat-surface-strong);
+  font-weight: 700;
+  border-top: 2px solid var(--lat-navy);
+}
+
+.lat-num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.lat-neg {
+  color: var(--lat-danger);
+  font-weight: 600;
+}
+
+.lat-pos {
+  color: var(--lat-success);
+  font-weight: 600;
+}
+
+.lat-flag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--lat-warn-bg);
+  color: var(--lat-warn-text);
+  border: 1px solid var(--lat-gold);
+}
+
+/* Tabs */
+.lat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--lat-border);
+  padding-bottom: 10px;
+}
+
+.lat-tab {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--lat-border-strong);
+  background: var(--lat-surface);
+  color: var(--lat-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lat-tab[aria-selected="true"] {
+  background: var(--lat-navy);
+  color: #FFFFFF;
+  border-color: var(--lat-navy);
+}
+
+:root[data-la-theme="dark"] [data-la-tool] .lat-tab[aria-selected="true"],
+:root[data-theme="dark"]:not([data-la-theme="light"]) [data-la-tool] .lat-tab[aria-selected="true"] {
+  background: var(--lat-gold);
+  color: #03213D;
+  border-color: var(--lat-gold);
+}
+
+.lat-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--lat-surface);
+  border-left: 3px solid var(--lat-gold);
+  font-size: 0.85rem;
+  color: var(--lat-muted);
+}
+
+.lat-note strong {
+  color: var(--lat-text);
+}
+
+.lat-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lat-section-divider {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--lat-border);
+}
+
+.lat-subhead {
+  margin: 18px 0 8px;
+  font-family: var(--lat-font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--lat-text);
+}
+
+.lat-print-meta,
+.lat-print-only {
+  display: none;
+}
+.lat-print-meta {
+  font-size: 0.8rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 900px) {
+  .lat-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lat-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .lat-card {
+    padding: 16px;
+  }
+  .lat-grid,
+  .lat-grid--3,
+  .lat-grid--4,
+  .lat-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lat-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lat-btn {
+    width: 100%;
+  }
+  .lat-btn--sm {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-la-tool] * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  @page {
+    margin: 0.45in;
+  }
+  body.la-printing-scoped > :not(.la-print-ancestor):not(.la-print-active),
+  body.la-printing-scoped .la-print-ancestor > :not(.la-print-ancestor):not(.la-print-active) {
+    display: none !important;
+  }
+  body.la-printing-scoped .la-print-ancestor {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  body.la-printing-scoped .la-print-active {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+  iframe,
+  .la-header,
+  .la-footer,
+  .la-drawer,
+  .lat-no-print,
+  .lat-tabs,
+  [data-la-tool="intake"] {
+    display: none !important;
+  }
+  [data-la-tool] {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+  }
+  .lat-input,
+  .lat-select,
+  .lat-input--sm {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+  .lat-print-meta {
+    display: block !important;
+    margin-bottom: 8px !important;
+  }
+  .lat-output {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1.5px solid #03213D !important;
+    padding: 12px !important;
+  }
+  .lat-output__heading,
+  .lat-kpi dt,
+  .lat-kpi dd,
+  .lat-output__meta {
+    color: #000000 !important;
+  }
+  .lat-table-wrap {
+    overflow: visible !important;
+    border: 1px solid #666 !important;
+    margin-top: 8px !important;
+  }
+  .lat-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 8.5pt !important;
+    border-collapse: collapse !important;
+  }
+  .lat-table th,
+  .lat-table td {
+    padding: 4px 5px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+  .lat-table thead th {
+    background: #03213D !important;
+    color: #FFFFFF !important;
+    font-size: 8pt !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .lat-num {
+    white-space: normal !important;
+  }
+  .lat-screen-only {
+    display: none !important;
+  }
+  .lat-print-only {
+    display: block !important;
+  }
+  .lat-print-cards {
+    display: block !important;
+    margin-top: 8px !important;
+  }
+  .lat-pcard {
+    border: 1px solid #9FB0C2 !important;
+    border-radius: 4px !important;
+    margin-bottom: 10px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    background: #FFFFFF !important;
+  }
+  .lat-pcard__head {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    padding: 6px 9px !important;
+    background: #F1F5F9 !important;
+    border-bottom: 1.5px solid #03213D !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .lat-pcard__title {
+    font-size: 10.5pt !important;
+    font-weight: 700 !important;
+    color: #03213D !important;
+  }
+  .lat-pcard__meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    font-size: 8.5pt !important;
+    color: #1F2937 !important;
+  }
+  .lat-pcard__grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px 10px !important;
+    margin: 0 !important;
+    padding: 7px 9px !important;
+    border-bottom: 1px solid #DCE3EC !important;
+  }
+  .lat-pcard__cell dt {
+    margin: 0 0 2px !important;
+    font-size: 8pt !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    line-height: 1.2 !important;
+  }
+  .lat-pcard__cell dd {
+    margin: 0 !important;
+    font-size: 9pt !important;
+    color: #0F172A !important;
+    line-height: 1.25 !important;
+    font-variant-numeric: tabular-nums !important;
+    word-break: break-word !important;
+  }
+  .lat-pcard__strong {
+    font-weight: 700 !important;
+  }
+  .lat-pcard__notes {
+    padding: 6px 9px 7px !important;
+    font-size: 8.5pt !important;
+    line-height: 1.35 !important;
+    color: #0F172A !important;
+  }
+  .lat-pcard__note + .lat-pcard__note {
+    margin-top: 4px !important;
+  }
+  .lat-pcard__note-label {
+    font-weight: 700 !important;
+    color: #03213D !important;
+  }
+  .lat-table tr {
+    break-inside: avoid;
+  }
+}
+
+</style>
+<script id="la-tools-bundle">
+
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.LAMath = factory();
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  var SCALE_DIGITS = 8;
+  var SCALE = 100000000n; // 10^8
+  var REVISION_DATE = "2026-12-28";
+
+  
+  function parseDecimal(val) {
+    if (val === null || val === undefined || val === "") return null;
+    if (typeof val === "bigint") return val;
+    var s = String(val).trim();
+    if (!s) return null;
+
+    var neg = false;
+    if (s.startsWith("(") && s.endsWith(")")) {
+      neg = true;
+      s = s.slice(1, -1).trim();
+    }
+    s = s.replace(/[$,\s]/g, "");
+    if (s.startsWith("+")) s = s.slice(1);
+    else if (s.startsWith("-")) {
+      neg = !neg;
+      s = s.slice(1);
+    }
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    var parts = s.split(".");
+    var intPart = BigInt(parts[0]);
+    var fracStr = (parts[1] || "").slice(0, SCALE_DIGITS).padEnd(SCALE_DIGITS, "0");
+    var fracPart = BigInt(fracStr);
+
+    if (parts[1] && parts[1].length > SCALE_DIGITS && Number(parts[1][SCALE_DIGITS]) >= 5) {
+      fracPart += 1n;
+    }
+    var scaled = intPart * SCALE + fracPart;
+    return neg ? -scaled : scaled;
+  }
+
+  function isValidScaled(v) {
+    return typeof v === "bigint";
+  }
+
+  function dAdd(a, b) {
+    return a + b;
+  }
+
+  function dSub(a, b) {
+    return a - b;
+  }
+
+  function dMul(a, b) {
+
+    var prod = a * b;
+    var sign = prod < 0n ? -1n : 1n;
+    var abs = prod < 0n ? -prod : prod;
+    var q = abs / SCALE;
+    var r = abs % SCALE;
+    if (r * 2n >= SCALE) q += 1n;
+    return sign * q;
+  }
+
+  function dDiv(a, b) {
+    if (b === 0n) return NaN;
+    var num = a * SCALE;
+    var sign = (num < 0n) !== (b < 0n) ? -1n : 1n;
+    var absNum = num < 0n ? -num : num;
+    var absDen = b < 0n ? -b : b;
+    var q = absNum / absDen;
+    var r = absNum % absDen;
+    if (r * 2n >= absDen) q += 1n;
+    return sign * q;
+  }
+
+  function pow10(n) {
+    var r = 1n;
+    for (var i = 0; i < n; i++) r *= 10n;
+    return r;
+  }
+
+  
+  function roundToString(scaled, decimals) {
+    if (typeof decimals !== "number") decimals = 2;
+    var sign = scaled < 0n ? "-" : "";
+    var abs = scaled < 0n ? -scaled : scaled;
+    var drop = SCALE_DIGITS - decimals;
+    var rounded;
+    if (drop > 0) {
+      var factor = pow10(drop);
+      var q = abs / factor;
+      var r = abs % factor;
+      if (r * 2n >= factor) q += 1n;
+      rounded = q;
+    } else if (drop < 0) {
+      rounded = abs * pow10(-drop);
+    } else {
+      rounded = abs;
+    }
+    if (rounded === 0n) sign = "";
+    var str = rounded.toString();
+    if (decimals === 0) return sign + str;
+    if (str.length <= decimals) {
+      str = str.padStart(decimals + 1, "0");
+    }
+    var intStr = str.slice(0, str.length - decimals);
+    var fracStr = str.slice(str.length - decimals);
+    return sign + intStr + "." + fracStr;
+  }
+
+  function toNumber(scaled) {
+    if (typeof scaled !== "bigint") return NaN;
+    return Number(roundToString(scaled, SCALE_DIGITS));
+  }
+
+  function addCommas(intStr) {
+    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  
+  function formatCurrency(scaled, options) {
+    if (typeof scaled !== "bigint") return "Needs input";
+    var opts = options || {};
+    var decimals = typeof opts.decimals === "number" ? opts.decimals : 2;
+    var raw = roundToString(scaled, decimals);
+    var neg = raw.startsWith("-");
+    var body = neg ? raw.slice(1) : raw;
+    var parts = body.split(".");
+    var formatted = "$" + addCommas(parts[0]) + (parts[1] !== undefined ? "." + parts[1] : "");
+    if (neg) {
+      return opts.accounting ? "(" + formatted + ")" : "-" + formatted;
+    }
+    if (opts.showPlus && scaled > 0n) {
+      return "+" + formatted;
+    }
+    return formatted;
+  }
+
+  function formatNumber(scaled, decimals) {
+    if (typeof scaled !== "bigint") return "Needs input";
+    var d = typeof decimals === "number" ? decimals : 0;
+    var raw = roundToString(scaled, d);
+    var neg = raw.startsWith("-");
+    var body = neg ? raw.slice(1) : raw;
+    var parts = body.split(".");
+    var formatted = addCommas(parts[0]) + (parts[1] !== undefined ? "." + parts[1] : "");
+    return neg ? "-" + formatted : formatted;
+  }
+
+  
+  function parseWholeCount(val, allowZero) {
+    if (val === null || val === undefined || val === "") {
+      return { ok: false, missing: true, error: "Enter the number of U.S. employees as a whole number greater than zero." };
+    }
+    var s = String(val).trim().replace(/,/g, "");
+    if (!/^\d+$/.test(s)) {
+      return { ok: false, missing: false, error: "Enter the number of U.S. employees as a whole number greater than zero." };
+    }
+    var n = BigInt(s);
+    if (!allowZero && n <= 0n) {
+      return { ok: false, missing: false, error: "Enter the number of U.S. employees as a whole number greater than zero." };
+    }
+    if (n > 9999999n) {
+      return { ok: false, missing: false, error: "Enter a U.S. employee count of 9,999,999 or fewer." };
+    }
+    return { ok: true, value: n * SCALE, intValue: Number(n) };
+  }
+
+  
+  function parsePercent(val, label) {
+    if (val === null || val === undefined || val === "") {
+      return { ok: false, missing: true, error: (label || "Rate") + " is required." };
+    }
+    var s = String(val).trim().replace(/%$/g, "");
+    var d = parseDecimal(s);
+    if (!isValidScaled(d)) {
+      return { ok: false, missing: false, error: (label || "Rate") + " must be a valid percentage between 0% and 100%." };
+    }
+    if (d < 0n || d > 100n * SCALE) {
+      return { ok: false, missing: false, error: (label || "Rate") + " must be between 0% and 100%." };
+    }
+    return { ok: true, percent: d, share: dDiv(d, 100n * SCALE) };
+  }
+
+  
+  function parseMoney(val, label, allowNegative) {
+    if (val === null || val === undefined || val === "") {
+      return { ok: false, missing: true, error: (label || "Amount") + " is required." };
+    }
+    var d = parseDecimal(val);
+    if (!isValidScaled(d)) {
+      return { ok: false, missing: false, error: (label || "Amount") + " must be a valid dollar amount." };
+    }
+    if (!allowNegative && d < 0n) {
+      return { ok: false, missing: false, error: (label || "Amount") + " cannot be negative." };
+    }
+    return { ok: true, value: d };
+  }
+
+  
+  function calculateCompanyScreen(input) {
+    var errors = [];
+    var missing = false;
+
+    var emp = parseWholeCount(input.employees, false);
+    if (!emp.ok) {
+      if (emp.missing) missing = true;
+      errors.push({ field: "employees", message: emp.error });
+    }
+
+    var elig = parsePercent(input.eligiblePct, "Eligible share");
+    if (!elig.ok) {
+      if (elig.missing) missing = true;
+      errors.push({ field: "eligiblePct", message: elig.error });
+    }
+
+    var part = parsePercent(input.participationPct, "Participation rate");
+    if (!part.ok) {
+      if (part.missing) missing = true;
+      errors.push({ field: "participationPct", message: part.error });
+    }
+
+    var rate = parseMoney(input.annualNetPerParticipant, "Annual net savings per participant", true);
+    if (!rate.ok) {
+      if (rate.missing) missing = true;
+      errors.push({ field: "annualNetPerParticipant", message: rate.error });
+    }
+
+    var fixed = 0n;
+    if (input.fixedCosts !== undefined && input.fixedCosts !== null && input.fixedCosts !== "") {
+      var fx = parseMoney(input.fixedCosts, "Fixed costs", false);
+      if (!fx.ok) {
+        errors.push({ field: "fixedCosts", message: fx.error });
+      } else {
+        fixed = fx.value;
+      }
+    }
+
+    if (errors.length > 0) {
+      return { ok: false, missing: missing, errors: errors };
+    }
+
+    var eligibleCount = dMul(emp.value, elig.share);
+    var participants = dMul(eligibleCount, part.share);
+
+    var annualBeforeFixed = dMul(participants, rate.value);
+    var annual = dSub(annualBeforeFixed, fixed);
+    var monthly = dDiv(annual, 12n * SCALE);
+
+    return {
+      ok: true,
+      missing: false,
+      errors: [],
+      employees: emp.intValue,
+      eligibleCount: eligibleCount,
+      participants: participants,
+      annualBeforeFixed: annualBeforeFixed,
+      fixedCosts: fixed,
+      annual: annual,
+      monthly: monthly,
+      display: {
+        employees: formatNumber(emp.value, 0),
+        participantsExact: roundToString(participants, 3).replace(/\.?0+$/, ""),
+        participantsWhole: formatNumber(participants, 0),
+        annualExact: formatCurrency(annual, { decimals: 2 }),
+        annualWhole: formatCurrency(annual, { decimals: 0 }),
+        monthlyExact: formatCurrency(monthly, { decimals: 2 }),
+        monthlyWhole: formatCurrency(monthly, { decimals: 0 })
+      }
+    };
+  }
+
+  
+  function calculateEnrolledDirect(input) {
+    var elig = parseWholeCount(input.eligibleCount, true);
+    var enrolled = parseWholeCount(input.enrolledCount, true);
+    var rate = parseMoney(input.annualNetPerParticipant, "Annual net savings per participant", true);
+    var fixed = 0n;
+    if (input.fixedCosts !== undefined && input.fixedCosts !== null && input.fixedCosts !== "") {
+      var fx = parseMoney(input.fixedCosts, "Fixed costs", false);
+      if (!fx.ok) return { ok: false, errors: [{ field: "fixedCosts", message: fx.error }] };
+      fixed = fx.value;
+    }
+    var errors = [];
+    if (!elig.ok) errors.push({ field: "eligibleCount", message: elig.error });
+    if (!enrolled.ok) errors.push({ field: "enrolledCount", message: enrolled.error });
+    if (!rate.ok) errors.push({ field: "annualNetPerParticipant", message: rate.error });
+    if (elig.ok && enrolled.ok && enrolled.value > elig.value) {
+      errors.push({ field: "enrolledCount", message: "Enrolled participants cannot exceed the eligible base." });
+    }
+    if (errors.length > 0) return { ok: false, errors: errors };
+
+    var grossParticipantBenefit = dMul(enrolled.value, rate.value);
+    var annual = dSub(grossParticipantBenefit, fixed);
+    var monthly = dDiv(annual, 12n * SCALE);
+    return {
+      ok: true,
+      eligibleCount: elig.intValue,
+      enrolledCount: enrolled.intValue,
+      grossParticipantBenefit: grossParticipantBenefit,
+      fixedCosts: fixed,
+      annual: annual,
+      monthly: monthly,
+      display: {
+        annualExact: formatCurrency(annual, { decimals: 2 }),
+        annualWhole: formatCurrency(annual, { decimals: 0 }),
+        monthlyExact: formatCurrency(monthly, { decimals: 2 })
+      }
+    };
+  }
+
+  
+  function calculateSponsorScreen(rows, assumptions) {
+    var results = [];
+    var totalEmployees = 0;
+    var totalAnnual = 0n;
+    var totalParticipants = 0n;
+    var validCount = 0;
+
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var hasEmp = row.employees !== undefined && row.employees !== null && String(row.employees).trim() !== "";
+      if (!hasEmp) {
+        results.push({ id: row.id, label: row.label || "", ok: false, missing: true, employees: null, annual: null, participants: null });
+        continue;
+      }
+      var calc = calculateCompanyScreen({
+        employees: row.employees,
+        eligiblePct: assumptions.eligiblePct,
+        participationPct: assumptions.participationPct,
+        annualNetPerParticipant: assumptions.annualNetPerParticipant
+      });
+      if (calc.ok) {
+        validCount++;
+        totalEmployees += calc.employees;
+        totalAnnual = dAdd(totalAnnual, calc.annual);
+        totalParticipants = dAdd(totalParticipants, calc.participants);
+        results.push({
+          id: row.id,
+          label: row.label || "",
+          ok: true,
+          missing: false,
+          employees: calc.employees,
+          participants: calc.participants,
+          annual: calc.annual,
+          monthly: calc.monthly,
+          display: calc.display
+        });
+      } else {
+        results.push({
+          id: row.id,
+          label: row.label || "",
+          ok: false,
+          missing: calc.missing,
+          errors: calc.errors,
+          employees: null,
+          annual: null,
+          participants: null
+        });
+      }
+    }
+
+    return {
+      rows: results,
+      validCount: validCount,
+      totalEmployees: totalEmployees,
+      totalParticipants: totalParticipants,
+      totalAnnual: totalAnnual,
+      totalMonthly: dDiv(totalAnnual, 12n * SCALE),
+      display: {
+        totalEmployees: formatNumber(BigInt(totalEmployees) * SCALE, 0),
+        totalAnnualExact: formatCurrency(totalAnnual, { decimals: 2 }),
+        totalAnnualWhole: formatCurrency(totalAnnual, { decimals: 0 }),
+        totalMonthlyExact: formatCurrency(dDiv(totalAnnual, 12n * SCALE), { decimals: 2 })
+      }
+    };
+  }
+
+  
+  function calculatePriorityRow(row) {
+    var gross = parseDecimal(row.grossBenefit);
+    var costs = parseDecimal(row.feesAndSetup);
+    var overlap = parseDecimal(row.budgetOverlap);
+    var finHours = parseDecimal(row.financeHours);
+    var opHours = parseDecimal(row.operatingHours);
+
+    var netAfterCosts = null;
+    var incrementalCash = null;
+    if (isValidScaled(gross) && isValidScaled(costs)) {
+      netAfterCosts = dSub(gross, costs);
+      if (isValidScaled(overlap)) {
+        incrementalCash = dSub(netAfterCosts, overlap);
+      }
+    }
+
+    var cashPerFinanceHour = null;
+    var cashPerFinanceHourDisplay = "Needs input";
+    if (isValidScaled(incrementalCash) && isValidScaled(finHours) && finHours > 0n) {
+      cashPerFinanceHour = dDiv(incrementalCash, finHours);
+      cashPerFinanceHourDisplay = formatCurrency(cashPerFinanceHour, { decimals: 0 }) + "/hr";
+    }
+
+    var hasOpenIssues = Boolean(row.openIssues && String(row.openIssues).trim().length > 0);
+    var hasEmployeeIssues = Boolean(row.employeeImplications && /unresolved|open|issue|risk|pending/i.test(String(row.employeeImplications)));
+
+    return {
+      gross: isValidScaled(gross) ? gross : null,
+      costs: isValidScaled(costs) ? costs : null,
+      overlap: isValidScaled(overlap) ? overlap : null,
+      netAfterCosts: netAfterCosts,
+      incrementalCash: incrementalCash,
+      financeHours: isValidScaled(finHours) && finHours > 0n ? finHours : null,
+      operatingHours: isValidScaled(opHours) && opHours >= 0n ? opHours : null,
+      cashPerFinanceHour: cashPerFinanceHour,
+      flagged: hasOpenIssues || hasEmployeeIssues,
+      display: {
+        netAfterCosts: isValidScaled(netAfterCosts) ? formatCurrency(netAfterCosts, { decimals: 0, accounting: true }) : "Needs input",
+        incrementalCash: isValidScaled(incrementalCash) ? formatCurrency(incrementalCash, { decimals: 0, accounting: true }) : "Needs input",
+        incrementalCashExact: isValidScaled(incrementalCash) ? formatCurrency(incrementalCash, { decimals: 2 }) : "Needs input",
+        cashPerFinanceHour: cashPerFinanceHourDisplay,
+        cashPerFinanceHourExact: isValidScaled(cashPerFinanceHour) ? formatCurrency(cashPerFinanceHour, { decimals: 2 }) : "Needs input"
+      }
+    };
+  }
+
+  
+  function calculateProposalOption(opt, budgetTargetVal) {
+    var budget = parseDecimal(budgetTargetVal);
+    var p = parseDecimal(opt.participants);
+    var g = parseDecimal(opt.grossPerParticipant);
+    var f = parseDecimal(opt.feePerParticipant);
+    var setup = opt.setupCost !== undefined && opt.setupCost !== "" ? parseDecimal(opt.setupCost) : 0n;
+
+    if (!isValidScaled(p) || !isValidScaled(g) || !isValidScaled(f) || !isValidScaled(setup)) {
+      return { ok: false };
+    }
+    var netPerParticipant = dSub(g, f);
+    var grossTotal = dMul(p, g);
+    var feeTotal = dMul(p, f);
+    var netBeforeSetup = dSub(grossTotal, feeTotal);
+    var netAfterSetup = dSub(netBeforeSetup, setup);
+    var vsBudget = isValidScaled(budget) ? dSub(netAfterSetup, budget) : null;
+
+    return {
+      ok: true,
+      participants: p,
+      grossPerParticipant: g,
+      feePerParticipant: f,
+      netPerParticipant: netPerParticipant,
+      grossTotal: grossTotal,
+      feeTotal: feeTotal,
+      setupCost: setup,
+      netBeforeSetup: netBeforeSetup,
+      netAfterSetup: netAfterSetup,
+      vsBudget: vsBudget,
+      display: {
+        grossTotal: formatCurrency(grossTotal, { decimals: 0, accounting: true }),
+        feeTotal: formatCurrency(feeTotal, { decimals: 0, accounting: true }),
+        netBeforeSetup: formatCurrency(netBeforeSetup, { decimals: 0, accounting: true }),
+        netAfterSetup: formatCurrency(netAfterSetup, { decimals: 0, accounting: true }),
+        vsBudget: isValidScaled(vsBudget) ? formatCurrency(vsBudget, { decimals: 0, accounting: true }) : "Needs input"
+      }
+    };
+  }
+
+  
+  function calculateFirstClose(approved, actual, budgetTargetVal, rolloutThresholdVal) {
+    var app = calculateProposalOption(approved, budgetTargetVal);
+    var act = calculateProposalOption(actual, budgetTargetVal);
+    if (!app.ok || !act.ok) return { ok: false };
+
+    var budget = parseDecimal(budgetTargetVal);
+    var threshold = parseDecimal(rolloutThresholdVal);
+
+    var partDiff = dSub(act.participants, app.participants);
+    var grossRateDiff = dSub(act.grossPerParticipant, app.grossPerParticipant);
+    var feeRateDiff = dSub(act.feePerParticipant, app.feePerParticipant);
+    var grossTotalDiff = dSub(act.grossTotal, app.grossTotal);
+    var feeTotalDiff = dSub(act.feeTotal, app.feeTotal);
+    var netBeforeSetupDiff = dSub(act.netBeforeSetup, app.netBeforeSetup);
+    var setupDiff = dSub(act.setupCost, app.setupCost);
+    var projectVariance = dSub(act.netAfterSetup, app.netAfterSetup);
+    var budgetVariance = isValidScaled(budget) ? dSub(act.netAfterSetup, budget) : null;
+
+
+    var varParticipation = dMul(partDiff, app.netPerParticipant);
+
+    var netRateDiff = dSub(grossRateDiff, feeRateDiff);
+    var varRate = dMul(act.participants, netRateDiff);
+
+    var varSetup = -setupDiff;
+    var varSum = dAdd(dAdd(varParticipation, varRate), varSetup);
+
+    var rollout = null;
+    if (isValidScaled(threshold)) {
+      var gapToThreshold = dSub(act.netBeforeSetup, threshold);
+      var requiredParticipants = act.netPerParticipant > 0n ? dDiv(threshold, act.netPerParticipant) : null;
+      var additionalParticipantsNeeded = isValidScaled(requiredParticipants) ? dSub(requiredParticipants, act.participants) : null;
+      rollout = {
+        threshold: threshold,
+        clearsBeforeSetup: gapToThreshold >= 0n,
+        gapBeforeSetup: gapToThreshold,
+        requiredParticipants: requiredParticipants,
+        additionalParticipantsNeeded: additionalParticipantsNeeded
+      };
+    }
+
+    return {
+      ok: true,
+      approved: app,
+      actual: act,
+      budgetTarget: budget,
+      budgetVariance: budgetVariance,
+      projectVariance: projectVariance,
+      diffs: {
+        participants: partDiff,
+        grossPerParticipant: grossRateDiff,
+        feePerParticipant: feeRateDiff,
+        grossTotal: grossTotalDiff,
+        feeTotal: feeTotalDiff,
+        netBeforeSetup: netBeforeSetupDiff,
+        setupCost: setupDiff,
+        cashRetained: projectVariance
+      },
+      decomposition: {
+        participation: varParticipation,
+        rate: varRate,
+        setup: varSetup,
+        total: varSum
+      },
+      rollout: rollout
+    };
+  }
+
+  
+  function calculateReconciliationColumn(col) {
+    var prior = parseDecimal(col.priorCost);
+    var changed = parseDecimal(col.changedCost);
+    var fees = parseDecimal(col.recurringFees);
+    var setup = parseDecimal(col.setupCosts);
+    var timing = parseDecimal(col.settlementTiming);
+    var budgetTarget = parseDecimal(col.originalBudgetTarget);
+
+    var grossReduction = (isValidScaled(prior) && isValidScaled(changed)) ? dSub(prior, changed) : null;
+    var netBeforeOneTime = (isValidScaled(grossReduction) && isValidScaled(fees)) ? dSub(grossReduction, fees) : null;
+    var cashRetained = (isValidScaled(netBeforeOneTime) && isValidScaled(setup) && isValidScaled(timing))
+      ? dAdd(dSub(netBeforeOneTime, setup), timing)
+      : null;
+    var incrementalVsPlan = (isValidScaled(cashRetained) && isValidScaled(budgetTarget))
+      ? dSub(cashRetained, budgetTarget)
+      : null;
+
+    return {
+      priorCost: isValidScaled(prior) ? prior : null,
+      changedCost: isValidScaled(changed) ? changed : null,
+      grossReduction: grossReduction,
+      recurringFees: isValidScaled(fees) ? fees : null,
+      netBeforeOneTime: netBeforeOneTime,
+      setupCosts: isValidScaled(setup) ? setup : null,
+      settlementTiming: isValidScaled(timing) ? timing : null,
+      cashRetained: cashRetained,
+      originalBudgetTarget: isValidScaled(budgetTarget) ? budgetTarget : null,
+      incrementalVsPlan: incrementalVsPlan
+    };
+  }
+
+  
+  function reconcileDuplicateSavings(projects) {
+
+    var claimed = {};
+    return projects.map(function (p) {
+      var net = dSub(parseDecimal(p.grossBenefit) || 0n, parseDecimal(p.fees) || 0n);
+      var duplicateDeduction = 0n;
+      var assignedKeys = [];
+      var excludedKeys = [];
+      var keys = p.claimedOverlapKeys || [];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var amt = parseDecimal(k.amount) || 0n;
+        if (!claimed[k.key]) {
+          claimed[k.key] = { owner: p.owner, projectId: p.id, period: p.period, amount: amt };
+          assignedKeys.push(k.key);
+        } else {
+          duplicateDeduction = dAdd(duplicateDeduction, amt);
+          excludedKeys.push({ key: k.key, creditedTo: claimed[k.key].owner, amount: amt });
+        }
+      }
+      return {
+        id: p.id,
+        owner: p.owner,
+        period: p.period,
+        standaloneNet: net,
+        duplicateDeduction: duplicateDeduction,
+        creditedNet: dSub(net, duplicateDeduction),
+        assignedKeys: assignedKeys,
+        excludedKeys: excludedKeys
+      };
+    });
+  }
+
+  
+  function calculateFicaWageBaseDelta(wagesVal, base2026Val, base2027Val, ssRatePctVal) {
+    var wages = parseDecimal(wagesVal);
+    var b26 = parseDecimal(base2026Val !== undefined ? base2026Val : 184500);
+    var b27 = parseDecimal(base2027Val !== undefined ? base2027Val : 192300);
+    var rate = dDiv(parseDecimal(ssRatePctVal !== undefined ? ssRatePctVal : 6.2), 100n * SCALE);
+    var cov26 = wages < b26 ? wages : b26;
+    var cov27 = wages < b27 ? wages : b27;
+    var addedCovered = dSub(cov27, cov26);
+    var addedTax = dMul(addedCovered, rate);
+    return {
+      addedCoveredWages: addedCovered,
+      addedEmployerTax: addedTax,
+      display: {
+        addedCoveredWages: formatCurrency(addedCovered, { decimals: 0 }),
+        addedEmployerTax: formatCurrency(addedTax, { decimals: 2 })
+      }
+    };
+  }
+
+  return {
+    REVISION_DATE: REVISION_DATE,
+    SCALE: SCALE,
+    parseDecimal: parseDecimal,
+    isValidScaled: isValidScaled,
+    dAdd: dAdd,
+    dSub: dSub,
+    dMul: dMul,
+    dDiv: dDiv,
+    roundToString: roundToString,
+    toNumber: toNumber,
+    formatCurrency: formatCurrency,
+    formatNumber: formatNumber,
+    parseWholeCount: parseWholeCount,
+    parsePercent: parsePercent,
+    parseMoney: parseMoney,
+    calculateCompanyScreen: calculateCompanyScreen,
+    calculateEnrolledDirect: calculateEnrolledDirect,
+    calculateSponsorScreen: calculateSponsorScreen,
+    calculatePriorityRow: calculatePriorityRow,
+    calculateProposalOption: calculateProposalOption,
+    calculateFirstClose: calculateFirstClose,
+    calculateReconciliationColumn: calculateReconciliationColumn,
+    reconcileDuplicateSavings: reconcileDuplicateSavings,
+    calculateFicaWageBaseDelta: calculateFicaWageBaseDelta
+  };
+});
+
+;
+
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory(root);
+  } else {
+    root.LATools = factory(root);
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
+  "use strict";
+
+  var INDUSTRIES = [
+    { key: "restaurants", label: "Restaurants and Hospitality", naics: "722" },
+    { key: "home-healthcare", label: "Home Healthcare", naics: "621" },
+    { key: "staffing", label: "Staffing and Recruitment", naics: "561" },
+    { key: "manufacturing", label: "Manufacturing", naics: "31-33" },
+    { key: "business-services", label: "Business Services", naics: "54" },
+    { key: "transportation", label: "Transportation and Logistics", naics: "48-49" },
+    { key: "construction", label: "Construction", naics: "23" },
+    { key: "retail", label: "Retail", naics: "44-45" },
+    { key: "education", label: "Education", naics: "61" },
+    { key: "other", label: "Other", naics: "" }
+  ];
+
+  var INDUSTRY_MAP = {};
+  for (var i = 0; i < INDUSTRIES.length; i++) {
+    INDUSTRY_MAP[INDUSTRIES[i].key] = INDUSTRIES[i];
+  }
+
+  
+  function resolveIndustryKey(raw) {
+    var c = String(raw || "").trim().toLowerCase();
+    if (!c) return "";
+    if (INDUSTRY_MAP[c]) return c;
+    if (c === "transportation-logistics" || c === "logistics") return "transportation";
+    if (c === "restaurants-hospitality" || c === "hospitality") return "restaurants";
+    if (c === "home-health" || c === "healthcare") return "home-healthcare";
+    if (/^(72|721|722)$/.test(c)) return "restaurants";
+    if (/^(621)$/.test(c)) return "home-healthcare";
+    if (/^(561)$/.test(c)) return "staffing";
+    if (/^(31-33|31|32|33|3[1-3][0-9])$/.test(c)) return "manufacturing";
+    if (/^(54|541)$/.test(c)) return "business-services";
+    if (/^(48-49|48|49|4[89][0-9])$/.test(c)) return "transportation";
+    if (/^(23|23[0-9])$/.test(c)) return "construction";
+    if (/^(44-45|44|45|4[45][0-9])$/.test(c)) return "retail";
+    if (/^(61|611)$/.test(c)) return "education";
+    if (/^\d{2,3}(-\d{2})?$/.test(c)) return "other";
+    return "";
+  }
+
+  
+  function getCampaignParams(searchStr) {
+    var out = {};
+    try {
+      var q = new URLSearchParams(searchStr !== undefined ? searchStr : (root.location ? root.location.search : ""));
+      q.forEach(function (v, k) {
+        if ((k.indexOf("utm_") === 0 || k === "asset_id") && v) {
+          out[k] = v;
+        }
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  
+  var FORBIDDEN_URL_PARAMS = { employees: 1, employee_count: 1, total: 1, amount: 1, annual: 1, monthly: 1, savings: 1, estimate: 1, email: 1, phone: 1, name: 1 };
+  function mergeCampaignQuery(extraParams, searchStr) {
+    var q = new URLSearchParams();
+    var keys = Object.keys(extraParams || {});
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (FORBIDDEN_URL_PARAMS[k.toLowerCase()]) continue;
+      if (extraParams[k] !== undefined && extraParams[k] !== null && extraParams[k] !== "") {
+        q.set(k, String(extraParams[k]));
+      }
+    }
+    var campaign = getCampaignParams(searchStr);
+    var cKeys = Object.keys(campaign);
+    for (var j = 0; j < cKeys.length; j++) {
+      if (!q.has(cKeys[j])) {
+        q.set(cKeys[j], campaign[cKeys[j]]);
+      }
+    }
+    var str = q.toString();
+    return str ? "?" + str : "";
+  }
+
+  
+  var ALLOWED_ANALYTICS_KEYS = {
+    event: true,
+    tool: true,
+    action: true,
+    industry_group: true,
+    intent: true,
+    view: true,
+    mode: true,
+    source: true,
+    sort_by: true,
+    print_target: true
+  };
+
+  function sanitizeAnalyticsPayload(raw) {
+    var clean = {};
+    if (!raw || typeof raw !== "object") return clean;
+    var keys = Object.keys(raw);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (!ALLOWED_ANALYTICS_KEYS[k]) continue;
+      var v = raw[k];
+      if (typeof v !== "string") continue;
+
+      if (/@|\$|\?|&|=/.test(v)) continue;
+      if (v.length > 64) continue;
+      clean[k] = v;
+    }
+    return clean;
+  }
+
+  var analyticsListeners = [];
+
+  function trackEvent(raw) {
+    var clean = sanitizeAnalyticsPayload(raw);
+    if (!clean.event) return clean;
+    try {
+      if (root.dataLayer && typeof root.dataLayer.push === "function") {
+        root.dataLayer.push(clean);
+      } else if (typeof window !== "undefined") {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(clean);
+      }
+    } catch (e) {}
+    for (var i = 0; i < analyticsListeners.length; i++) {
+      try { analyticsListeners[i](clean); } catch (e) {}
+    }
+    return clean;
+  }
+
+  function onAnalyticsEvent(cb) {
+    if (typeof cb === "function") analyticsListeners.push(cb);
+    return function () {
+      analyticsListeners = analyticsListeners.filter(function (fn) { return fn !== cb; });
+    };
+  }
+
+  
+  var intakeListeners = [];
+
+  function onIntakeHandoff(cb) {
+    if (typeof cb === "function") intakeListeners.push(cb);
+    return function () {
+      intakeListeners = intakeListeners.filter(function (fn) { return fn !== cb; });
+    };
+  }
+
+  function normalizeIntent(raw) {
+    var s = String(raw || "").trim().toLowerCase();
+    if (s === "assessment" || s === "find-savings") return "assessment";
+    if (s === "proposal" || s === "review-proposal") return "proposal";
+    if (s === "reconciliation" || s === "explain-shortfall") return "reconciliation";
+    return "";
+  }
+
+  function emitIntakeHandoff(payload) {
+    for (var i = 0; i < intakeListeners.length; i++) {
+      try { intakeListeners[i](payload); } catch (e) {}
+    }
+    if (typeof document !== "undefined") {
+      try {
+        document.dispatchEvent(new CustomEvent("la:tool:intake", { detail: payload }));
+      } catch (e) {}
+    }
+    if (typeof window !== "undefined") {
+      try {
+        var shortIntent = normalizeIntent(payload && payload.intent);
+        var selectDetail = Object.assign({}, payload, shortIntent ? { intent: shortIntent } : {});
+        window.dispatchEvent(new CustomEvent("la:select-intent", { detail: selectDetail }));
+      } catch (e) {}
+    }
+    return payload;
+  }
+
+  
+  function esc(str) {
+    return String(str === null || str === undefined ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  
+  function todayIso() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  
+  function downloadLocalFile(filename, content, mimeType) {
+    if (typeof document === "undefined" || typeof Blob === "undefined") return false;
+    var blob = new Blob([content], { type: mimeType || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 250);
+    return true;
+  }
+
+  
+  function printElement(el, opts) {
+    if (typeof window === "undefined" || typeof document === "undefined" || !el) return;
+    var cleanup = function () {
+      var prev = document.querySelectorAll(".la-print-active, .la-print-ancestor");
+      for (var i = 0; i < prev.length; i++) {
+        prev[i].classList.remove("la-print-active");
+        prev[i].classList.remove("la-print-ancestor");
+      }
+      document.body.classList.remove("la-printing-scoped");
+      var ps = document.getElementById("la-print-page-style");
+      if (ps && ps.parentNode) ps.parentNode.removeChild(ps);
+      window.removeEventListener("afterprint", cleanup);
+    };
+    cleanup();
+    el.classList.add("la-print-active");
+    var cur = el.parentElement;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      cur.classList.add("la-print-ancestor");
+      cur = cur.parentElement;
+    }
+    document.body.classList.add("la-printing-scoped");
+    if (opts && opts.landscape) {
+      var st = document.createElement("style");
+      st.id = "la-print-page-style";
+      st.textContent = "@media print { @page { size: landscape; margin: 0.35in; } }";
+      document.head.appendChild(st);
+    }
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+  }
+
+  
+  var registry = {};
+  var instances = new WeakMap();
+
+  function register(name, factory) {
+    registry[name] = factory;
+  }
+
+  function mount(el, options) {
+    if (!el || !el.getAttribute) return null;
+    if (instances.has(el)) return instances.get(el);
+    var name = el.getAttribute("data-la-tool");
+    if (!name || !registry[name]) return null;
+    var inst = registry[name](el, options || {});
+    instances.set(el, inst);
+    el.setAttribute("data-la-mounted", "true");
+    return inst;
+  }
+
+  function mountAll(container) {
+    if (typeof document === "undefined") return [];
+    var scope = container || document;
+    var nodes = scope.querySelectorAll("[data-la-tool]");
+    var mounted = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var inst = mount(nodes[i]);
+      if (inst) mounted.push(inst);
+    }
+    return mounted;
+  }
+
+  function getInstance(el) {
+    return instances.get(el) || null;
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { mountAll(); });
+    } else {
+      setTimeout(function () { mountAll(); }, 0);
+    }
+  }
+
+  return {
+    VERSION: "1.0.0",
+    INDUSTRIES: INDUSTRIES,
+    INDUSTRY_MAP: INDUSTRY_MAP,
+    resolveIndustryKey: resolveIndustryKey,
+    getCampaignParams: getCampaignParams,
+    mergeCampaignQuery: mergeCampaignQuery,
+    sanitizeAnalyticsPayload: sanitizeAnalyticsPayload,
+    trackEvent: trackEvent,
+    onAnalyticsEvent: onAnalyticsEvent,
+    normalizeIntent: normalizeIntent,
+    onIntakeHandoff: onIntakeHandoff,
+    emitIntakeHandoff: emitIntakeHandoff,
+    esc: esc,
+    todayIso: todayIso,
+    downloadLocalFile: downloadLocalFile,
+    printElement: printElement,
+    register: register,
+    mount: mount,
+    mountAll: mountAll,
+    getInstance: getInstance
+  };
+});
+
+;
+
+(function (root) {
+  "use strict";
+
+  var M = root.LAMath;
+  var T = root.LATools;
+  if (!M || !T) return;
+
+  var STORAGE_KEY = "la_company_screen_v1";
+
+  function mountCompanyScreen(el, options) {
+    var mode = el.getAttribute("data-la-mode") || options.mode || "scenario";
+    var verifiedConfig = null;
+    if (mode === "verified") {
+      var ve = el.getAttribute("data-la-eligible");
+      var vp = el.getAttribute("data-la-participation");
+      var vr = el.getAttribute("data-la-rate");
+      if (ve && vp && vr) {
+        verifiedConfig = {
+          eligiblePct: ve,
+          participationPct: vp,
+          annualNetPerParticipant: vr,
+          feeNote: el.getAttribute("data-la-fee-note") || "after the fees shown here"
+        };
+      } else {
+        mode = "scenario";
+      }
+    }
+
+    var assumptionsHref = el.getAttribute("data-la-assumptions-href") || "/estimates";
+    var intakeHref = el.getAttribute("data-la-intake-href") || el.getAttribute("data-la-intake-target") || "#business-case";
+    var uid = "lat-cs-" + Math.random().toString(36).slice(2, 8);
+
+    var state = {
+      industry: "",
+      deepNaics: "",
+      employees: "",
+      eligiblePct: verifiedConfig ? verifiedConfig.eligiblePct : "",
+      participationPct: verifiedConfig ? verifiedConfig.participationPct : "",
+      annualNetPerParticipant: verifiedConfig ? verifiedConfig.annualNetPerParticipant : "",
+      calculated: false
+    };
+
+    var started = false;
+
+    function loadInitialState() {
+
+      try {
+        var saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          if (saved.industry && T.INDUSTRY_MAP[saved.industry]) state.industry = saved.industry;
+          if (saved.deepNaics) state.deepNaics = String(saved.deepNaics);
+          if (saved.employees) state.employees = String(saved.employees);
+          if (mode === "scenario") {
+            if (saved.eligiblePct !== undefined) state.eligiblePct = String(saved.eligiblePct);
+            if (saved.participationPct !== undefined) state.participationPct = String(saved.participationPct);
+            if (saved.annualNetPerParticipant !== undefined) state.annualNetPerParticipant = String(saved.annualNetPerParticipant);
+          }
+          if (saved.calculated) state.calculated = true;
+        }
+      } catch (e) {}
+
+      try {
+        var inbound = root.__LA_INBOUND_CTX__ || null;
+        if (inbound && typeof inbound === "object") {
+          var inInd = (inbound.group || inbound.industry || inbound.naics || "").trim();
+          if (inInd) {
+            state.industry = T.resolveIndustryKey(inInd);
+            if (/^\d/.test(inInd)) state.deepNaics = inInd;
+          }
+          var inEmp = String(inbound.employees || inbound.total || "").trim().replace(/[,\s]/g, "");
+          if (inEmp) state.employees = inEmp;
+        }
+      } catch (e) {}
+      try {
+        var q = new URLSearchParams(root.location ? root.location.search : "");
+        var qNaics = (q.get("naics") || "").trim();
+        var qInd = (q.get("group") || q.get("industry") || "").trim();
+        var qEmp = (q.get("employees") || q.get("total") || "").replace(/[^0-9]/g, "");
+
+        if (qNaics) {
+          var mapped = T.resolveIndustryKey(qNaics);
+          if (mapped) {
+            state.industry = mapped;
+            state.deepNaics = qNaics;
+            T.trackEvent({ event: "tool_preselect", tool: "company-screen", industry_group: mapped, source: "naics_query" });
+          }
+        } else if (qInd) {
+          var mappedInd = T.resolveIndustryKey(qInd);
+          if (mappedInd) {
+            state.industry = mappedInd;
+            T.trackEvent({ event: "tool_preselect", tool: "company-screen", industry_group: mappedInd, source: "industry_query" });
+          }
+        }
+        if (qEmp) {
+          state.employees = qEmp;
+        }
+      } catch (e) {}
+
+      if (!state.industry) {
+        var preset = el.getAttribute("data-la-industry") || el.getAttribute("data-la-preset") || el.getAttribute("data-oc-preset") || "";
+        var mappedPreset = T.resolveIndustryKey(preset);
+        if (mappedPreset) {
+          state.industry = mappedPreset;
+          state.deepNaics = el.getAttribute("data-la-preset-naics") || el.getAttribute("data-oc-preset-naics") || "";
+          T.trackEvent({ event: "tool_preselect", tool: "company-screen", industry_group: mappedPreset, source: "page_preset" });
+        }
+      }
+    }
+
+    function saveState() {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      var indObj = T.INDUSTRY_MAP[state.industry];
+      var empNum = parseInt(String(state.employees || "").replace(/[^0-9]/g, ""), 10) || 0;
+      var legacyPayload = {
+        group: state.industry,
+        group_label: indObj ? indObj.label : "",
+        naics: state.deepNaics || (indObj ? indObj.naics : ""),
+        employees: empNum,
+        total: empNum,
+        calculated: state.calculated,
+        ts: Date.now(),
+        v: 3
+      };
+      try {
+        sessionStorage.setItem("la_calc", JSON.stringify(legacyPayload));
+      } catch (e) {}
+      try {
+        document.dispatchEvent(new CustomEvent("la:calculator", { detail: legacyPayload }));
+      } catch (e) {}
+    }
+
+    function buildMarkup() {
+      var indOptions = '<option value="">Select an industry</option>' +
+        T.INDUSTRIES.map(function (ind) {
+          return '<option value="' + T.esc(ind.key) + '">' + T.esc(ind.label) + '</option>';
+        }).join("");
+
+      var assumptionFieldsHtml = mode === "scenario"
+        ? (
+          '<div class="lat-grid lat-grid--3" style="margin-top:16px">' +
+            '<div class="lat-field" data-field="eligiblePct">' +
+              '<label class="lat-label" for="' + uid + '-elig">Estimated eligible share (%)</label>' +
+              '<input class="lat-input" id="' + uid + '-elig" name="eligiblePct" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 65" aria-describedby="' + uid + '-elig-hint ' + uid + '-elig-err">' +
+              '<p class="lat-hint" id="' + uid + '-elig-hint">Share of U.S. employees who qualify (0 to 100).</p>' +
+              '<p class="lat-error" id="' + uid + '-elig-err" hidden></p>' +
+            '</div>' +
+            '<div class="lat-field" data-field="participationPct">' +
+              '<label class="lat-label" for="' + uid + '-part">Participation among eligible (%)</label>' +
+              '<input class="lat-input" id="' + uid + '-part" name="participationPct" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 80" aria-describedby="' + uid + '-part-hint ' + uid + '-part-err">' +
+              '<p class="lat-hint" id="' + uid + '-part-hint">Share of eligible employees who participate (0 to 100).</p>' +
+              '<p class="lat-error" id="' + uid + '-part-err" hidden></p>' +
+            '</div>' +
+            '<div class="lat-field" data-field="annualNetPerParticipant">' +
+              '<label class="lat-label" for="' + uid + '-rate">Annual net savings per participant ($)</label>' +
+              '<input class="lat-input" id="' + uid + '-rate" name="annualNetPerParticipant" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 550" aria-describedby="' + uid + '-rate-hint ' + uid + '-rate-err">' +
+              '<p class="lat-hint" id="' + uid + '-rate-hint">Net of recurring fees for one full year.</p>' +
+              '<p class="lat-error" id="' + uid + '-rate-err" hidden></p>' +
+            '</div>' +
+          '</div>'
+        )
+        : "";
+
+      el.innerHTML =
+        '<div class="lat-card" data-la-print-area="company-screen">' +
+          '<div class="lat-print-meta">Leahy &amp; Associates | Workforce Cash Flow Scenario | Generated ' + T.todayIso() + ' | Revision ' + M.REVISION_DATE + '</div>' +
+          '<div class="lat-header">' +
+            '<p class="lat-eyebrow">Company Screen</p>' +
+            '<h2 class="lat-title">What could the opportunity be worth?</h2>' +
+            '<p class="lat-lead">Start with a representative U.S. payroll. You can see the assumptions and your first estimate before sharing contact information.</p>' +
+          '</div>' +
+          '<form class="lat-form" novalidate>' +
+            '<div class="lat-grid">' +
+              '<div class="lat-field" data-field="industry">' +
+                '<label class="lat-label" for="' + uid + '-ind">Industry</label>' +
+                '<select class="lat-select" id="' + uid + '-ind" name="industry" aria-describedby="' + uid + '-ind-err">' + indOptions + '</select>' +
+                '<p class="lat-error" id="' + uid + '-ind-err" hidden></p>' +
+              '</div>' +
+              '<div class="lat-field" data-field="employees">' +
+                '<label class="lat-label" for="' + uid + '-emp">U.S. employees</label>' +
+                '<input class="lat-input" id="' + uid + '-emp" name="employees" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 500" aria-describedby="' + uid + '-emp-err">' +
+                '<p class="lat-error" id="' + uid + '-emp-err" hidden></p>' +
+              '</div>' +
+            '</div>' +
+            assumptionFieldsHtml +
+            '<div class="lat-actions lat-no-print">' +
+              '<button type="submit" class="lat-btn lat-btn--primary">Estimate my savings</button>' +
+              '<button type="button" class="lat-btn lat-btn--ghost" data-action="reset">Reset</button>' +
+            '</div>' +
+          '</form>' +
+
+          '<div class="lat-empty" data-slot="empty">' +
+            '<p class="lat-empty__title">Complete the assumptions to see a scenario</p>' +
+            '<p class="lat-hint">Enter your industry, representative U.S. employee count, and your scenario assumptions above. No hidden dollar default is applied.</p>' +
+            '<ul class="lat-checklist">' +
+              '<li>Confirm which U.S. employees qualify under the arrangement you are testing.</li>' +
+              '<li>Check expected participation among eligible employees across full-time and seasonal staff.</li>' +
+              '<li>Verify annual employer savings per participant net of recurring fees before projecting a budget impact.</li>' +
+              '<li>Review the records checklist with Finance before treating any scenario as a budget number.</li>' +
+            '</ul>' +
+          '</div>' +
+
+          '<div class="lat-output" data-slot="output" hidden tabindex="-1">' +
+            '<p class="lat-output__heading" data-slot="output-heading">' +
+              (mode === "verified" ? "Preliminary estimate · Identified" : "Your assumptions · Illustrative scenario") +
+            '</p>' +
+            '<dl class="lat-kpis">' +
+              '<div class="lat-kpi">' +
+                '<dt>Estimated participants</dt>' +
+                '<dd data-slot="participants"></dd>' +
+              '</div>' +
+              '<div class="lat-kpi lat-kpi--accent">' +
+                '<dt>Estimated annual employer savings</dt>' +
+                '<dd data-slot="annual"></dd>' +
+              '</div>' +
+              '<div class="lat-kpi">' +
+                '<dt>Monthly equivalent</dt>' +
+                '<dd data-slot="monthly"></dd>' +
+              '</div>' +
+            '</dl>' +
+            '<p class="lat-output__meta" data-slot="assumptions-summary"></p>' +
+            '<p class="lat-output__meta" data-slot="limitation-note"></p>' +
+          '</div>' +
+
+          '<div class="lat-actions lat-no-print" data-slot="result-links" style="margin-top:16px">' +
+            '<a class="lat-link" href="' + T.esc(assumptionsHref) + '" data-action="how-calculated">How we calculated this</a>' +
+            '<button type="button" class="lat-btn lat-btn--secondary lat-btn--sm" data-action="save-estimate" hidden>Save my estimate</button>' +
+            '<button type="button" class="lat-btn lat-btn--secondary lat-btn--sm" data-action="print-estimate" hidden>Print estimate</button>' +
+            '<a class="lat-btn lat-btn--primary lat-btn--sm" href="' + T.esc(intakeHref) + '" data-action="discuss-estimate">Discuss my estimate</a>' +
+          '</div>' +
+
+          '<div class="lat-note">' +
+            '<strong>Scope and revision (' + M.REVISION_DATE + '):</strong> Point estimate using the stated assumptions only. ' +
+            'A preliminary screen alone cannot carry a proceed recommendation. Actual eligibility, fees, timing and participation require validation against your payroll records. ' +
+            '<a class="lat-link" href="/disclosures#fees">See fee terms and disclosures</a>.' +
+          '</div>' +
+          '<p class="lat-sr" role="status" aria-live="polite" data-slot="status"></p>' +
+        '</div>';
+    }
+
+    buildMarkup();
+    loadInitialState();
+
+    var form = el.querySelector(".lat-form");
+    var selInd = el.querySelector('select[name="industry"]');
+    var inpEmp = el.querySelector('input[name="employees"]');
+    var inpElig = el.querySelector('input[name="eligiblePct"]');
+    var inpPart = el.querySelector('input[name="participationPct"]');
+    var inpRate = el.querySelector('input[name="annualNetPerParticipant"]');
+    var emptySlot = el.querySelector('[data-slot="empty"]');
+    var outputSlot = el.querySelector('[data-slot="output"]');
+    var participantsSlot = el.querySelector('[data-slot="participants"]');
+    var annualSlot = el.querySelector('[data-slot="annual"]');
+    var monthlySlot = el.querySelector('[data-slot="monthly"]');
+    var summarySlot = el.querySelector('[data-slot="assumptions-summary"]');
+    var limitSlot = el.querySelector('[data-slot="limitation-note"]');
+    var statusSlot = el.querySelector('[data-slot="status"]');
+    var btnSave = el.querySelector('[data-action="save-estimate"]');
+    var btnPrint = el.querySelector('[data-action="print-estimate"]');
+    var btnReset = el.querySelector('[data-action="reset"]');
+    var linkDiscuss = el.querySelector('[data-action="discuss-estimate"]');
+
+    function syncInputsFromState() {
+      selInd.value = state.industry || "";
+      inpEmp.value = /^\d+$/.test(String(state.employees || "")) ? Number(state.employees).toLocaleString("en-US") : String(state.employees || "");
+      if (inpElig) inpElig.value = state.eligiblePct;
+      if (inpPart) inpPart.value = state.participationPct;
+      if (inpRate) inpRate.value = state.annualNetPerParticipant;
+    }
+
+    function clearErrors() {
+      var fields = el.querySelectorAll(".lat-field");
+      for (var i = 0; i < fields.length; i++) {
+        fields[i].classList.remove("lat-field--error");
+        var err = fields[i].querySelector(".lat-error");
+        if (err) { err.hidden = true; err.textContent = ""; }
+        var ctrl = fields[i].querySelector("input, select");
+        if (ctrl) ctrl.removeAttribute("aria-invalid");
+      }
+    }
+
+    function setFieldError(fieldName, msg) {
+      var wrap = el.querySelector('[data-field="' + fieldName + '"]');
+      if (!wrap) return;
+      wrap.classList.add("lat-field--error");
+      var err = wrap.querySelector(".lat-error");
+      if (err) { err.textContent = msg; err.hidden = false; }
+      var ctrl = wrap.querySelector("input, select");
+      if (ctrl) ctrl.setAttribute("aria-invalid", "true");
+    }
+
+    function readStateFromInputs() {
+      state.industry = selInd.value;
+      state.employees = inpEmp.value.trim().replace(/[,\s]/g, "");
+      if (inpElig) state.eligiblePct = inpElig.value.trim();
+      if (inpPart) state.participationPct = inpPart.value.trim();
+      if (inpRate) state.annualNetPerParticipant = inpRate.value.trim();
+    }
+
+    var lastCalc = null;
+
+    function computeAndRender(focusOutput, showErrors) {
+      clearErrors();
+      readStateFromInputs();
+
+      var missingIndustry = !state.industry;
+      var calc = M.calculateCompanyScreen({
+        employees: state.employees,
+        eligiblePct: mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct,
+        participationPct: mode === "verified" ? verifiedConfig.participationPct : state.participationPct,
+        annualNetPerParticipant: mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant
+      });
+
+      if (missingIndustry || !calc.ok) {
+        lastCalc = null;
+        outputSlot.hidden = true;
+        emptySlot.hidden = false;
+        btnSave.hidden = true;
+        btnPrint.hidden = true;
+        if (showErrors) {
+          var firstInvalid = null;
+          if (missingIndustry) {
+            setFieldError("industry", "Select an industry.");
+            firstInvalid = selInd;
+          }
+          for (var i = 0; i < calc.errors.length; i++) {
+            var e = calc.errors[i];
+            setFieldError(e.field, e.message);
+            if (!firstInvalid) {
+              firstInvalid = el.querySelector('[name="' + e.field + '"]');
+            }
+          }
+          if (firstInvalid) firstInvalid.focus();
+          statusSlot.textContent = "Complete the required inputs to view a scenario.";
+        }
+        saveState();
+        return false;
+      }
+
+      lastCalc = calc;
+      state.calculated = true;
+      emptySlot.hidden = true;
+      outputSlot.hidden = false;
+      btnSave.hidden = false;
+      btnPrint.hidden = false;
+
+      var indLabel = T.INDUSTRY_MAP[state.industry] ? T.INDUSTRY_MAP[state.industry].label : "Other";
+      participantsSlot.textContent = calc.display.participantsWhole + " (" + calc.display.participantsExact + " exact)";
+      annualSlot.textContent = calc.display.annualExact;
+      monthlySlot.textContent = calc.display.monthlyExact;
+
+      var eligDisp = mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct;
+      var partDisp = mode === "verified" ? verifiedConfig.participationPct : state.participationPct;
+      var rateDisp = M.formatCurrency(M.parseDecimal(mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant), { decimals: 2 });
+
+      if (mode === "verified") {
+        summarySlot.textContent = "This illustration assumes " + eligDisp + "% of employees qualify, " + partDisp + "% of eligible employees participate and estimated annual savings are " + rateDisp + " per participant " + verifiedConfig.feeNote + ". We use the same initial assumptions across industries. Your company&#39;s eligibility, fees, timing and participation may differ.";
+      } else {
+        summarySlot.textContent = "Point estimate for " + indLabel + " (" + calc.display.employees + " U.S. employees): " + eligDisp + "% eligible, " + partDisp + "% participation among eligible, and " + rateDisp + " annual net savings per participant. The monthly equivalent is annual divided by 12 and is not a realized first month.";
+      }
+
+      limitSlot.textContent = calc.employees < 100
+        ? "Note: Screening estimates are most reliable for larger payrolls; treat smaller headcount scenarios as directional only."
+        : "Revision date: " + M.REVISION_DATE + ". Next step: confirm eligible workforce, fee terms and budget overlap against payroll records.";
+
+      statusSlot.textContent = "Scenario updated. Estimated annual employer savings " + calc.display.annualExact + ".";
+      saveState();
+
+      if (focusOutput) {
+        outputSlot.focus({ preventScroll: false });
+      }
+      return true;
+    }
+
+    function buildSavedHtml() {
+      if (!lastCalc) return "";
+      var indLabel = T.INDUSTRY_MAP[state.industry] ? T.INDUSTRY_MAP[state.industry].label : "Other";
+      var heading = mode === "verified" ? "Preliminary estimate · Identified" : "Your assumptions · Illustrative scenario";
+      var eligDisp = mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct;
+      var partDisp = mode === "verified" ? verifiedConfig.participationPct : state.participationPct;
+      var rateDisp = mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant;
+      return "<!doctype html><html lang='en'><head><meta charset='utf-8'><title>L&amp;A Estimate Summary</title>" +
+        "<style>body{font-family:Inter,Arial,sans-serif;color:#102438;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.5}" +
+        "h1{color:#03213D;border-bottom:3px solid #E39D16;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:16px 0}" +
+        "th,td{border:1px solid #C9D2DC;padding:8px 12px;text-align:left}th{background:#03213D;color:#fff}.num{text-align:right}" +
+        ".note{background:#F7F8FA;border-left:3px solid #E39D16;padding:12px;font-size:0.9rem}</style></head><body>" +
+        "<h1>Leahy &amp; Associates | First Estimate Summary</h1>" +
+        "<p><strong>Date:</strong> " + T.todayIso() + " | <strong>Revision:</strong> " + M.REVISION_DATE + " | <strong>Stage:</strong> " + T.esc(heading) + "</p>" +
+        "<table><thead><tr><th>Item</th><th class='num'>Value</th></tr></thead><tbody>" +
+        "<tr><td>Industry</td><td class='num'>" + T.esc(indLabel) + "</td></tr>" +
+        "<tr><td>Representative U.S. employees</td><td class='num'>" + T.esc(lastCalc.display.employees) + "</td></tr>" +
+        "<tr><td>Eligible share assumed</td><td class='num'>" + T.esc(eligDisp) + "%</td></tr>" +
+        "<tr><td>Participation among eligible assumed</td><td class='num'>" + T.esc(partDisp) + "%</td></tr>" +
+        "<tr><td>Annual net savings per participant assumed (USD)</td><td class='num'>" + T.esc(M.formatCurrency(M.parseDecimal(rateDisp), { decimals: 2 })) + "</td></tr>" +
+        "<tr><td><strong>Estimated participants</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.participantsExact) + "</strong></td></tr>" +
+        "<tr><td><strong>Estimated annual employer savings (USD)</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.annualExact) + "</strong></td></tr>" +
+        "<tr><td><strong>Monthly equivalent (annual / 12, USD)</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.monthlyExact) + "</strong></td></tr>" +
+        "</tbody></table>" +
+        "<div class='note'><p><strong>Scope and limitations:</strong> Point estimate based on stated assumptions only. Units: U.S. dollars and U.S. W-2 employees. " +
+        "Fee inclusions and exclusions must be confirmed in writing before approval. A preliminary screen alone cannot carry a proceed recommendation.</p>" +
+        "<p><strong>Next action:</strong> Finance to verify eligible headcount, recurring fees, setup costs and budget overlap against payroll records.</p>" +
+        "<p><strong>Responsible party:</strong> Company Finance / Controller and L&amp;A review lead.</p></div></body></html>";
+    }
+
+    function markStarted() {
+      if (!started) {
+        started = true;
+        T.trackEvent({ event: "tool_start", tool: "company-screen", mode: mode });
+      }
+    }
+
+    [selInd, inpEmp, inpElig, inpPart, inpRate].forEach(function (ctrl) {
+      if (!ctrl) return;
+      ctrl.addEventListener("focus", markStarted);
+    });
+
+    inpEmp.addEventListener("input", function () {
+      var raw = inpEmp.value.replace(/[^0-9]/g, "");
+      if (raw.length > 7) raw = raw.slice(0, 7);
+      inpEmp.value = raw ? Number(raw).toLocaleString("en-US") : "";
+      if (state.calculated) computeAndRender(false, false);
+      else { readStateFromInputs(); saveState(); }
+    });
+
+    selInd.addEventListener("change", function () {
+      if (state.calculated) computeAndRender(false, false);
+      else { readStateFromInputs(); saveState(); }
+    });
+
+    [inpElig, inpPart, inpRate].forEach(function (ctrl) {
+      if (!ctrl) return;
+      ctrl.addEventListener("input", function () {
+        if (state.calculated) computeAndRender(false, false);
+        else { readStateFromInputs(); saveState(); }
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (computeAndRender(true, true)) {
+        T.trackEvent({
+          event: "tool_complete",
+          tool: "company-screen",
+          action: "calculate",
+          industry_group: state.industry || "other",
+          mode: mode
+        });
+      }
+    });
+
+    btnReset.addEventListener("click", function () {
+      state.industry = "";
+      state.deepNaics = "";
+      state.employees = "";
+      if (mode === "scenario") {
+        state.eligiblePct = "";
+        state.participationPct = "";
+        state.annualNetPerParticipant = "";
+      }
+      state.calculated = false;
+      lastCalc = null;
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem("la_calc");
+      } catch (e) {}
+      syncInputsFromState();
+      clearErrors();
+      outputSlot.hidden = true;
+      emptySlot.hidden = false;
+      btnSave.hidden = true;
+      btnPrint.hidden = true;
+      statusSlot.textContent = "Scenario reset.";
+      T.trackEvent({ event: "tool_action", tool: "company-screen", action: "reset" });
+      selInd.focus();
+    });
+
+    btnSave.addEventListener("click", function () {
+      if (!lastCalc) return;
+      T.downloadLocalFile("la-workforce-estimate-" + T.todayIso() + ".html", buildSavedHtml(), "text/html;charset=utf-8");
+      T.trackEvent({ event: "tool_action", tool: "company-screen", action: "save_local", industry_group: state.industry || "other" });
+    });
+
+    btnPrint.addEventListener("click", function () {
+      if (!lastCalc) return;
+      T.trackEvent({ event: "tool_action", tool: "company-screen", action: "print", print_target: "company-screen" });
+      T.printElement(el.querySelector('[data-la-print-area="company-screen"]'));
+    });
+
+    linkDiscuss.addEventListener("click", function (e) {
+      readStateFromInputs();
+      saveState();
+      var indObj = T.INDUSTRY_MAP[state.industry];
+      var naics = state.deepNaics || (indObj ? indObj.naics : "");
+      var empNum = parseInt(state.employees || "0", 10) || 0;
+      var attribution = T.getCampaignParams();
+
+      var handoffPayload = {
+        intent: "find-savings",
+        sourceTool: "company-screen",
+        industryGroup: state.industry,
+        industryLabel: indObj ? indObj.label : "",
+        naics: naics,
+        employees: empNum || null,
+        assumptions: {
+          mode: mode,
+          eligiblePct: mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct,
+          participationPct: mode === "verified" ? verifiedConfig.participationPct : state.participationPct,
+          annualNetPerParticipant: mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant
+        },
+        attribution: attribution
+      };
+
+      T.emitIntakeHandoff(handoffPayload);
+      try {
+        document.dispatchEvent(new CustomEvent("la:businesscase", { detail: handoffPayload }));
+      } catch (err) {}
+
+      T.trackEvent({
+        event: "tool_cta_click",
+        tool: "company-screen",
+        action: "discuss_estimate",
+        intent: "find-savings",
+        industry_group: state.industry || "other"
+      });
+
+      var query = T.mergeCampaignQuery({
+        intent: "find-savings"
+      });
+
+      var localTarget = document.getElementById("business-case");
+      if (localTarget) {
+        e.preventDefault();
+        try {
+          history.replaceState(null, "", root.location.pathname + query + "#business-case");
+        } catch (err) {}
+        localTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (intakeHref.indexOf("#") === 0) {
+        e.preventDefault();
+        root.location.href = "/" + query + intakeHref;
+      } else {
+        e.preventDefault();
+        var parts = intakeHref.split("#");
+        root.location.href = parts[0] + query + (parts[1] ? "#" + parts[1] : "");
+      }
+    });
+
+    window.addEventListener("pageshow", function (ev) {
+      if (ev.persisted) {
+        loadInitialState();
+        syncInputsFromState();
+        if (state.calculated) computeAndRender(false, false);
+      }
+    });
+
+    syncInputsFromState();
+    if (state.calculated) {
+      computeAndRender(false, false);
+    }
+
+    return {
+      getState: function () { return Object.assign({}, state); },
+      getResult: function () { return lastCalc; },
+      recalculate: function () { return computeAndRender(false, false); },
+      reset: function () { btnReset.click(); }
+    };
+  }
+
+  T.register("company-screen", mountCompanyScreen);
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+;
+
+(function (root) {
+  "use strict";
+
+  var M = root.LAMath;
+  var T = root.LATools;
+  if (!T) return;
+
+  var LEAD_FORM_ID = "BRcYtxTQ9Yg0ahmw8mEM";
+  var LEAD_FORM_BASE = "https://api.leadconnectorhq.com/widget/form/" + LEAD_FORM_ID;
+  var LEAD_EMP_KEY = "number_178cu"; // Live query key for "US Employees" (SLIsgXYkAntCkhQTFkRU)
+  var INSIGHTS_FORM_ID = "X8ls71MPffdFXoiQF8ra";
+  var INSIGHTS_FORM_BASE = "https://api.leadconnectorhq.com/widget/form/" + INSIGHTS_FORM_ID;
+  var FORM_EMBED_SCRIPT = "https://link.msgsndr.com/js/form_embed.js";
+  var PRESTON_EMAIL = "preston@leahyassociates.com";
+
+  var NAICS_LABELS = {
+    "restaurants": "722 Food Services and Drinking Places",
+    "home-healthcare": "621 Ambulatory Health Care Services",
+    "staffing": "561 Administrative and Support Services",
+    "manufacturing": "31-33 Manufacturing (all subsectors)",
+    "business-services": "54 Professional, Scientific, and Technical Services (all subsectors)",
+    "transportation": "48-49 Transportation and Warehousing (all subsectors)",
+    "construction": "23 Construction (all subsectors)",
+    "retail": "44-45 Retail Trade (all subsectors)",
+    "education": "61 Educational Services (all subsectors)",
+    "other": ""
+  };
+
+  var SECTOR_PROMPTS = {
+    "restaurants": "Tell us how many locations you operate and which group of stores you would review first.",
+    "home-healthcare": "Tell us whether your branches manage performance by hours, visits or episodes of care.",
+    "staffing": "Tell us whether your largest accounts use fixed bill rates, reimbursable costs or a mix.",
+    "manufacturing": "Tell us which plant or production schedule best represents a normal month.",
+    "business-services": "Tell us which contract type accounts for most of your work.",
+    "transportation": "Tell us which terminal and freight period you want to evaluate.",
+    "construction": "Tell us how crews typically move between projects.",
+    "retail": "Tell us which month best represents ordinary store staffing.",
+    "education": "Tell us which academic calendar and budget period you want to review."
+  };
+
+  var INTENTS = [
+    {
+      key: "find-savings",
+      label: "Find savings",
+      helper: "Start with your industry and approximate U.S. employee count. We will identify the assumptions to check.",
+      cta: "Discuss my estimate"
+    },
+    {
+      key: "review-proposal",
+      label: "Review a proposal",
+      helper: "Tell us what you want to decide before signing. We will confirm the scope of a review before you share documents.",
+      cta: "See how to evaluate a proposal"
+    },
+    {
+      key: "explain-shortfall",
+      label: "Explain a shortfall",
+      helper: "Tell us which reporting period raised the question. We will outline how to compare the forecast with what changed.",
+      cta: "See how to reconcile a shortfall"
+    }
+  ];
+
+  var ATTR_KEYS = [
+    "attr_lead_source_channel",
+    "attr_firsttouch_asset_id",
+    "attr_lasttouch_asset_id",
+    "attr_utm_source",
+    "attr_utm_medium",
+    "attr_utm_campaign",
+    "attr_utm_content",
+    "attr_landing_page_url"
+  ];
+
+  function collectAttributionParams(searchStr) {
+    var out = {};
+
+    try {
+      if (root.LAAttribution && typeof root.LAAttribution.params === "function") {
+        var fromGlobal = root.LAAttribution.params() || {};
+        Object.keys(fromGlobal).forEach(function (k) {
+          if (fromGlobal[k]) out[k] = String(fromGlobal[k]);
+        });
+      }
+    } catch (e) {}
+
+    var camp = T.getCampaignParams(searchStr);
+    Object.keys(camp).forEach(function (k) {
+      if (camp[k]) out[k] = camp[k];
+    });
+
+    if (!out.attr_utm_source && camp.utm_source) out.attr_utm_source = camp.utm_source;
+    if (!out.attr_utm_medium && camp.utm_medium) out.attr_utm_medium = camp.utm_medium;
+    if (!out.attr_utm_campaign && camp.utm_campaign) out.attr_utm_campaign = camp.utm_campaign;
+    if (!out.attr_utm_content && camp.utm_content) out.attr_utm_content = camp.utm_content;
+    if (!out.attr_lasttouch_asset_id && camp.asset_id) out.attr_lasttouch_asset_id = camp.asset_id;
+    if (!out.attr_firsttouch_asset_id && camp.asset_id) out.attr_firsttouch_asset_id = camp.asset_id;
+    if (!out.attr_landing_page_url && root.location) {
+      out.attr_landing_page_url = root.location.origin + root.location.pathname;
+    }
+
+    return out;
+  }
+
+  function buildHighLevelUrl(baseUrl, fieldParams, searchStr) {
+    var q = new URLSearchParams();
+    var attr = collectAttributionParams(searchStr);
+    Object.keys(fieldParams || {}).forEach(function (k) {
+      if (fieldParams[k] !== undefined && fieldParams[k] !== null && fieldParams[k] !== "") {
+        q.set(k, String(fieldParams[k]));
+      }
+    });
+    Object.keys(attr).forEach(function (k) {
+      if (attr[k] && !q.has(k)) {
+        q.set(k, attr[k]);
+      }
+    });
+    var qs = q.toString();
+    return qs ? baseUrl + "?" + qs : baseUrl;
+  }
+
+  function toInternalIntent(raw) {
+    var s = String(raw || "").trim().toLowerCase();
+    if (s === "assessment" || s === "find-savings") return "find-savings";
+    if (s === "proposal" || s === "review-proposal") return "review-proposal";
+    if (s === "reconciliation" || s === "explain-shortfall") return "explain-shortfall";
+    return "";
+  }
+
+  function toShortIntent(internal) {
+    if (internal === "find-savings") return "assessment";
+    if (internal === "review-proposal") return "proposal";
+    if (internal === "explain-shortfall") return "reconciliation";
+    return "assessment";
+  }
+
+  function isValidEmail(val) {
+    var s = String(val || "").trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+  }
+
+  function ensureEmbedScriptLoaded() {
+    if (typeof document === "undefined") return;
+    if (document.querySelector('script[src="' + FORM_EMBED_SCRIPT + '"]')) return;
+    var s = document.createElement("script");
+    s.src = FORM_EMBED_SCRIPT;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  function mountIntake(el, options) {
+    var opts = options || {};
+    var transport = el.getAttribute("data-la-transport") || opts.transport || "iframe";
+    var proposalHref = el.getAttribute("data-la-proposal-href") || "/payroll-tax-review#compare";
+    var reconcileHref = el.getAttribute("data-la-reconcile-href") || "/sample-cfo-review#reconcile";
+    var bookingHref = el.getAttribute("data-la-booking-href") || "/booking";
+    var disclosuresHref = el.getAttribute("data-la-disclosures-href") || "/disclosures#fees";
+    var iframeTimeoutMs = parseInt(el.getAttribute("data-la-iframe-timeout") || "10000", 10) || 10000;
+    var mockHandlers = null;
+    var uid = "lat-in-" + Math.random().toString(36).slice(2, 8);
+
+    var submitAssessmentFn = opts.submitAssessment || null;
+    var submitInsightsFn = opts.submitInsights || null;
+
+    var state = {
+      intent: "find-savings",
+      industry: "",
+      naics: "",
+      employees: "",
+      insightsChecked: false,
+      submittingAssessment: false,
+      assessmentSubmitted: false,
+      submittingInsights: false,
+      insightsSubmitted: false,
+      lastIframeSrc: "",
+      hasToolHandoff: false
+    };
+
+    function loadInitialContext() {
+
+      try {
+        var s = JSON.parse(sessionStorage.getItem("la_calc") || "null");
+        if (s && typeof s === "object") {
+          if (s.group && T.INDUSTRY_MAP[s.group]) state.industry = s.group;
+          else if (s.naics) state.industry = T.resolveIndustryKey(s.naics);
+          if (s.naics) state.naics = String(s.naics);
+          if (s.employees || s.total) state.employees = String(s.employees || s.total).replace(/[^0-9]/g, "");
+          if (state.industry || state.employees) state.hasToolHandoff = true;
+        }
+      } catch (e) {}
+      try {
+        var inb = root.__LA_INBOUND_CTX__ || null;
+        if (inb && typeof inb === "object") {
+          var iInd = (inb.group || inb.industry || inb.naics || "").trim();
+          if (iInd && !state.industry) {
+            var iMap = T.resolveIndustryKey(iInd);
+            if (iMap) state.industry = iMap;
+            if (/^\d/.test(iInd)) state.naics = iInd;
+          }
+          var iEmp = String(inb.employees || inb.total || "").replace(/[^0-9]/g, "");
+          if (iEmp && !state.employees) state.employees = iEmp;
+        }
+      } catch (e) {}
+
+      var hasUrlIntent = false;
+      try {
+        var q = new URLSearchParams(root.location ? root.location.search : "");
+        var qIntent = toInternalIntent(q.get("intent"));
+        if (qIntent) { state.intent = qIntent; hasUrlIntent = true; }
+        var qInd = (q.get("group") || q.get("industry") || q.get("naics") || "").trim();
+        if (qInd) {
+          var mapped = T.resolveIndustryKey(qInd);
+          if (mapped) state.industry = mapped;
+          if (/^\d/.test(qInd)) state.naics = qInd;
+        }
+        var qEmp = (q.get("employees") || q.get("total") || "").replace(/[^0-9]/g, "");
+        if (qEmp) state.employees = qEmp;
+      } catch (e) {}
+
+      var preset = el.getAttribute("data-la-industry") || el.getAttribute("data-la-preset") || "";
+      if (!state.industry && preset) {
+        var pm = T.resolveIndustryKey(preset);
+        if (pm) state.industry = pm;
+      }
+      var defaultIntent = toInternalIntent(el.getAttribute("data-la-default-intent"));
+      if (!hasUrlIntent && defaultIntent) state.intent = defaultIntent;
+    }
+
+    function buildMarkup() {
+      var intentCardsHtml = INTENTS.map(function (item) {
+        var checked = state.intent === item.key;
+        return (
+          '<button type="button" class="lat-tab" role="radio" aria-checked="' + (checked ? "true" : "false") + '" data-intent="' + item.key + '" style="text-align:left;flex:1 1 220px;padding:12px 14px">' +
+            '<span style="display:block;font-weight:700;margin-bottom:4px">' + T.esc(item.label) + '</span>' +
+            '<span style="display:block;font-size:0.8125rem;font-weight:400;opacity:0.9">' + T.esc(item.helper) + '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      var indOptions = '<option value="">Select an industry</option>' +
+        T.INDUSTRIES.map(function (ind) {
+          return '<option value="' + T.esc(ind.key) + '">' + T.esc(ind.label) + '</option>';
+        }).join("");
+
+      var mockAssessmentFormHtml =
+        '<form class="lat-form" data-form="mock-assessment" novalidate>' +
+          '<div class="lat-grid">' +
+            '<div class="lat-field" data-field="name">' +
+              '<label class="lat-label" for="' + uid + '-name">Name</label>' +
+              '<input class="lat-input" id="' + uid + '-name" name="full_name" type="text" autocomplete="name" required>' +
+              '<p class="lat-error" hidden></p>' +
+            '</div>' +
+            '<div class="lat-field" data-field="email">' +
+              '<label class="lat-label" for="' + uid + '-email">Work email</label>' +
+              '<input class="lat-input" id="' + uid + '-email" name="email" type="email" autocomplete="email" required>' +
+              '<p class="lat-error" hidden></p>' +
+            '</div>' +
+            '<div class="lat-field" data-field="company">' +
+              '<label class="lat-label" for="' + uid + '-company">Company</label>' +
+              '<input class="lat-input" id="' + uid + '-company" name="company_name" type="text" autocomplete="organization" required>' +
+              '<p class="lat-error" hidden></p>' +
+            '</div>' +
+            '<div class="lat-field">' +
+              '<label class="lat-label" for="' + uid + '-review">Review type</label>' +
+              '<input class="lat-input" id="' + uid + '-review" name="review_type" type="text" value="Workforce Cash Flow Assessment" readonly>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lat-actions">' +
+            '<button type="submit" class="lat-btn lat-btn--primary" data-slot="assess-submit">Discuss my estimate</button>' +
+          '</div>' +
+          '<div data-slot="assess-feedback" class="lat-note" hidden role="status" aria-live="polite"></div>' +
+        '</form>';
+
+      var iframeAssessmentHtml =
+        '<div data-slot="iframe-wrap">' +
+          '<iframe id="inline-' + LEAD_FORM_ID + '" data-form-id="' + LEAD_FORM_ID + '" data-form-name="[L&amp;A] Lead Intake" ' +
+            'title="Discuss My Estimate - Workforce Cash Flow Assessment" ' +
+            'style="width:100%;min-height:660px;border:1px solid var(--lat-border);border-radius:6px;background:#FFFFFF"></iframe>' +
+          '<div data-slot="iframe-fallback" class="lat-note" hidden>' +
+            '<strong>We could not confirm the form loaded.</strong> ' +
+            'Please try again or contact L&amp;A directly at <a class="lat-link" href="mailto:' + PRESTON_EMAIL + '">' + PRESTON_EMAIL + '</a>.' +
+            '<div class="lat-actions" style="margin-top:10px">' +
+              '<button type="button" class="lat-btn lat-btn--secondary lat-btn--sm" data-action="retry-iframe">Retry form</button>' +
+              '<a class="lat-btn lat-btn--primary lat-btn--sm" href="' + T.esc(bookingHref) + '" data-booking-link>Schedule a financial assessment</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      el.innerHTML =
+        '<div class="lat-card">' +
+          '<div class="lat-header">' +
+            '<p class="lat-eyebrow">Start a Review</p>' +
+            '<h2 class="lat-title">What decision are you working on?</h2>' +
+            '<p class="lat-lead">Start with the question. Choose what you need and we will show you the next step. You can use the public worksheets without sharing company records.</p>' +
+          '</div>' +
+
+          '<div class="lat-tabs" role="radiogroup" aria-label="Choose your review type" style="align-items:stretch">' +
+            intentCardsHtml +
+          '</div>' +
+
+          
+          '<div data-panel="find-savings">' +
+            '<div class="lat-note" data-slot="calc-context" hidden style="margin-top:0;margin-bottom:16px"></div>' +
+            '<div class="lat-grid" style="margin-bottom:16px">' +
+              '<div class="lat-field" data-field="industry">' +
+                '<label class="lat-label" for="' + uid + '-ind">Industry</label>' +
+                '<select class="lat-select" id="' + uid + '-ind" data-prefill="industry">' + indOptions + '</select>' +
+                '<p class="lat-hint" data-slot="sector-prompt" hidden></p>' +
+              '</div>' +
+              '<div class="lat-field" data-field="employees">' +
+                '<label class="lat-label" for="' + uid + '-emp">Approximate U.S. employees</label>' +
+                '<input class="lat-input" id="' + uid + '-emp" data-prefill="employees" type="text" inputmode="numeric" placeholder="e.g. 500">' +
+                '<p class="lat-error" data-slot="emp-err" hidden></p>' +
+              '</div>' +
+            '</div>' +
+            '<p class="lat-hint" style="margin-bottom:14px">Please keep employee names, personal details, payroll records, contracts and health information out of this form.</p>' +
+            (transport === "mock" ? mockAssessmentFormHtml : iframeAssessmentHtml) +
+          '</div>' +
+
+          
+          '<div data-panel="review-proposal" hidden>' +
+            '<div class="lat-empty" style="margin-top:0">' +
+              '<p class="lat-empty__title">Start with the ungated Proposal Comparison Worksheet</p>' +
+              '<p class="lat-hint">Use this worksheet with any provider to compare gross reduction, recurring fees, setup costs, budget overlap, employee effects and commercial incentives side by side. Confirm review availability with L&amp;A before sharing records.</p>' +
+              '<div class="lat-actions">' +
+                '<a class="lat-btn lat-btn--primary" href="' + T.esc(proposalHref) + '" data-action="open-proposal-ws">See how to evaluate a proposal</a>' +
+                '<a class="lat-btn lat-btn--secondary" href="mailto:' + PRESTON_EMAIL + '?subject=Proposal%20Comparison%20Availability">Email Preston</a>' +
+                '<a class="lat-btn lat-btn--ghost" href="' + T.esc(bookingHref) + '" data-booking-link>Schedule a financial assessment</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          
+          '<div data-panel="explain-shortfall" hidden>' +
+            '<div class="lat-empty" style="margin-top:0">' +
+              '<p class="lat-empty__title">Start with the ungated Monthly Reconciliation Worksheet</p>' +
+              '<p class="lat-hint">Compare actual cash retained against the prior arrangement, the original operating budget and the approved project forecast before expanding a rollout. Confirm review availability with L&amp;A before sharing records.</p>' +
+              '<div class="lat-actions">' +
+                '<a class="lat-btn lat-btn--primary" href="' + T.esc(reconcileHref) + '" data-action="open-reconcile-ws">See how to reconcile a shortfall</a>' +
+                '<a class="lat-btn lat-btn--secondary" href="mailto:' + PRESTON_EMAIL + '?subject=Monthly%20Reconciliation%20Question">Email Preston</a>' +
+                '<a class="lat-btn lat-btn--ghost" href="' + T.esc(bookingHref) + '" data-booking-link>Schedule a financial assessment</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          
+          '<hr class="lat-section-divider">' +
+          '<div data-slot="insights-optin">' +
+            '<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:0.92rem;font-weight:600">' +
+              '<input type="checkbox" id="' + uid + '-insights-cb" data-action="toggle-insights" style="width:20px;height:20px;margin-top:2px;flex:none">' +
+              '<span>Send me L&amp;A Insights by email. I can unsubscribe at any time.</span>' +
+            '</label>' +
+            '<p class="lat-hint" style="margin-top:4px;margin-left:30px">Optional and separate. Requesting an assessment or scheduling a call never enrolls you in research emails.</p>' +
+            '<div data-slot="insights-panel" hidden style="margin-top:12px;padding:14px;border:1px solid var(--lat-border);border-radius:6px;background:var(--lat-surface)"></div>' +
+          '</div>' +
+
+          
+          '<div class="lat-note" style="margin-top:18px">' +
+            '<strong>What happens next:</strong> ' +
+            'We follow up on the assumptions behind your estimate and share a records checklist so Finance can confirm eligibility, participation, fee terms and budget overlap. ' +
+            'No employee records are needed for an introduction. Request the written fee terms for the specific arrangement before committing. ' +
+            '<a class="lat-link" href="' + T.esc(disclosuresHref) + '">See fee terms and disclosures</a>.' +
+          '</div>' +
+
+          '<p class="lat-sr" role="status" aria-live="polite" data-slot="status"></p>' +
+        '</div>';
+    }
+
+    loadInitialContext();
+    buildMarkup();
+
+    var intentButtons = el.querySelectorAll("[data-intent]");
+    var panels = {
+      "find-savings": el.querySelector('[data-panel="find-savings"]'),
+      "review-proposal": el.querySelector('[data-panel="review-proposal"]'),
+      "explain-shortfall": el.querySelector('[data-panel="explain-shortfall"]')
+    };
+    var selInd = el.querySelector('[data-prefill="industry"]');
+    var inpEmp = el.querySelector('[data-prefill="employees"]');
+    var empErr = el.querySelector('[data-slot="emp-err"]');
+    var sectorPromptSlot = el.querySelector('[data-slot="sector-prompt"]');
+    var calcContextSlot = el.querySelector('[data-slot="calc-context"]');
+    var statusSlot = el.querySelector('[data-slot="status"]');
+    var insightsCb = el.querySelector('[data-action="toggle-insights"]');
+    var insightsPanel = el.querySelector('[data-slot="insights-panel"]');
+    var leadIframe = el.querySelector("#inline-" + LEAD_FORM_ID);
+    var iframeFallback = el.querySelector('[data-slot="iframe-fallback"]');
+    var iframeTimer = null;
+
+    function decorateBookingLinks() {
+      var links = el.querySelectorAll("[data-booking-link]");
+      var attr = collectAttributionParams();
+      for (var i = 0; i < links.length; i++) {
+        var base = links[i].getAttribute("href").split("?")[0];
+        var decorated = buildHighLevelUrl(base, {}, root.location ? root.location.search : "");
+        links[i].setAttribute("href", decorated);
+      }
+      return attr;
+    }
+
+    function updateSectorPrompt() {
+      var prompt = SECTOR_PROMPTS[state.industry] || "";
+      if (prompt) {
+        sectorPromptSlot.textContent = "Sector note: " + prompt;
+        sectorPromptSlot.hidden = false;
+      } else {
+        sectorPromptSlot.hidden = true;
+      }
+    }
+
+    function updateContextSummary() {
+      var indObj = T.INDUSTRY_MAP[state.industry];
+      var empNum = parseInt(state.employees || "0", 10) || 0;
+      if (!indObj && !empNum) {
+        calcContextSlot.hidden = true;
+        return;
+      }
+      calcContextSlot.hidden = false;
+      calcContextSlot.innerHTML =
+        '<strong>Carried from your screen:</strong> ' +
+        'Industry: ' + T.esc(indObj ? indObj.label : "Not selected") + ' | ' +
+        'Approximate U.S. employees: ' + T.esc(empNum ? empNum.toLocaleString("en-US") : "Not entered") + '. ' +
+        'Both fields remain editable below.';
+    }
+
+    function buildLeadIframeUrl() {
+      var fields = {};
+      var naicsLabel = NAICS_LABELS[state.industry] || "";
+      if (naicsLabel) fields.industry = naicsLabel;
+      var empNum = parseInt(state.employees || "0", 10) || 0;
+      if (empNum > 0) fields[LEAD_EMP_KEY] = String(empNum);
+      return buildHighLevelUrl(LEAD_FORM_BASE, fields);
+    }
+
+    function syncLeadIframe(forceReload) {
+      if (transport !== "iframe" || !leadIframe) return;
+      var nextUrl = buildLeadIframeUrl();
+      if (!forceReload && state.lastIframeSrc === nextUrl) return;
+      state.lastIframeSrc = nextUrl;
+      if (iframeFallback) iframeFallback.hidden = true;
+      clearTimeout(iframeTimer);
+      iframeTimer = setTimeout(function () {
+        if (iframeFallback) iframeFallback.hidden = false;
+      }, iframeTimeoutMs);
+      leadIframe.setAttribute("src", nextUrl);
+      ensureEmbedScriptLoaded();
+    }
+
+    if (leadIframe) {
+      leadIframe.addEventListener("load", function () {
+        clearTimeout(iframeTimer);
+        if (iframeFallback) iframeFallback.hidden = true;
+      });
+      leadIframe.addEventListener("error", function () {
+        clearTimeout(iframeTimer);
+        if (iframeFallback) iframeFallback.hidden = false;
+      });
+    }
+
+    function setIntent(rawIntent, fromUser) {
+      var nextIntent = toInternalIntent(rawIntent);
+      if (!nextIntent || !panels[nextIntent]) return;
+      state.intent = nextIntent;
+      var shortName = toShortIntent(nextIntent);
+      el.setAttribute("data-la-active-intent", shortName);
+      var host = el.closest && el.closest("[data-la-intake]");
+      if (host) host.setAttribute("data-la-active-intent", shortName);
+      Object.keys(panels).forEach(function (k) {
+        panels[k].hidden = k !== nextIntent;
+      });
+      for (var i = 0; i < intentButtons.length; i++) {
+        var active = intentButtons[i].getAttribute("data-intent") === nextIntent;
+        intentButtons[i].setAttribute("aria-checked", active ? "true" : "false");
+        intentButtons[i].setAttribute("aria-selected", active ? "true" : "false");
+      }
+      if (nextIntent === "find-savings") {
+        syncLeadIframe(false);
+      }
+      if (fromUser) {
+        T.trackEvent({ event: "intake_intent_select", tool: "intake", intent: nextIntent });
+        statusSlot.textContent = "Selected review type: " + nextIntent.replace("-", " ") + ".";
+      }
+    }
+
+    function renderInsightsPanel() {
+      if (!state.insightsChecked) {
+        insightsPanel.hidden = true;
+        insightsPanel.innerHTML = "";
+        return;
+      }
+      insightsPanel.hidden = false;
+      if (transport === "mock") {
+        insightsPanel.innerHTML =
+          '<form data-form="mock-insights" novalidate>' +
+            '<div class="lat-grid">' +
+              '<div class="lat-field" data-field="ins-name"><label class="lat-label" for="' + uid + '-ins-name">First name (optional)</label><input class="lat-input" id="' + uid + '-ins-name" name="first_name" type="text"></div>' +
+              '<div class="lat-field" data-field="ins-email"><label class="lat-label" for="' + uid + '-ins-email">Email for L&amp;A Insights</label><input class="lat-input" id="' + uid + '-ins-email" name="email" type="email" required><p class="lat-error" hidden></p></div>' +
+            '</div>' +
+            '<div class="lat-actions" style="margin-top:12px"><button type="submit" class="lat-btn lat-btn--secondary lat-btn--sm" data-slot="ins-submit">Subscribe to L&amp;A Insights</button></div>' +
+            '<div data-slot="ins-feedback" class="lat-note" hidden role="status" aria-live="polite"></div>' +
+          '</form>';
+      } else {
+        var insUrl = buildHighLevelUrl(INSIGHTS_FORM_BASE, {});
+        insightsPanel.innerHTML =
+          '<iframe id="inline-' + INSIGHTS_FORM_ID + '" data-form-id="' + INSIGHTS_FORM_ID + '" data-form-name="[L&amp;A] Insights Subscribe" ' +
+            'title="Subscribe to L&amp;A Insights" src="' + T.esc(insUrl) + '" ' +
+            'style="width:100%;min-height:280px;border:none;border-radius:4px;background:#FFFFFF"></iframe>';
+        ensureEmbedScriptLoaded();
+      }
+    }
+
+    el.addEventListener("click", function (e) {
+      var intentBtn = e.target.closest("[data-intent]");
+      if (intentBtn) {
+        setIntent(intentBtn.getAttribute("data-intent"), true);
+        return;
+      }
+      var actBtn = e.target.closest("[data-action]");
+      if (!actBtn) return;
+      var act = actBtn.getAttribute("data-action");
+      if (act === "retry-iframe") {
+        syncLeadIframe(true);
+        T.trackEvent({ event: "intake_action", tool: "intake", action: "retry_iframe" });
+      } else if (act === "open-proposal-ws") {
+        T.trackEvent({ event: "intake_cta_click", tool: "intake", action: "open_proposal_worksheet", intent: "review-proposal" });
+      } else if (act === "open-reconcile-ws") {
+        T.trackEvent({ event: "intake_cta_click", tool: "intake", action: "open_reconciliation_worksheet", intent: "explain-shortfall" });
+      }
+    });
+
+    selInd.addEventListener("change", function () {
+      state.industry = selInd.value;
+      updateSectorPrompt();
+      updateContextSummary();
+      syncLeadIframe(false);
+    });
+
+    inpEmp.addEventListener("input", function () {
+      var raw = inpEmp.value.replace(/[^0-9]/g, "");
+      if (raw.length > 7) raw = raw.slice(0, 7);
+      state.employees = raw;
+      inpEmp.value = raw ? Number(raw).toLocaleString("en-US") : "";
+      if (raw && parseInt(raw, 10) > 0) {
+        empErr.hidden = true;
+        inpEmp.removeAttribute("aria-invalid");
+      }
+      updateContextSummary();
+      syncLeadIframe(false);
+    });
+
+    insightsCb.addEventListener("change", function () {
+      state.insightsChecked = Boolean(insightsCb.checked);
+      renderInsightsPanel();
+      T.trackEvent({ event: "intake_action", tool: "intake", action: state.insightsChecked ? "insights_optin_open" : "insights_optin_close" });
+    });
+
+    el.addEventListener("submit", function (e) {
+      var form = e.target;
+      if (!form || !form.getAttribute) return;
+      var formType = form.getAttribute("data-form");
+      if (!formType) return;
+      e.preventDefault();
+
+      if (formType === "mock-assessment") {
+        if (state.submittingAssessment || state.assessmentSubmitted) return; // Suppress duplicates
+        var nameInp = form.querySelector('input[name="full_name"]');
+        var emailInp = form.querySelector('input[name="email"]');
+        var coInp = form.querySelector('input[name="company_name"]');
+        var fb = form.querySelector('[data-slot="assess-feedback"]');
+        var btn = form.querySelector('[data-slot="assess-submit"]');
+
+        var ok = true;
+        var setErr = function (fieldKey, msg) {
+          var wrap = form.querySelector('[data-field="' + fieldKey + '"]');
+          if (!wrap) return;
+          var errEl = wrap.querySelector(".lat-error");
+          if (msg) {
+            wrap.classList.add("lat-field--error");
+            errEl.textContent = msg;
+            errEl.hidden = false;
+            ok = false;
+          } else {
+            wrap.classList.remove("lat-field--error");
+            errEl.hidden = true;
+          }
+        };
+
+        var nameVal = nameInp ? nameInp.value.trim() : "";
+        var emailVal = emailInp ? emailInp.value.trim() : "";
+        var coVal = coInp ? coInp.value.trim() : "";
+
+        setErr("name", nameVal ? "" : "Enter your name so we know who to reply to.");
+        setErr("email", isValidEmail(emailVal) ? "" : "Enter a valid email address so we can respond.");
+        setErr("company", coVal ? "" : "Enter a company or organization label.");
+        if (!ok) return;
+
+        var attr = collectAttributionParams(root.location ? root.location.search : "");
+        var fields = Object.assign({}, attr, {
+          full_name: nameVal,
+          email: emailVal,
+          company_name: coVal,
+          industry: NAICS_LABELS[state.industry] || "",
+          intent: state.intent
+        });
+        if (state.employees) {
+          var empNum = parseInt(state.employees, 10);
+          if (!isNaN(empNum) && empNum > 0) fields[LEAD_EMP_KEY] = empNum;
+        }
+        var payload = { formId: LEAD_FORM_ID, fields: fields };
+
+        state.submittingAssessment = true;
+        if (btn) btn.disabled = true;
+        var handler = mockHandlers && typeof mockHandlers.submitAssessment === "function"
+          ? mockHandlers.submitAssessment
+          : function () { return Promise.resolve({ ok: true }); };
+
+        Promise.resolve(handler(payload)).then(function (res) {
+          state.submittingAssessment = false;
+          if (res && res.ok) {
+            state.assessmentSubmitted = true;
+            if (fb) {
+              fb.hidden = false;
+              fb.textContent = "We received your request and will follow up within one business day.";
+            }
+            T.trackEvent({ event: "intake_submit", tool: "intake", intent: state.intent, status: "ok" });
+          } else {
+            if (btn) btn.disabled = false;
+            if (fb) {
+              fb.hidden = false;
+              fb.textContent = "We could not confirm receipt right now. Your entries are still here; try again or email " + PRESTON_EMAIL + ".";
+            }
+            T.trackEvent({ event: "intake_submit", tool: "intake", intent: state.intent, status: "error" });
+          }
+        }).catch(function () {
+          state.submittingAssessment = false;
+          if (btn) btn.disabled = false;
+          if (fb) {
+            fb.hidden = false;
+            fb.textContent = "We could not confirm receipt right now. Your entries are still here; try again or email " + PRESTON_EMAIL + ".";
+          }
+        });
+      } else if (formType === "mock-insights") {
+        if (state.submittingInsights || state.insightsSubmitted) return;
+        var insEmailInp = form.querySelector('input[name="email"]');
+        var insNameInp = form.querySelector('input[name="first_name"]');
+        var insFb = form.querySelector('[data-slot="ins-feedback"]');
+        var insBtn = form.querySelector('[data-slot="ins-submit"]');
+        var insEmail = insEmailInp ? insEmailInp.value.trim() : "";
+        var insWrap = form.querySelector('[data-field="ins-email"]');
+        var insErr = insWrap ? insWrap.querySelector(".lat-error") : null;
+        if (!isValidEmail(insEmail)) {
+          if (insWrap) insWrap.classList.add("lat-field--error");
+          if (insErr) {
+            insErr.textContent = "Enter a valid email address so we can send L&A Insights.";
+            insErr.hidden = false;
+          }
+          return;
+        }
+        if (insWrap) insWrap.classList.remove("lat-field--error");
+        if (insErr) insErr.hidden = true;
+
+        var insAttr = collectAttributionParams(root.location ? root.location.search : "");
+        var insPayload = {
+          formId: INSIGHTS_FORM_ID,
+          fields: Object.assign({}, insAttr, {
+            first_name: insNameInp ? insNameInp.value.trim() : "",
+            email: insEmail
+          })
+        };
+        state.submittingInsights = true;
+        if (insBtn) insBtn.disabled = true;
+        var insHandler = mockHandlers && typeof mockHandlers.submitInsights === "function"
+          ? mockHandlers.submitInsights
+          : function () { return Promise.resolve({ ok: true }); };
+
+        Promise.resolve(insHandler(insPayload)).then(function (res) {
+          state.submittingInsights = false;
+          if (res && res.ok) {
+            state.insightsSubmitted = true;
+            if (insFb) {
+              insFb.hidden = false;
+              insFb.textContent = "You are subscribed to L&A Insights.";
+            }
+            T.trackEvent({ event: "insights_subscribe", tool: "intake", status: "ok" });
+          } else {
+            if (insBtn) insBtn.disabled = false;
+            if (insFb) {
+              insFb.hidden = false;
+              insFb.textContent = "We could not confirm your subscription right now. Please try again.";
+            }
+          }
+        }).catch(function () {
+          state.submittingInsights = false;
+          if (insBtn) insBtn.disabled = false;
+          if (insFb) {
+            insFb.hidden = false;
+            insFb.textContent = "We could not confirm your subscription right now. Please try again.";
+          }
+        });
+      }
+    });
+
+    root.addEventListener("la:select-intent", function (e) {
+      if (!e || !e.detail) return;
+      var nextIntent = toInternalIntent(e.detail.intent);
+      if (nextIntent) {
+        if (e.detail.industry) {
+          var mapped = T.resolveIndustryKey(e.detail.industry);
+          if (mapped) state.industry = mapped;
+          if (/^\d/.test(String(e.detail.industry))) state.naics = String(e.detail.industry);
+        }
+        if (e.detail.employees) {
+          state.employees = String(e.detail.employees).replace(/[^0-9]/g, "");
+        }
+        if (e.detail.industry || e.detail.employees) state.hasToolHandoff = true;
+        selInd.value = state.industry || "";
+        inpEmp.value = state.employees ? Number(state.employees).toLocaleString("en-US") : "";
+        updateSectorPrompt();
+        updateContextSummary();
+        setIntent(nextIntent, false);
+        syncLeadIframe(false);
+      }
+    });
+
+    loadInitialContext();
+    selInd.value = state.industry || "";
+    inpEmp.value = state.employees ? Number(state.employees).toLocaleString("en-US") : "";
+    decorateBookingLinks();
+    updateSectorPrompt();
+    updateContextSummary();
+    setIntent(state.intent, false);
+    renderInsightsPanel();
+    syncLeadIframe(false);
+
+    return {
+      getState: function () { return Object.assign({}, state); },
+      setIntent: function (i) { setIntent(toInternalIntent(i) || "find-savings", false); },
+      setMockHandlers: function (h) { mockHandlers = h || null; }
+    };
+  }
+
+  T.register("intake", mountIntake);
+  T.intakeHelpers = {
+    LEAD_FORM_ID: LEAD_FORM_ID,
+    LEAD_FORM_BASE: LEAD_FORM_BASE,
+    LEAD_EMP_KEY: LEAD_EMP_KEY,
+    INSIGHTS_FORM_ID: INSIGHTS_FORM_ID,
+    INSIGHTS_FORM_BASE: INSIGHTS_FORM_BASE,
+    NAICS_LABELS: NAICS_LABELS,
+    SECTOR_PROMPTS: SECTOR_PROMPTS,
+    ATTR_KEYS: ATTR_KEYS,
+    collectAttributionParams: collectAttributionParams,
+    buildHighLevelUrl: buildHighLevelUrl,
+    toInternalIntent: toInternalIntent,
+    toShortIntent: toShortIntent,
+    isValidEmail: isValidEmail
+  };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+;
+;(function(){if(window.LATools&&typeof window.LATools.mountAll==='function'){window.LATools.mountAll();}})();
+</script>
