@@ -1,3 +1,5 @@
+<title>Insights | Leahy &amp; Associates</title>
+<script>(function(){try{var s=window.location.search;if(!s||s.length<2)return;var q=new URLSearchParams(s),keep=new URLSearchParams(),inb={},changed=false;q.forEach(function(v,k){var lk=k.toLowerCase();if(lk.indexOf("utm_")===0||lk==="asset_id"||lk==="for"||lk==="intent"||lk==="la_preview"||lk==="gclid"||lk==="gbraid"||lk==="wbraid"||lk==="fbclid"||lk==="li_fat_id"||lk==="msclkid"){keep.append(k,v);}else{changed=true;if(lk==="employees"||lk==="total"||lk==="naics"||lk==="group"||lk==="industry")inb[lk]=v;}});if(Object.keys(inb).length){window.__LA_INBOUND_CTX__=inb;}if(changed&&window.history&&window.history.replaceState){var qs=keep.toString();window.history.replaceState(null,"",window.location.pathname+(qs?"?"+qs:"")+(window.location.hash||""));}}catch(e){}})();</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC3XXG2K');</script>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NC3XXG2K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6,12 +8,15 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400..500&display=swap"></noscript>
 <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("la-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}d.setAttribute("data-la-theme",t);}catch(e){}})();</script>
 <style id="la-band-fix">
+html,body{margin:0 !important;padding:0 !important;}
 .hl_page-preview--content .c-section:has(.custom-code-container),
 .hl_page-preview--content .c-section:has(.custom-code-container) > .inner,
 .hl_page-preview--content .c-section:has(.custom-code-container) .c-row,
 .hl_page-preview--content .c-section:has(.custom-code-container) .c-row > .inner,
 .hl_page-preview--content .c-section:has(.custom-code-container) .c-column,
-.hl_page-preview--content .c-section:has(.custom-code-container) .c-column > .inner{padding-top:0 !important;margin-top:0 !important;}
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-column > .inner,
+.hl_page-preview--content .c-section:has(.custom-code-container) .c-custom-code,
+.hl_page-preview--content .c-section:has(.custom-code-container) .custom-code-container{padding:0 !important;margin:0 !important;max-width:none !important;}
 </style>
 <style id="la-core-styles">
 :root{
@@ -385,6 +390,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 .la-booking__frame iframe{display:block;width:100%;min-height:760px;border:0;}
 .la-booking__alt{margin-top:14px;font-size:var(--la-small);color:var(--la-muted);}
 @media (max-width:599px){.la-booking__frame iframe{min-height:820px;}}
+.la-booking__frame{min-height:762px;}
+.la-booking__frame iframe#la-booking-frame{position:relative !important;left:auto !important;top:auto !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;}
+@media (max-width:599px){.la-booking__frame{min-height:822px;}}
 
 /* Numeric table alignment */
 .la-table th.la-num,.la-table td.la-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -507,7 +515,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     </div>
   </div>
 
-  <div class="la-drawer" id="la-mobile-drawer" hidden>
+</header>
+
+<div class="la-root la-drawer" id="la-mobile-drawer" hidden>
     <div class="la-drawer__top">
       <a class="la-logo" href="/" aria-label="Leahy &amp; Associates home">
         <span class="la-logo__text">Leahy &amp; Associates</span>
@@ -557,42 +567,56 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
         <li><a href="/#contact" data-la-drawer-link>Contact</a></li>
       </ul>
     </div>
+</div>
+<main class="la-root" id="la-main" tabindex="-1">
+<section class="la-page-hero" aria-labelledby="la-page-title">
+  <div class="la-container">
+    <nav aria-label="Breadcrumb">
+      <ol class="la-breadcrumb">
+        <li><a href="/">Home</a></li>
+        <li aria-current="page">Insights</li>
+      </ol>
+    </nav>
+    <p class="la-eyebrow">L&amp;A · Insights</p>
+    <h1 class="la-h1" id="la-page-title">Insights</h1>
+    <p class="la-lead">The Value Gap: insights from L&amp;A on capital allocation, ownership and the economics that traditional value creation plans overlook.</p>
   </div>
-</header>
-<main class="la-root la-page" id="la-main">
-  <section class="la-hero">
-    <div class="la-container la-hero__inner">
-      <p class="la-eyebrow">Leahy &amp; Associates · Workforce Cash Flow Research</p>
-      <h1 class="la-h1">The Value Gap</h1>
-      <p class="la-hero__sub">Which cash opportunity has nobody accountable for it? Which one has two? We look at the assumptions behind operating plans and the evidence that could change a decision.</p>
+</section>
+
+<section class="la-section" id="articles" aria-labelledby="la-ins-title">
+  <div class="la-container">
+    <div class="la-narrow la-stack">
+      <p class="la-eyebrow">Article directory</p>
+      <h2 class="la-h2" id="la-ins-title">Perspectives on capital allocation, ownership and the economics that traditional value creation plans overlook.</h2>
+      <p class="la-lead">Each article starts with a decision a finance leader has to make, then shows the assumptions, the evidence to request and the owner who should check the result.</p>
     </div>
-  </section>
-  <section class="la-section" id="articles">
-    <div class="la-container">
-      <h2 class="la-h2">Start with the decision in front of you</h2>
-      <ul>
-        <li><strong>Restaurant operations.</strong> The labor ratio improved while expense rose. <a href="/post/restaurant-labor-cost-percentage-2026">Where did the cash go?</a></li>
-        <li><strong>Home healthcare.</strong> A payment increase can still leave a branch short. <a href="/post/2027-home-health-payment-update-labor-costs-staffing-cash-flow">Test the change per paid hour.</a></li>
-        <li><strong>Private equity.</strong> Two initiatives show the same annual upside. <a href="/post/pe-portfolio-labor-cost-capital-allocation">Which should get the team's time first?</a></li>
-        <li><strong>Budget review.</strong> An April start and an existing renewal change the math. <a href="/post/q1-2027-budget-lock-employer-benefits-costs">How much belongs in this year's plan?</a></li>
-        <li><strong>Employer taxes.</strong> A change in the wage base affects employees differently. <a href="/post/employer-fica-tax-2027-section-125">Which wages should Finance check?</a></li>
+    <div class="la-insights-directory" id="research" data-la-insights-directory data-la-blog-container="insights-articles" style="margin-top:28px;padding:28px;border:1px solid var(--la-rule, rgba(11,35,64,.14));border-top:3px solid #E39D16;border-radius:6px">
+      <!-- HighLevel blog listing mounts here. No placeholder articles. -->
+      <p class="la-eyebrow" style="margin-bottom:8px">In this directory</p>
+      <p style="margin:0 0 16px">Published L&amp;A articles and research notes appear here as they are released. Until then, these pages cover the same questions.</p>
+      <ul class="la-stack" style="list-style:none;margin:0;padding:0;display:grid;gap:12px">
+        <li><a class="la-arrow-link" href="/healthcare-affordability" data-la-track="insights_directory_healthcare">Healthcare Affordability <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a class="la-arrow-link" href="/our-approach" data-la-track="insights_directory_approach">Our Approach <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a class="la-arrow-link" href="/estimates" data-la-track="insights_directory_estimates">Estimates &amp; Assumptions <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a class="la-arrow-link" href="/sample-cfo-review" data-la-track="insights_directory_sample">Sample CFO Review <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
     </div>
-  </section>
-  <section class="la-section la-section--alt" id="research">
-    <div class="la-container">
-      <h2 class="la-h2">How we test an assumption</h2>
-      <p>We start with a decision a management team could make differently. We identify the source, separate reported figures from our calculations and explain what could reverse the conclusion. Where an example is hypothetical, we label it.</p>
-      <p><a href="/meet-the-team#perspective">Read the managing partner's perspective</a> · <a href="/payroll-tax-review#compare">Try the proposal comparison</a></p>
+  </div>
+</section>
+
+<section class="la-section la-section--alt la-section--compact" id="contact" aria-labelledby="la-contact-title">
+  <div class="la-container">
+    <div class="la-narrow la-stack">
+      <p class="la-eyebrow">Start a review</p>
+      <h2 class="la-h2" id="la-contact-title">What are you trying to decide?</h2>
+      <p class="la-lead">We can start with the business question. No employee records are needed for an introduction.</p>
+      <div class="la-actions">
+        <a class="la-btn la-btn--primary" href="/#business-case" data-la-track="insights_start_review">Start a review</a>
+        <a class="la-btn la-btn--secondary" href="/booking" data-la-booking-link data-la-track="insights_schedule">Schedule a financial assessment</a>
+      </div>
     </div>
-  </section>
-  <section class="la-section" id="la-ins-subscribe">
-    <div class="la-container">
-      <h2 class="la-h2">Get the next L&amp;A analysis</h2>
-      <p>Receive practical questions and financial comparisons for your next operating review. Unsubscribe at any time.</p>
-      <iframe src="https://api.leadconnectorhq.com/widget/form/X8ls71MPffdFXoiQF8ra" style="width:100%;max-width:560px;height:420px;border:none;border-radius:8px" title="Subscribe to L&amp;A Insights by email"></iframe>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 <footer class="la-root la-footer" data-la-footer>
   <div class="la-container">
@@ -666,3 +690,247 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var STORAGE_KEY = "la-theme";
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function currentTheme() {
+    return root.getAttribute("data-la-theme") || (media && media.matches ? "dark" : "light");
+  }
+
+  function syncThemeButtons() {
+    var t = currentTheme();
+    var next = t === "dark" ? "light" : "dark";
+    document.querySelectorAll("[data-la-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-label", "Switch to " + next + " theme");
+      btn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+    });
+  }
+
+  function setTheme(t) {
+    root.setAttribute("data-la-theme", t);
+    try { window.localStorage.setItem(STORAGE_KEY, t); } catch (e) {}
+    syncThemeButtons();
+  }
+
+  document.querySelectorAll("[data-la-theme-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setTheme(currentTheme() === "dark" ? "light" : "dark");
+    });
+  });
+  syncThemeButtons();
+
+  /* Stamp data-label from <thead> headers onto <td> cells for mobile stacked-card tables */
+  function stampTableLabels(scope) {
+    (scope || document).querySelectorAll("table.la-table, [data-la-tool] table.lat-table").forEach(function (tbl) {
+      var headers = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function (th) {
+        return (th.textContent || "").replace(/\s+/g, " ").trim();
+      });
+      if (!headers.length) return;
+      tbl.querySelectorAll("tbody tr").forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (cell, idx) {
+          if (cell.tagName === "TD" && headers[idx] && !cell.getAttribute("data-label")) {
+            cell.setAttribute("data-label", headers[idx]);
+          }
+        });
+      });
+    });
+  }
+  stampTableLabels(document);
+  window.__laStampTableLabels = stampTableLabels;
+  if (typeof MutationObserver !== "undefined") {
+    var mo = new MutationObserver(function () { stampTableLabels(document); });
+    document.querySelectorAll("[data-la-tool]").forEach(function (el) {
+      mo.observe(el, { childList: true, subtree: true });
+    });
+  }
+
+  /* Footer year */
+  var y = String(new Date().getFullYear());
+  document.querySelectorAll("[data-la-year]").forEach(function (el) {
+    if (Number(y) >= 2026) el.textContent = y;
+  });
+
+  /* Dropdown menus */
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll("[data-la-dropdown]"));
+  function closeAllDropdowns(except) {
+    dropdowns.forEach(function (item) {
+      if (item === except) return;
+      item.removeAttribute("data-open");
+      var btn = item.querySelector("[data-la-dropdown-toggle]");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  dropdowns.forEach(function (item) {
+    var btn = item.querySelector("[data-la-dropdown-toggle]");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = item.getAttribute("data-open") === "true";
+      closeAllDropdowns(open ? null : item);
+      if (!open) {
+        item.setAttribute("data-open", "true");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("[data-la-dropdown]")) closeAllDropdowns(null);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeAllDropdowns(null);
+      closeDrawer();
+    }
+  });
+
+  /* Mobile drawer */
+  var drawer = document.getElementById("la-mobile-drawer");
+  var openBtn = document.querySelector("[data-la-drawer-open]");
+  var closeBtn = document.querySelector("[data-la-drawer-close]");
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.hidden = false;
+    if (openBtn) openBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeDrawer() {
+    if (!drawer || drawer.hidden) return;
+    drawer.hidden = true;
+    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    if (openBtn) openBtn.focus();
+  }
+  if (openBtn) openBtn.addEventListener("click", openDrawer);
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  if (drawer) {
+    drawer.querySelectorAll("[data-la-drawer-link]").forEach(function (a) {
+      a.addEventListener("click", closeDrawer);
+    });
+  }
+
+  /* Intake intent switcher + safe attribution pass-through */
+  var intake = document.querySelector("[data-la-intake]");
+  if (intake) {
+    var btns = Array.prototype.slice.call(intake.querySelectorAll("[data-la-intent-btn]"));
+    var notes = Array.prototype.slice.call(intake.querySelectorAll("[data-la-intent-note]"));
+    function selectIntent(intent) {
+      intake.setAttribute("data-la-active-intent", intent);
+      btns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-la-intent-btn") === intent ? "true" : "false");
+      });
+      notes.forEach(function (n) {
+        n.hidden = n.getAttribute("data-la-intent-note") !== intent;
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        selectIntent(b.getAttribute("data-la-intent-btn"));
+      });
+    });
+    window.addEventListener("la:select-intent", function (ev) {
+      if (ev && ev.detail && ev.detail.intent) selectIntent(ev.detail.intent);
+    });
+
+    /* Preserve inbound utm_* and asset_id on HighLevel iframe without adding PII or headcount to analytics */
+    var ifr = intake.querySelector("[data-la-intake-iframe]");
+    if (ifr) {
+      try {
+        var pageParams = new URLSearchParams(window.location.search);
+        var forward = new URLSearchParams();
+        ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","asset_id","intent","industry"].forEach(function (k) {
+          var v = pageParams.get(k);
+          if (v) forward.set(k, v);
+        });
+        if (forward.toString()) {
+          ifr.src = ifr.src.split("?")[0] + "?" + forward.toString();
+        }
+      } catch (e) {}
+    }
+  }
+
+  /* Privacy-safe analytics hooks (never send headcount, dollar amounts, PII or free text) */
+  /* v2 P0: gtag command format. GTM-NC3XXG2K forwards Arguments-object commands only. */
+  function laGtagShim() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(arguments);
+  }
+  if (typeof window.gtag !== "function") window.gtag = laGtagShim;
+  function pushEvent(name, data) {
+    var params = Object.assign({ la_page: window.location.pathname }, data || {});
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === "function" && window.gtag !== laGtagShim) {
+      window.gtag("event", name, params);
+      return;
+    }
+    window.dataLayer.push(function () { return arguments; }.apply(null, ["event", name, params]));
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("[data-la-track]");
+    if (!el) return;
+    pushEvent("la_cta_click", { la_cta: el.getAttribute("data-la-track") });
+  });
+
+  /* HighLevel form lead tracking (supports both static and dynamically mounted intake iframes) */
+  if (!window.__laHlLeadTracking) {
+    window.__laHlLeadTracking = true;
+    var leadSent = false;
+    var bookSent = false;
+    var insightsSent = false;
+    window.addEventListener("message", function (e) {
+      var ok = false;
+      try { ok = /(^|\.)leadconnectorhq\.com$|(^|\.)msgsndr\.com$|(^|\.)monolithic\.marketing$/.test(new URL(e.origin).hostname); } catch (x) { ok = false; }
+      if (!ok) return;
+      var m = e.data;
+      if (typeof m === "string") {
+        if (m.charAt(0) !== "[") return;
+        try { m = JSON.parse(m); } catch (x) { return; }
+      }
+      if (!Array.isArray(m)) return;
+
+      /* v2 P0: route by the iframe that sent the message (e.source), never by message name alone.
+         The default HighLevel calendar posts ["set-sticky-contacts","_ud",...] after a booking. */
+      function fromFrame(f) { return !!(f && e.source && e.source === f.contentWindow); }
+      function bookingFrames() {
+        return Array.prototype.slice.call(document.querySelectorAll('#la-booking-frame, iframe[src*="widget/booking"]'));
+      }
+      var isBookingSource = bookingFrames().some(fromFrame);
+      var isSticky = m[0] === "set-sticky-contacts" && m[1] === "_ud" && m[3] === "U7ttsLZoGzbxz7iGAU8H";
+
+      if (isBookingSource) {
+        if (!bookSent && (m[0] === "msgsndr-booking-complete" || isSticky)) {
+          bookSent = true;
+          pushEvent("generate_lead", { form_id: "aB8n61kunls7nQjt4kBN", form_name: "LA Booking Calendar", lead_source: "hl_booking_iframe", la_cta: "financial_assessment_booking", la_page: window.location.pathname });
+        }
+        return;
+      }
+
+      if (!isSticky) return;
+
+      var intakeIfr = document.querySelector('iframe[data-la-intake-iframe], iframe[data-form-id="BRcYtxTQ9Yg0ahmw8mEM"], iframe[id="inline-BRcYtxTQ9Yg0ahmw8mEM"]');
+      if (!leadSent && fromFrame(intakeIfr)) {
+        leadSent = true;
+        var p = { form_id: "BRcYtxTQ9Yg0ahmw8mEM", form_name: "LA Lead Intake", lead_source: "hl_intake_iframe", la_page: window.location.pathname };
+        pushEvent("generate_lead", p);
+        pushEvent("form_submit", p);
+        return;
+      }
+
+      var insightsIfr = document.querySelector('iframe[data-form-id="X8ls71MPffdFXoiQF8ra"], iframe[id="inline-X8ls71MPffdFXoiQF8ra"]');
+      if (!insightsSent && fromFrame(insightsIfr)) {
+        insightsSent = true;
+        pushEvent("generate_lead", { form_id: "X8ls71MPffdFXoiQF8ra", form_name: "LA Insights Subscribe", lead_source: "hl_insights_iframe", la_cta: "insights_subscribe", la_page: window.location.pathname });
+      }
+    });
+  }
+})();
+</script>
