@@ -613,7 +613,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
           <a class="la-arrow-link" href="/estimates" data-la-track="industries-business-services_decision_support">See what changes an estimate <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
-      <p class="la-muted" style="margin-top:16px">The operating tests above describe the company review that follows an initial screen. The calculator below runs an illustrative scenario using your stated assumptions.</p>
+      <p class="la-muted" style="margin-top:16px">The operating tests above describe the company review that follows an initial screen.</p>
     </div>
   </div>
 </section>
@@ -623,13 +623,13 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     <div class="la-narrow la-stack">
       <p class="la-eyebrow">Interactive tool</p>
       <h2 class="la-h2" id="opportunity-calculator-title">Initial screen for business services</h2>
-      <p class="la-lead">Start with your sector and approximate U.S. employee count to build an illustrative scenario with your own assumptions. You can change the sector at any time; the operating tests above happen during the company review that follows.</p>
+      <p class="la-lead">Start with your sector and approximate U.S. employee count to build an illustrative scenario. You can change the sector at any time; the operating tests above happen during the company review that follows.</p>
     </div>
     <div class="la-tool-mount" data-la-tool="company-screen" data-la-mode="scenario" data-la-intake-target="#business-case" data-la-intake-href="#business-case" data-la-assumptions-href="/estimates" data-la-single-href="/#opportunity-calculator" data-la-industry="business-services" data-la-preset="business-services">
       <div class="la-tool-mount__fallback">
         <h3 class="la-h3">Business services assumptions screen</h3>
-        <p>Enter your U.S. employee count and company-specific assumptions to build a printable scenario without sharing private records.</p>
-        <p class="la-muted">Your assumptions · Illustrative scenario. Complete the assumptions to see a scenario, or review the assumptions checklist with Finance.</p>
+        <p>Enter your U.S. employee count to build a printable scenario without sharing private records.</p>
+        <p class="la-muted">Review the assumptions checklist with Finance.</p>
         <div class="la-actions" style="margin-top:8px">
           <a class="la-btn la-btn--primary" href="#business-case">Discuss my estimate</a>
           <a class="la-arrow-link" href="/estimates">How we calculated this <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -2832,6 +2832,37 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
   var STORAGE_KEY = "la_company_screen_v1";
 
+  var BENCHMARK_CONFIG = {
+    defaultAnnualNetPerEmployee: 436,
+    byIndustry: {
+      "restaurants": 342.65
+    }
+  };
+
+  function benchmarkMoney(amount) {
+    return "$" + Number(amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function calculateBenchmark(employees, industry) {
+    var parsed = M.parseWholeCount(employees, false);
+    if (!parsed.ok) return { ok: false, error: parsed.error };
+    var map = BENCHMARK_CONFIG.byIndustry;
+    var perEmployee = Object.prototype.hasOwnProperty.call(map, industry) ? map[industry] : BENCHMARK_CONFIG.defaultAnnualNetPerEmployee;
+    var annualCents = parsed.intValue * Math.round(perEmployee * 100);
+    var monthlyCents = Math.round(annualCents / 12);
+    return {
+      ok: true,
+      employees: parsed.intValue,
+      annual: annualCents / 100,
+      monthly: monthlyCents / 100,
+      display: {
+        employees: Number(parsed.intValue).toLocaleString("en-US"),
+        annualExact: benchmarkMoney(annualCents / 100),
+        monthlyExact: benchmarkMoney(monthlyCents / 100)
+      }
+    };
+  }
+
   function mountCompanyScreen(el, options) {
 
 
@@ -2845,23 +2876,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     }
     return false;
   }
-    var mode = el.getAttribute("data-la-mode") || options.mode || "scenario";
-    var verifiedConfig = null;
-    if (mode === "verified") {
-      var ve = el.getAttribute("data-la-eligible");
-      var vp = el.getAttribute("data-la-participation");
-      var vr = el.getAttribute("data-la-rate");
-      if (ve && vp && vr) {
-        verifiedConfig = {
-          eligiblePct: ve,
-          participationPct: vp,
-          annualNetPerParticipant: vr,
-          feeNote: el.getAttribute("data-la-fee-note") || "after the fees shown here"
-        };
-      } else {
-        mode = "scenario";
-      }
-    }
+    var mode = "quick";
 
     var assumptionsHref = el.getAttribute("data-la-assumptions-href") || "/estimates";
     var intakeHref = el.getAttribute("data-la-intake-href") || el.getAttribute("data-la-intake-target") || "#business-case";
@@ -2871,9 +2886,6 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       industry: "",
       deepNaics: "",
       employees: "",
-      eligiblePct: verifiedConfig ? verifiedConfig.eligiblePct : "",
-      participationPct: verifiedConfig ? verifiedConfig.participationPct : "",
-      annualNetPerParticipant: verifiedConfig ? verifiedConfig.annualNetPerParticipant : "",
       calculated: false
     };
 
@@ -2887,12 +2899,15 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
           if (saved.industry && T.INDUSTRY_MAP[saved.industry]) state.industry = saved.industry;
           if (saved.deepNaics) state.deepNaics = String(saved.deepNaics);
           if (saved.employees) state.employees = String(saved.employees);
-          if (mode === "scenario") {
-            if (saved.eligiblePct !== undefined) state.eligiblePct = String(saved.eligiblePct);
-            if (saved.participationPct !== undefined) state.participationPct = String(saved.participationPct);
-            if (saved.annualNetPerParticipant !== undefined) state.annualNetPerParticipant = String(saved.annualNetPerParticipant);
-          }
           if (saved.calculated) state.calculated = true;
+          if ("eligiblePct" in saved || "participationPct" in saved || "annualNetPerParticipant" in saved) {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+              industry: state.industry,
+              deepNaics: state.deepNaics,
+              employees: state.employees,
+              calculated: state.calculated
+            }));
+          }
         }
       } catch (e) {}
 
@@ -2974,35 +2989,6 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
           return '<option value="' + T.esc(ind.key) + '">' + T.esc(ind.label) + '</option>';
         }).join("");
 
-      var assumptionFieldsHtml = mode === "scenario"
-        ? (
-          '<details class="lat-advanced lat-no-print" data-slot="advanced" style="margin-top:16px">' +
-            '<summary class="lat-advanced__summary" style="cursor:pointer;font-weight:700;color:#03213D">Use my own assumptions</summary>' +
-            '<p class="lat-hint">Optional. Enter eligible share, participation and annual net savings per participant to see an illustrative scenario. A dollar figure needs these assumptions.</p>' +
-          '<div class="lat-grid lat-grid--3" style="margin-top:16px">' +
-            '<div class="lat-field" data-field="eligiblePct">' +
-              '<label class="lat-label" for="' + uid + '-elig">Estimated eligible share (%)</label>' +
-              '<input class="lat-input" id="' + uid + '-elig" name="eligiblePct" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 65" aria-describedby="' + uid + '-elig-hint ' + uid + '-elig-err">' +
-              '<p class="lat-hint" id="' + uid + '-elig-hint">Share of U.S. employees who qualify (0 to 100).</p>' +
-              '<p class="lat-error" id="' + uid + '-elig-err" hidden></p>' +
-            '</div>' +
-            '<div class="lat-field" data-field="participationPct">' +
-              '<label class="lat-label" for="' + uid + '-part">Participation among eligible (%)</label>' +
-              '<input class="lat-input" id="' + uid + '-part" name="participationPct" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 80" aria-describedby="' + uid + '-part-hint ' + uid + '-part-err">' +
-              '<p class="lat-hint" id="' + uid + '-part-hint">Share of eligible employees who participate (0 to 100).</p>' +
-              '<p class="lat-error" id="' + uid + '-part-err" hidden></p>' +
-            '</div>' +
-            '<div class="lat-field" data-field="annualNetPerParticipant">' +
-              '<label class="lat-label" for="' + uid + '-rate">Annual net savings per participant ($)</label>' +
-              '<input class="lat-input" id="' + uid + '-rate" name="annualNetPerParticipant" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 550" aria-describedby="' + uid + '-rate-hint ' + uid + '-rate-err">' +
-              '<p class="lat-hint" id="' + uid + '-rate-hint">Net of recurring fees for one full year.</p>' +
-              '<p class="lat-error" id="' + uid + '-rate-err" hidden></p>' +
-            '</div>' +
-          '</div>' +
-          '</details>'
-        )
-        : "";
-
       el.innerHTML =
         '<div class="lat-card" data-la-print-area="company-screen">' +
           '<div class="lat-print-meta">Leahy &amp; Associates | Workforce Cash Flow Scenario | Generated ' + T.todayIso() + ' | Revision ' + M.REVISION_DATE + '</div>' +
@@ -3028,7 +3014,6 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
                 '<p class="lat-error" id="' + uid + '-emp-err" hidden></p>' +
               '</div>' +
             '</div>' +
-            assumptionFieldsHtml +
             '<div class="lat-actions lat-no-print">' +
               '<button type="submit" class="lat-btn lat-btn--primary" data-slot="submit-label">Run quick check</button>' +
               '<button type="button" class="lat-btn lat-btn--ghost" data-action="reset">Reset</button>' +
@@ -3037,7 +3022,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
           '<div class="lat-empty" data-slot="empty">' +
             '<p class="lat-empty__title">Start with your industry and U.S. W-2 employee count</p>' +
-            '<p class="lat-hint">Two inputs are enough for a quick check. It lists the assumptions to review and does not show a dollar figure. No hidden dollar default is applied.</p>' +
+            '<p class="lat-hint">Two inputs are enough for a quick check.</p>' +
             '<ul class="lat-checklist">' +
               '<li>Confirm which U.S. employees qualify under the arrangement you are testing.</li>' +
               '<li>Check expected participation among eligible employees across full-time and seasonal staff.</li>' +
@@ -3048,36 +3033,23 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
 
           '<div class="lat-empty" data-slot="quick" hidden tabindex="-1">' +
             '<p class="lat-eyebrow">Quick check</p>' +
+            '<section class="lat-benchmark" data-slot="benchmark" style="margin:12px 0 20px;padding:20px;border:1px solid #E39D16;border-radius:8px;background:#03213D;color:#FFFFFF;min-width:0">' +
+              '<p style="margin:0 0 12px;font-weight:700;color:#FFFFFF !important">Benchmark projection, net of fees. Projected amounts are not realized savings.</p>' +
+              '<dl style="margin:0">' +
+                '<div><dt style="font-size:0.95rem;color:#FFFFFF !important">Projected monthly savings</dt>' +
+                '<dd data-slot="benchmark-monthly" style="margin:2px 0 12px;font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;font-weight:700;color:#F4BA49 !important;overflow-wrap:anywhere"></dd></div>' +
+                '<div><dt style="font-size:0.95rem;color:#FFFFFF !important">Projected annual savings</dt>' +
+                '<dd data-slot="benchmark-annual" style="margin:2px 0 0;font-size:1.35rem;line-height:1.3;font-weight:600;color:#FFFFFF !important;overflow-wrap:anywhere"></dd></div>' +
+              '</dl>' +
+              '<p data-slot="benchmark-basis" style="margin:12px 0 0;font-size:0.9rem;color:#FFFFFF !important"></p>' +
+              '<p data-slot="benchmark-disclosure" style="margin:10px 0 0;font-size:0.875rem;color:#FFFFFF !important">Figures are benchmarks derived from realized client savings data. Results vary by company. Past results do not guarantee future outcomes.</p>' +
+            '</section>' +
             '<p class="lat-empty__title" data-slot="quick-title">Assumptions to check before Finance can rely on a number</p>' +
             '<p class="lat-hint" data-slot="quick-note"></p>' +
             '<ul class="lat-checklist" data-slot="quick-list"></ul>' +
-            '<p class="lat-hint">A dollar figure needs eligible share, participation among eligible employees, and annual net savings per participant after recurring fees. No approved benchmark is applied here, so this quick check does not show a dollar amount.</p>' +
             '<div class="lat-actions lat-no-print">' +
-              '<button type="button" class="lat-btn lat-btn--primary" data-action="open-advanced">Use my own assumptions</button>' +
               '<a class="lat-btn lat-btn--ghost" data-action="request-review" href="' + T.esc(intakeHref) + '">Request a review</a>' +
             '</div>' +
-          '</div>' +
-
-          '<div class="lat-output" data-slot="output" hidden tabindex="-1">' +
-            '<p class="lat-output__heading" data-slot="output-heading">' +
-              (mode === "verified" ? "Preliminary estimate · Identified" : "Your assumptions · Illustrative scenario") +
-            '</p>' +
-            '<dl class="lat-kpis">' +
-              '<div class="lat-kpi">' +
-                '<dt>Estimated participants</dt>' +
-                '<dd data-slot="participants"></dd>' +
-              '</div>' +
-              '<div class="lat-kpi lat-kpi--accent">' +
-                '<dt>Estimated annual employer savings</dt>' +
-                '<dd data-slot="annual"></dd>' +
-              '</div>' +
-              '<div class="lat-kpi">' +
-                '<dt>Monthly equivalent</dt>' +
-                '<dd data-slot="monthly"></dd>' +
-              '</div>' +
-            '</dl>' +
-            '<p class="lat-output__meta" data-slot="assumptions-summary"></p>' +
-            '<p class="lat-output__meta" data-slot="limitation-note"></p>' +
           '</div>' +
 
           '<div class="lat-actions lat-no-print" data-slot="result-links" style="margin-top:16px">' +
@@ -3102,19 +3074,9 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     var form = el.querySelector(".lat-form");
     var selInd = el.querySelector('select[name="industry"]');
     var inpEmp = el.querySelector('input[name="employees"]');
-    var inpElig = el.querySelector('input[name="eligiblePct"]');
-    var inpPart = el.querySelector('input[name="participationPct"]');
-    var inpRate = el.querySelector('input[name="annualNetPerParticipant"]');
     var emptySlot = el.querySelector('[data-slot="empty"]');
     var quickSlot = el.querySelector('[data-slot="quick"]');
-    var advancedSlot = el.querySelector('[data-slot="advanced"]');
     var submitBtn = el.querySelector('[data-slot="submit-label"]');
-    var outputSlot = el.querySelector('[data-slot="output"]');
-    var participantsSlot = el.querySelector('[data-slot="participants"]');
-    var annualSlot = el.querySelector('[data-slot="annual"]');
-    var monthlySlot = el.querySelector('[data-slot="monthly"]');
-    var summarySlot = el.querySelector('[data-slot="assumptions-summary"]');
-    var limitSlot = el.querySelector('[data-slot="limitation-note"]');
     var statusSlot = el.querySelector('[data-slot="status"]');
     var btnSave = el.querySelector('[data-action="save-estimate"]');
     var btnPrint = el.querySelector('[data-action="print-estimate"]');
@@ -3125,9 +3087,6 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     function syncInputsFromState() {
       selInd.value = state.industry || "";
       inpEmp.value = /^\d+$/.test(String(state.employees || "")) ? Number(state.employees).toLocaleString("en-US") : String(state.employees || "");
-      if (inpElig) inpElig.value = state.eligiblePct;
-      if (inpPart) inpPart.value = state.participationPct;
-      if (inpRate) inpRate.value = state.annualNetPerParticipant;
     }
 
     function clearErrors() {
@@ -3154,157 +3113,90 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     function readStateFromInputs() {
       state.industry = selInd.value;
       state.employees = inpEmp.value.trim().replace(/[,\s]/g, "");
-      if (inpElig) state.eligiblePct = inpElig.value.trim();
-      if (inpPart) state.participationPct = inpPart.value.trim();
-      if (inpRate) state.annualNetPerParticipant = inpRate.value.trim();
     }
 
     var lastCalc = null;
-
-    function assumptionsBlank() {
-      if (mode !== "scenario") return false;
-      return !String(state.eligiblePct || "").trim() && !String(state.participationPct || "").trim() && !String(state.annualNetPerParticipant || "").trim();
-    }
-
-    function advancedOpen() {
-      return !!(advancedSlot && advancedSlot.open);
-    }
-
-    function syncSubmitLabel() {
-      if (!submitBtn) return;
-      submitBtn.textContent = (mode === "scenario" && !advancedOpen() && assumptionsBlank()) ? "Run quick check" : "Estimate my savings";
-    }
 
     function hideQuick() {
       if (quickSlot) quickSlot.hidden = true;
     }
 
-    function showQuickCheck() {
-      var indObj = T.INDUSTRY_MAP[state.industry];
-      var label = indObj ? indObj.label : "your industry";
-      var note = quickSlot.querySelector('[data-slot="quick-note"]');
-      var list = quickSlot.querySelector('[data-slot="quick-list"]');
-      note.textContent = "Quick check for " + label + ". These are the assumptions to check. No dollar figure is shown.";
-      list.innerHTML =
-        "<li>Confirm which U.S. W-2 employees in " + T.esc(label) + " qualify under the arrangement you are testing.</li>" +
-        "<li>Check expected participation among eligible employees, including full-time and seasonal staff.</li>" +
-        "<li>Verify annual employer savings per participant net of recurring fees before projecting a budget impact.</li>" +
-        "<li>Review setup costs, one-time costs and savings already in the budget with Finance.</li>";
-      emptySlot.hidden = true;
-      outputSlot.hidden = true;
-      quickSlot.hidden = false;
-      btnSave.hidden = true;
-      btnPrint.hidden = true;
-      state.calculated = false;
-      lastCalc = null;
-      statusSlot.textContent = "Quick check ready. No dollar figure is shown until assumptions are entered.";
-      quickSlot.focus();
-      saveState();
-      T.trackEvent({ event: "tool_complete", tool: "company-screen", action: "quick_check", industry_group: state.industry || "other", mode: "quick" });
+    function rejectInvalid() {
+      clearErrors();
+      var calc = calculateBenchmark(state.employees, state.industry);
+      var validIndustry = !!state.industry && Object.prototype.hasOwnProperty.call(T.INDUSTRY_MAP, state.industry);
+      if (!validIndustry || !calc.ok) {
+        hideQuick();
+        lastCalc = null;
+        state.calculated = false;
+        emptySlot.hidden = false;
+        btnSave.hidden = true;
+        btnPrint.hidden = true;
+        if (!validIndustry) setFieldError("industry", "Select an industry.");
+        if (!calc.ok) setFieldError("employees", calc.error);
+        statusSlot.textContent = "Choose an industry and enter U.S. W-2 employees to run the quick check.";
+        return null;
+      }
+      return calc;
     }
 
     function computeAndRender(focusOutput, showErrors) {
       clearErrors();
       readStateFromInputs();
-      hideQuick();
-
-      var missingIndustry = !state.industry;
-      var calc = M.calculateCompanyScreen({
-        employees: state.employees,
-        eligiblePct: mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct,
-        participationPct: mode === "verified" ? verifiedConfig.participationPct : state.participationPct,
-        annualNetPerParticipant: mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant
-      });
-
-      if (missingIndustry || !calc.ok) {
-        lastCalc = null;
-        outputSlot.hidden = true;
-        emptySlot.hidden = false;
-        btnSave.hidden = true;
-        btnPrint.hidden = true;
-        if (showErrors) {
-          var firstInvalid = null;
-          if (missingIndustry) {
-            setFieldError("industry", "Select an industry.");
-            firstInvalid = selInd;
-          }
-          for (var i = 0; i < calc.errors.length; i++) {
-            var e = calc.errors[i];
-            setFieldError(e.field, e.message);
-            if (!firstInvalid) {
-              firstInvalid = el.querySelector('[name="' + e.field + '"]');
-            }
-          }
-          if (firstInvalid) firstInvalid.focus();
-          statusSlot.textContent = "Complete the required inputs to view a scenario.";
-        }
+      var calc = rejectInvalid();
+      if (!calc) {
         saveState();
         return false;
       }
+      showQuickCheck(calc, focusOutput, showErrors);
+      return true;
+    }
 
+    function showQuickCheck(calc, focusOutput, track) {
+      var indObj = T.INDUSTRY_MAP[state.industry];
+      var label = indObj ? indObj.label : "your industry";
+      var note = quickSlot.querySelector('[data-slot="quick-note"]');
+      var list = quickSlot.querySelector('[data-slot="quick-list"]');
       lastCalc = calc;
-      state.calculated = true;
+      quickSlot.querySelector('[data-slot="benchmark-monthly"]').textContent = calc.display.monthlyExact;
+      quickSlot.querySelector('[data-slot="benchmark-annual"]').textContent = calc.display.annualExact;
+      quickSlot.querySelector('[data-slot="benchmark-basis"]').textContent =
+        calc.display.employees + " U.S. W-2 employees · " + label;
       emptySlot.hidden = true;
-      outputSlot.hidden = false;
+      quickSlot.hidden = false;
       btnSave.hidden = false;
       btnPrint.hidden = false;
-
-      var indLabel = T.INDUSTRY_MAP[state.industry] ? T.INDUSTRY_MAP[state.industry].label : "Other";
-      participantsSlot.textContent = String(calc.display.participantsWhole) === String(calc.display.participantsExact)
-        ? String(calc.display.participantsWhole)
-        : calc.display.participantsWhole + " (" + calc.display.participantsExact + " expected)";
-      annualSlot.textContent = calc.display.annualExact;
-      monthlySlot.textContent = calc.display.monthlyExact;
-
-      var eligDisp = mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct;
-      var partDisp = mode === "verified" ? verifiedConfig.participationPct : state.participationPct;
-      var rateDisp = M.formatCurrency(M.parseDecimal(mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant), { decimals: 2 });
-
-      if (mode === "verified") {
-        summarySlot.textContent = "This illustration assumes " + eligDisp + "% of employees qualify, " + partDisp + "% of eligible employees participate and estimated annual savings are " + rateDisp + " per participant " + verifiedConfig.feeNote + ". We use the same initial assumptions across industries. Your company&#39;s eligibility, fees, timing and participation may differ.";
-      } else {
-        summarySlot.textContent = "Point estimate for " + indLabel + " (" + calc.display.employees + " U.S. employees): " + eligDisp + "% eligible, " + partDisp + "% participation among eligible, and " + rateDisp + " annual net savings per participant. The monthly equivalent is annual divided by 12 and is not a realized first month.";
-      }
-
-      limitSlot.textContent = calc.employees < 100
-        ? "Note: Screening estimates are most reliable for larger payrolls; treat smaller headcount scenarios as directional only."
-        : "Revision date: " + M.REVISION_DATE + ". Next step: confirm eligible workforce, fee terms and budget overlap against payroll records.";
-
-      statusSlot.textContent = "Scenario updated. Estimated annual employer savings " + calc.display.annualExact + ".";
+      state.calculated = true;
+      note.textContent = "Quick check for " + label + ". These are the assumptions to check.";
+      list.innerHTML =
+        "<li>Confirm which U.S. W-2 employees in " + T.esc(label) + " qualify under the arrangement you are testing.</li>" +
+        "<li>Check expected participation among eligible employees, including full-time and seasonal staff.</li>" +
+        "<li>Verify annual employer savings per participant net of recurring fees before projecting a budget impact.</li>" +
+        "<li>Review setup costs, one-time costs and savings already in the budget with Finance.</li>";
+      statusSlot.textContent = "Quick check ready. Projected monthly savings " + calc.display.monthlyExact + ". Projected annual savings " + calc.display.annualExact + ".";
+      if (focusOutput) quickSlot.focus();
       saveState();
-
-      if (focusOutput) {
-        outputSlot.focus({ preventScroll: false });
-      }
-      return true;
+      if (track) T.trackEvent({ event: "tool_complete", tool: "company-screen", action: "quick_check", industry_group: state.industry || "other", mode: "quick" });
     }
 
     function buildSavedHtml() {
       if (!lastCalc) return "";
       var indLabel = T.INDUSTRY_MAP[state.industry] ? T.INDUSTRY_MAP[state.industry].label : "Other";
-      var heading = mode === "verified" ? "Preliminary estimate · Identified" : "Your assumptions · Illustrative scenario";
-      var eligDisp = mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct;
-      var partDisp = mode === "verified" ? verifiedConfig.participationPct : state.participationPct;
-      var rateDisp = mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant;
       return "<!doctype html><html lang='en'><head><meta charset='utf-8'><title>L&amp;A Estimate Summary</title>" +
         "<style>body{font-family:Inter,Arial,sans-serif;color:#102438;max-width:760px;margin:32px auto;padding:0 20px;line-height:1.5}" +
         "h1{color:#03213D;border-bottom:3px solid #E39D16;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin:16px 0}" +
         "th,td{border:1px solid #C9D2DC;padding:8px 12px;text-align:left}th{background:#03213D;color:#fff}.num{text-align:right}" +
         ".note{background:#F7F8FA;border-left:3px solid #E39D16;padding:12px;font-size:0.9rem}</style></head><body>" +
         "<h1>Leahy &amp; Associates | First Estimate Summary</h1>" +
-        "<p><strong>Date:</strong> " + T.todayIso() + " | <strong>Revision:</strong> " + M.REVISION_DATE + " | <strong>Stage:</strong> " + T.esc(heading) + "</p>" +
+        "<p><strong>Date:</strong> " + T.todayIso() + " | <strong>Revision:</strong> " + M.REVISION_DATE + "</p>" +
+        "<p><strong>Benchmark projection, net of fees. Projected amounts are not realized savings.</strong></p>" +
         "<table><thead><tr><th>Item</th><th class='num'>Value</th></tr></thead><tbody>" +
         "<tr><td>Industry</td><td class='num'>" + T.esc(indLabel) + "</td></tr>" +
         "<tr><td>Representative U.S. employees</td><td class='num'>" + T.esc(lastCalc.display.employees) + "</td></tr>" +
-        "<tr><td>Eligible share assumed</td><td class='num'>" + T.esc(eligDisp) + "%</td></tr>" +
-        "<tr><td>Participation among eligible assumed</td><td class='num'>" + T.esc(partDisp) + "%</td></tr>" +
-        "<tr><td>Annual net savings per participant assumed (USD)</td><td class='num'>" + T.esc(M.formatCurrency(M.parseDecimal(rateDisp), { decimals: 2 })) + "</td></tr>" +
-        "<tr><td><strong>Estimated participants</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.participantsExact) + "</strong></td></tr>" +
-        "<tr><td><strong>Estimated annual employer savings (USD)</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.annualExact) + "</strong></td></tr>" +
-        "<tr><td><strong>Monthly equivalent (annual / 12, USD)</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.monthlyExact) + "</strong></td></tr>" +
+        "<tr><td><strong>Projected monthly savings (USD)</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.monthlyExact) + "</strong></td></tr>" +
+        "<tr><td><strong>Projected annual savings (USD)</strong></td><td class='num'><strong>" + T.esc(lastCalc.display.annualExact) + "</strong></td></tr>" +
         "</tbody></table>" +
-        "<div class='note'><p><strong>Scope and limitations:</strong> Point estimate based on stated assumptions only. Units: U.S. dollars and U.S. W-2 employees. " +
-        "Fee inclusions and exclusions must be confirmed in writing before approval. A preliminary screen alone cannot carry a proceed recommendation.</p>" +
+        "<div class='note'><p>Figures are benchmarks derived from realized client savings data. Results vary by company. Past results do not guarantee future outcomes.</p><p>Fee inclusions and exclusions must be confirmed in writing before approval. A preliminary screen alone cannot carry a proceed recommendation.</p>" +
         "<p><strong>Next action:</strong> Finance to verify eligible headcount, recurring fees, setup costs and budget overlap against payroll records.</p>" +
         "<p><strong>Responsible party:</strong> Company Finance / Controller and L&amp;A review lead.</p></div></body></html>";
     }
@@ -3316,7 +3208,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       }
     }
 
-    [selInd, inpEmp, inpElig, inpPart, inpRate].forEach(function (ctrl) {
+    [selInd, inpEmp].forEach(function (ctrl) {
       if (!ctrl) return;
       ctrl.addEventListener("focus", markStarted);
     });
@@ -3334,54 +3226,15 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       else { readStateFromInputs(); saveState(); }
     });
 
-    [inpElig, inpPart, inpRate].forEach(function (ctrl) {
-      if (!ctrl) return;
-      ctrl.addEventListener("input", function () {
-        if (state.calculated) computeAndRender(false, false);
-        else { readStateFromInputs(); saveState(); }
-      });
-    });
-
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      readStateFromInputs();
-      if (mode === "scenario" && assumptionsBlank() && !advancedOpen()) {
-        clearErrors();
-        var empCheck = M.calculateCompanyScreen({ employees: state.employees, eligiblePct: "1", participationPct: "1", annualNetPerParticipant: "1" });
-        var empBad = (empCheck.errors || []).some(function (er) { return er.field === "employees"; });
-        if (!state.industry || empBad) {
-          hideQuick();
-          if (!state.industry) setFieldError("industry", "Select an industry.");
-          if (empBad) {
-            var empErr = (empCheck.errors || []).filter(function (er) { return er.field === "employees"; })[0];
-            setFieldError("employees", empErr ? empErr.message : "Enter the number of U.S. W-2 employees.");
-          }
-          statusSlot.textContent = "Choose an industry and enter U.S. W-2 employees to run the quick check.";
-          return;
-        }
-        showQuickCheck();
-        return;
-      }
-      if (computeAndRender(true, true)) {
-        T.trackEvent({
-          event: "tool_complete",
-          tool: "company-screen",
-          action: "calculate",
-          industry_group: state.industry || "other",
-          mode: mode
-        });
-      }
+      computeAndRender(true, true);
     });
 
     btnReset.addEventListener("click", function () {
       state.industry = "";
       state.deepNaics = "";
       state.employees = "";
-      if (mode === "scenario") {
-        state.eligiblePct = "";
-        state.participationPct = "";
-        state.annualNetPerParticipant = "";
-      }
       state.calculated = false;
       lastCalc = null;
       try {
@@ -3390,13 +3243,10 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
       } catch (e) {}
       syncInputsFromState();
       clearErrors();
-      outputSlot.hidden = true;
       emptySlot.hidden = false;
       btnSave.hidden = true;
       btnPrint.hidden = true;
       hideQuick();
-      if (advancedSlot) advancedSlot.open = false;
-      syncSubmitLabel();
       statusSlot.textContent = "Scenario reset.";
       try {
         document.dispatchEvent(new CustomEvent("la:scenario-reset", { detail: { sourceTool: "company-screen" } }));
@@ -3436,10 +3286,7 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
         naics: naics,
         employees: empNum || null,
         assumptions: {
-          mode: mode,
-          eligiblePct: mode === "verified" ? verifiedConfig.eligiblePct : state.eligiblePct,
-          participationPct: mode === "verified" ? verifiedConfig.participationPct : state.participationPct,
-          annualNetPerParticipant: mode === "verified" ? verifiedConfig.annualNetPerParticipant : state.annualNetPerParticipant
+          mode: "benchmark"
         },
         attribution: attribution
       };
@@ -3480,19 +3327,6 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     if (linkDiscuss) linkDiscuss.addEventListener("click", onDiscussClick);
     if (linkReview) linkReview.addEventListener("click", onDiscussClick);
 
-    var btnOpenAdvanced = el.querySelector('[data-action="open-advanced"]');
-    if (btnOpenAdvanced) {
-      btnOpenAdvanced.addEventListener("click", function () {
-        if (advancedSlot) advancedSlot.open = true;
-        syncSubmitLabel();
-        if (inpElig) inpElig.focus();
-        T.trackEvent({ event: "tool_action", tool: "company-screen", action: "open_advanced", industry_group: state.industry || "other" });
-      });
-    }
-    if (advancedSlot) {
-      advancedSlot.addEventListener("toggle", syncSubmitLabel);
-    }
-
     window.addEventListener("pageshow", function (ev) {
       if (ev.persisted) {
         loadInitialState();
@@ -3502,8 +3336,6 @@ html,body{margin:0;padding:0;background:var(--la-bg);color:var(--la-text);}
     });
 
     syncInputsFromState();
-    if (advancedSlot && mode === "scenario" && !assumptionsBlank()) advancedSlot.open = true;
-    syncSubmitLabel();
     if (state.calculated) {
       computeAndRender(false, false);
     }
