@@ -29,7 +29,14 @@
     for (var i = 0; i < links.length; i++) {
       var a = links[i], href = a.getAttribute("href") || "", text = norm(a.textContent);
       if (a.closest && a.closest(".la-root")) continue;
-      if (/estimate/i.test(href) || /complimentary assessment|estimate my (savings|opportunity)|request an assessment|book a .*assessment/.test(text)) a.classList.add("la-post-cta");
+      var parent = a.parentElement;
+      var inProse = parent && /^(P|LI|TD|TH|BLOCKQUOTE)$/.test(parent.tagName);
+      var hasSurroundingText = inProse && norm(parent.textContent) !== text;
+      var inlineStyle = a.getAttribute("style") || "";
+      var hasInlineBtnStyle = /display\s*:\s*inline-block/i.test(inlineStyle) && /background/i.test(inlineStyle);
+      var isExplicitCtaText = /complimentary assessment|estimate my (savings|opportunity)|request an assessment|book a .*assessment|start a review|request a review/.test(text);
+      if (hasSurroundingText && !hasInlineBtnStyle && !isExplicitCtaText) continue;
+      if (/estimate/i.test(href) || isExplicitCtaText) a.classList.add("la-post-cta");
     }
   }
   function enhanceTables(root) {

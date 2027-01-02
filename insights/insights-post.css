@@ -414,3 +414,35 @@ html body #preview-container.hl_page-preview--content .blog-html-container-singl
     text-align: center;
   }
 }
+
+/* 9n. LASO-51: inline prose links inside paragraphs or lists that carry .la-post-cta
+   (e.g. mistakenly tagged by pinned insights-post.js matching /industries-(home-healthcare|restaurants)/)
+   render as normal brand text links (navy #03213D with gold underline), while intentional
+   CTA buttons (inline button style or non-prose CTA containers) stay gold buttons. */
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html :is(p, li) a.la-post-cta:not([style*="background" i]):not([style*="display:inline-block" i]){
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #03213D !important;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-decoration: underline !important;
+  text-decoration-color: #E39D16 !important;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  border: 0;
+  border-radius: 0;
+  text-align: inherit;
+}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html :is(p, li) a.la-post-cta:not([style*="background" i]):not([style*="display:inline-block" i]):hover{
+  background: transparent;
+  border-color: transparent;
+  color: #0B2340 !important;
+  text-decoration-thickness: 2.5px;
+}
+html body #preview-container.hl_page-preview--content .blog-html-container-single .blog-html :is(p, li) a.la-post-cta:not([style*="background" i]):not([style*="display:inline-block" i]):focus-visible{
+  outline: 2px solid #E39D16;
+  outline-offset: 2px;
+}
